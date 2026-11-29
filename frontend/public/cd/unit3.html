@@ -111,7 +111,7 @@ F → ( E ) | id
 
   <div class="svgbox">
     <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">
-      <style>.ptn{fill:#141a20;stroke:#36e0c4;stroke-width:1.5;}.ptlbl{fill:#d7e1e8;font-size:13px;font-family:Consolas,monospace;text-anchor:middle;}.ptln{stroke:#36e0c4;stroke-width:1.3;}.pttit{fill:#d7e1e8;font-size:12px;font-family:Consolas,monospace;text-anchor:middle;}</style>
+      <style>.ptn{fill:var(--surface);stroke:#36e0c4;stroke-width:1.5;}.ptlbl{fill:var(--text);font-size:13px;font-family:'JetBrains Mono',Consolas,monospace;text-anchor:middle;}.ptln{stroke:#36e0c4;stroke-width:1.3;}.pttit{fill:var(--text);font-size:12px;font-family:'JetBrains Mono',Consolas,monospace;text-anchor:middle;}</style>
       <text class="pttit" x="210" y="16">Parse Tree for: id + id * id</text>
 
       <circle class="ptn" cx="210" cy="40" r="16"/><text class="ptlbl" x="210" y="45">E</text>
@@ -174,7 +174,7 @@ F → ( E ) | id
 
   <div class="svgbox">
     <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
-      <style>.atn{fill:#141a20;stroke:#ffb454;stroke-width:1.5;}.atlbl{fill:#d7e1e8;font-size:12px;font-family:Consolas,monospace;text-anchor:middle;}.atln{stroke:#ffb454;stroke-width:1.2;}.attit{fill:#d7e1e8;font-size:11px;font-family:Consolas,monospace;text-anchor:middle;}</style>
+      <style>.atn{fill:var(--surface);stroke:#ffb454;stroke-width:1.5;}.atlbl{fill:var(--text);font-size:12px;font-family:'JetBrains Mono',Consolas,monospace;text-anchor:middle;}.atln{stroke:#ffb454;stroke-width:1.2;}.attit{fill:var(--text);font-size:11px;font-family:'JetBrains Mono',Consolas,monospace;text-anchor:middle;}</style>
       <text class="attit" x="100" y="14">Tree 1: (id+id)*id</text>
       <circle class="atn" cx="100" cy="35" r="14"/><text class="atlbl" x="100" y="40">E</text>
       <line class="atln" x1="92" y1="46" x2="60" y2="75"/><circle class="atn" cx="50" cy="85" r="14"/><text class="atlbl" x="50" y="90">E</text>
@@ -230,7 +230,7 @@ F → ( E ) | id        (highest precedence: parentheses/atoms)
 
   <div class="svgbox">
     <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
-      <style>.ptxt{fill:#d7e1e8;font-size:12px;font-family:Consolas,monospace;text-anchor:middle;}.pbx{fill:#141a20;stroke:#36e0c4;stroke-width:1.5;}</style>
+      <style>.ptxt{fill:var(--text);font-size:12px;font-family:'JetBrains Mono',Consolas,monospace;text-anchor:middle;}.pbx{fill:var(--surface);stroke:#36e0c4;stroke-width:1.5;}</style>
       <rect class="pbx" x="20" y="20" width="160" height="110" rx="8"/>
       <text class="ptxt" x="100" y="40" style="font-weight:bold;fill:#36e0c4;">TOP-DOWN</text>
       <text class="ptxt" x="100" y="60">Start Symbol → leaves</text>
@@ -430,7 +430,7 @@ procedure Eprime() {
   <h3 class="sub">Architecture of a Predictive Parser <span class="imp m">Medium ⭐⭐⭐</span></h3>
   <div class="svgbox">
     <svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg">
-      <style>.pdt{fill:#d7e1e8;font-size:11px;font-family:Consolas,monospace;text-anchor:middle;}.pdb{fill:#141a20;stroke:#36e0c4;stroke-width:1.5;}</style>
+      <style>.pdt{fill:var(--text);font-size:11px;font-family:'JetBrains Mono',Consolas,monospace;text-anchor:middle;}.pdb{fill:var(--surface);stroke:#36e0c4;stroke-width:1.5;}</style>
       <rect class="pdb" x="20" y="20" width="100" height="40" rx="6"/><text class="pdt" x="70" y="44">Input Buffer</text>
       <rect class="pdb" x="160" y="55" width="100" height="40" rx="6" style="stroke:#ffb454;"/><text class="pdt" x="210" y="79" fill="#ffb454">Predictive Parsing Program</text>
       <rect class="pdb" x="20" y="100" width="100" height="40" rx="6"/><text class="pdt" x="70" y="124">Stack</text>
