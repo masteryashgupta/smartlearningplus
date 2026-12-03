@@ -17,7 +17,7 @@
 <div class="nav">
 <a href="../aoa/index.html">🏠 AOA Hub</a>
 <a href="#content">📖 Content</a>
-<a href="#qa">❓ Q&amp;A</a>
+
 <a class="back-btn" href="unit5.html" style="background:var(--surface2);border:1px solid var(--border);">← Prev Unit</a>
 </div>
 </div>
@@ -58,7 +58,7 @@
 <li><a href="#vertexcover">Vertex Cover Problem</a> <span class="sublabel">HIGH ★★★</span></li>
 <li><a href="#approxvc">Approximation Algorithm — Vertex Cover</a> <span class="sublabel">HIGH ★★★</span></li>
 <li><a href="#setcover">Set Cover Problem &amp; Approximation</a> <span class="sublabel">MEDIUM ★★</span></li>
-<li><a href="#qa">RTU Exam Q&amp;A Bank (5-mark &amp; 10-mark)</a> <span class="sublabel">EXAM GOLD</span></li>
+<li> <span class="sublabel">EXAM GOLD</span></li>
 </ol>
 </div>
 <!-- ══ 01. DECISION PROBLEMS ══ -->
@@ -619,7 +619,6 @@
 <li><strong>Result:</strong> All elements covered! Selected cover: <code>{S₁, S₃}</code> (2 subsets).</li>
 </ol>
 </div>
-
 <div class="hin">
 <div class="tag">🇮🇳 Hinglish</div>
           Set Cover mein kuch sets diye hote hain. Hume <strong>minimum number of sets</strong> choose karne hote hain taaki <em>saare elements cover ho jaayein</em>.
@@ -700,224 +699,6 @@
 <hr class="sep"/>
 <!-- ══ Q&A SECTION ══ -->
 <div class="qsection scroll-anchor" id="qa">
-<h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">❓ RTU Exam Q&amp;A Bank — Unit 6</h2>
-<div style="color:var(--muted);font-size:14px;margin-bottom:24px;">Design &amp; Analysis of Algorithms · Based on RTU PYQs and Syllabus Importance</div>
-<!-- Q1 -->
-<div class="qcard">
-<div class="qlabel">Q1 · 10 MARKS — Most Repeated</div>
-<span class="marks m10">10 MARKS</span>
-<div class="q">What are P, NP, NP-Hard, and NP-Complete problem classes? Explain with examples and their inter-relationships.</div>
-<div class="a">
-<p><strong>Class P (Polynomial Time):</strong> Set of decision problems solvable in O(nᵏ) time on a deterministic machine. Examples: Sorting (O(n log n)), Shortest Path (O(V²)), Primality Testing.</p>
-<p><strong>Class NP (Non-deterministic Polynomial):</strong> Set of decision problems whose given solutions can be verified in polynomial time. Examples: SAT, TSP-Decision, Vertex Cover, Hamiltonian Cycle. P ⊆ NP.</p>
-<p><strong>NP-Hard:</strong> A problem H is NP-Hard if every L ∈ NP satisfies L ≤ₚ H (all NP problems reduce to it in polynomial time). NP-Hard problems need not be in NP. Examples: Halting Problem, TSP-Optimization.</p>
-<p><strong>NP-Complete:</strong> Problems that are both in NP AND NP-Hard. The hardest problems within NP. Examples: SAT, 3-SAT, Vertex Cover, Clique, TSP-Decision. If any NP-Complete problem is in P, then P = NP.</p>
-<p><strong>Relationships:</strong> P ⊆ NP, NP-Complete = NP ∩ NP-Hard. Assuming P ≠ NP, these form four distinct regions. The P vs NP question (does P = NP?) is a $1,000,000 unsolved Millennium Prize Problem.</p>
-<table>
-<tr><th>Class</th><th>In NP?</th><th>All NP reduce to it?</th><th>Solvable in Poly Time?</th></tr>
-<tr><td>P</td><td>YES</td><td>NO</td><td>YES</td></tr>
-<tr><td>NP</td><td>YES</td><td>NO</td><td>Unknown</td></tr>
-<tr><td>NP-Hard</td><td>Not necessarily</td><td>YES</td><td>Unlikely</td></tr>
-<tr><td>NP-Complete</td><td>YES</td><td>YES</td><td>Unlikely</td></tr>
-</table>
-</div>
-</div>
-<!-- Q2 -->
-<div class="qcard">
-<div class="qlabel">Q2 · 10 MARKS</div>
-<span class="marks m10">10 MARKS</span>
-<div class="q">State and prove Cook's Theorem. Why is it significant?</div>
-<div class="a">
-<p><strong>Cook's Theorem (1971):</strong> The Boolean Satisfiability Problem (SAT) is NP-Complete.</p>
-<p><strong>Proof — Part 1: SAT ∈ NP.</strong> Given any truth assignment to the variables, we can substitute values into all clauses and check if each evaluates to TRUE. This verification takes O(n) time (linear in the size of the formula). Hence SAT ∈ NP.</p>
-<p><strong>Proof — Part 2: SAT is NP-Hard.</strong> Let L be any problem in NP. Then there exists a Non-deterministic Turing Machine M that accepts L in time p(n) (polynomial). For any input x, we construct a Boolean formula φ(M, x) in CNF such that:</p>
-<ul>
-<li>The formula encodes all possible configurations of M on input x as Boolean variables</li>
-<li>Each transition rule of M becomes a clause</li>
-<li>φ is satisfiable ⟺ M accepts x ⟺ x ∈ L</li>
-<li>Construction of φ takes polynomial time O(p(n)²)</li>
-</ul>
-<p>Therefore L ≤ₚ SAT for any L ∈ NP, making SAT NP-Hard.</p>
-<p><strong>Conclusion:</strong> SAT ∈ NP and SAT is NP-Hard ⟹ SAT is NP-Complete. ∎</p>
-<p><strong>Significance:</strong> Cook's theorem was the first proof of NP-Completeness, establishing SAT as a universal hard problem. It gave researchers a starting point — any NP problem can be shown NP-Complete by reducing SAT (or a known NP-Complete problem) to it.</p>
-</div>
-</div>
-<!-- Q3 -->
-<div class="qcard">
-<div class="qlabel">Q3 · 10 MARKS</div>
-<span class="marks m10">10 MARKS</span>
-<div class="q">Explain the Vertex Cover Problem. Prove it is NP-Complete. Write a 2-approximation algorithm for it.</div>
-<div class="a">
-<p><strong>Vertex Cover:</strong> A vertex cover of graph G = (V,E) is a subset S ⊆ V such that every edge (u,v) ∈ E has at least one of u, v in S. The decision problem: Does G have a vertex cover of size ≤ k?</p>
-<p><strong>NP-Completeness Proof:</strong></p>
-<p>Step 1 — <em>VC ∈ NP:</em> Given a set S, check each edge (u,v) to see if u ∈ S or v ∈ S. This takes O(E) time → polynomial. So VC ∈ NP.</p>
-<p>Step 2 — <em>VC is NP-Hard:</em> We show Independent Set (IS) ≤ₚ VC. Observation: S is an independent set of size k in G ⟺ V−S is a vertex cover of size n−k. Given IS instance (G, k), construct VC instance (G, n−k) — same graph, different k. This is a polynomial transformation. Since IS is NP-Complete, VC is NP-Hard. ∎</p>
-<p><strong>2-Approximation Algorithm (APPROX-VERTEX-COVER):</strong></p>
-<div class="formula" style="text-align:left">
-                C = ∅; E' = E<br/>
-                while E' ≠ ∅:<br/>
-                  pick any edge (u,v) from E'<br/>
-                  C = C ∪ {u, v}<br/>
-                  remove all edges incident on u or v from E'<br/>
-                return C
-              </div>
-<p><strong>Analysis:</strong> Let A = edges chosen in the while loop. A is a matching (vertex-disjoint). Any VC must include ≥1 vertex per edge in A, so |OPT| ≥ |A|. Our algorithm adds 2 vertices per edge, so |C| = 2|A| ≤ 2|OPT|. Time complexity: O(V + E).</p>
-</div>
-</div>
-<!-- Q4 -->
-<div class="qcard">
-<div class="qlabel">Q4 · 10 MARKS</div>
-<span class="marks m10">10 MARKS</span>
-<div class="q">Explain the Set Cover Problem. Describe a greedy approximation algorithm and analyze its approximation ratio.</div>
-<div class="a">
-<p><strong>Set Cover Problem:</strong> Given universe U of n elements and collection S of subsets of U with ∪S = U, find the minimum number of sets from S whose union equals U. Decision version: Is there a set cover of size ≤ k?</p>
-<p><strong>Set Cover is NP-Complete:</strong> Vertex Cover ≤ₚ Set Cover (special case where sets are neighborhoods of vertices).</p>
-<p><strong>Greedy Approximation Algorithm:</strong></p>
-<div class="formula" style="text-align:left">
-                C = ∅; U' = U<br/>
-                while U' ≠ ∅:<br/>
-                  Select Sᵢ with maximum |Sᵢ ∩ U'|<br/>
-                  C = C ∪ {Sᵢ}; U' = U' \ Sᵢ<br/>
-                return C
-              </div>
-<p><strong>Approximation Ratio Analysis:</strong></p>
-<p>Let OPT = k (optimal cover size). The greedy always picks the set covering the most uncovered elements. At any step with r elements remaining, the best set covers ≥ r/k elements. Using the harmonic series analysis:</p>
-<div class="formula">|C| ≤ k · H(max|Sᵢ|) = k · (1 + 1/2 + 1/3 + ... + 1/d) ≤ k · (ln n + 1)</div>
-<p>So greedy gives an O(ln n) approximation. While worse than the vertex cover's 2-approximation, it is the best known polynomial-time approximation for the general Set Cover problem (under the Unique Games Conjecture).</p>
-<p><strong>Example:</strong> U = {1..7}, S₁={1,2,3,4}, S₂={2,4,5,6}, S₄={3,5,7}. Greedy picks S₁ (4 elements), then S₂ (covers 5,6), then S₄ (covers 7). Cover = {S₁,S₂,S₄} with 3 sets.</p>
-</div>
-</div>
-<!-- Q5 -->
-<div class="qcard">
-<div class="qlabel">Q5 · 5 MARKS</div>
-<span class="marks m5">5 MARKS</span>
-<div class="q">What is a Decision Problem? Give examples and explain its significance in complexity theory.</div>
-<div class="a">
-<p>A decision problem is a computational problem with a YES/NO answer. It takes an input instance and a parameter k, and asks whether a certain property holds.</p>
-<p><strong>Significance:</strong> Complexity theory (P, NP, NP-Hard) is formally defined for decision problems. Any optimization problem can be converted to a decision problem by adding a threshold k. If the decision version is in P, the optimization version is usually also in P.</p>
-<p><strong>Examples:</strong></p>
-<table>
-<tr><th>Optimization</th><th>Decision Version</th></tr>
-<tr><td>Find shortest path</td><td>Is there a path of length ≤ k?</td></tr>
-<tr><td>Minimum vertex cover</td><td>Is there a vertex cover of size ≤ k?</td></tr>
-<tr><td>Min TSP tour</td><td>Is there a tour of cost ≤ k?</td></tr>
-</table>
-</div>
-</div>
-<!-- Q6 -->
-<div class="qcard">
-<div class="qlabel">Q6 · 5 MARKS</div>
-<span class="marks m5">5 MARKS</span>
-<div class="q">What is the Boolean Satisfiability Problem (SAT)? Solve a given CNF formula.</div>
-<div class="a">
-<p>SAT asks: Given a CNF formula φ (AND of clauses, where each clause is an OR of literals), does there exist a truth assignment making φ = TRUE?</p>
-<p><strong>SAT is NP-Complete</strong> (first proved by Cook, 1971). Verification: Given an assignment, check each clause → O(n). Solving: No polynomial algorithm known.</p>
-<p><strong>Example:</strong> φ = (x₁ ∨ ¬x₂) ∧ (¬x₁ ∨ x₂ ∨ x₃) ∧ (x₂ ∨ ¬x₃)</p>
-<p>Try x₁=T, x₂=T, x₃=F:</p>
-<ul>
-<li>Clause 1: (T ∨ F) = T ✅</li>
-<li>Clause 2: (F ∨ T ∨ F) = T ✅</li>
-<li>Clause 3: (T ∨ T) = T ✅</li>
-</ul>
-<p>φ is <strong>SATISFIABLE</strong> with x₁=TRUE, x₂=TRUE, x₃=FALSE.</p>
-</div>
-</div>
-<!-- Q7 -->
-<div class="qcard">
-<div class="qlabel">Q7 · 5 MARKS</div>
-<span class="marks m5">5 MARKS</span>
-<div class="q">What is polynomial time reduction? Explain with an example how it is used to prove NP-Completeness.</div>
-<div class="a">
-<p><strong>Polynomial Reduction (A ≤ₚ B):</strong> A is polynomial-time reducible to B if there exists a polynomial-time computable function f such that x ∈ A ⟺ f(x) ∈ B. This means B is at least as hard as A.</p>
-<p><strong>Use in NP-Completeness:</strong> To prove problem X is NP-Complete:</p>
-<ol>
-<li>Show X ∈ NP (poly-time verifier exists)</li>
-<li>Pick a known NP-Complete problem Y</li>
-<li>Show Y ≤ₚ X (polynomial reduction from Y to X)</li>
-</ol>
-<p><strong>Example — Independent Set ≤ₚ Vertex Cover:</strong></p>
-<p>Given IS instance (G, k), construct VC instance (G, n−k). S is an independent set of size k ⟺ V−S is a vertex cover of size n−k. Transformation: O(1) — same graph, different parameter. Hence VC is NP-Hard (since IS is NP-Complete).</p>
-</div>
-</div>
-<!-- Q8 -->
-<div class="qcard">
-<div class="qlabel">Q8 · 5 MARKS</div>
-<span class="marks m5">5 MARKS</span>
-<div class="q">What is an approximation algorithm? Why are approximation algorithms important for NP-Hard problems?</div>
-<div class="a">
-<p>An <strong>approximation algorithm</strong> is a polynomial-time algorithm that finds a solution whose value is guaranteed to be within a constant factor (approximation ratio ρ) of the optimal solution. For minimization: ALG(I) ≤ ρ · OPT(I). For maximization: OPT(I) ≤ ρ · ALG(I).</p>
-<p><strong>Importance:</strong> Since NP-Complete/NP-Hard problems likely have no polynomial-time exact solutions, approximation algorithms provide the best practical alternative — fast solutions that are provably close to optimal.</p>
-<p><strong>Examples:</strong></p>
-<table>
-<tr><th>Problem</th><th>Best Approximation</th></tr>
-<tr><td>Vertex Cover</td><td>2-approximation (poly-time)</td></tr>
-<tr><td>Set Cover</td><td>O(ln n)-approximation (greedy)</td></tr>
-<tr><td>TSP (metric)</td><td>1.5-approximation (Christofides)</td></tr>
-<tr><td>Max 3-SAT</td><td>7/8-approximation (randomized)</td></tr>
-</table>
-</div>
-</div>
-<!-- Q9 -->
-<div class="qcard">
-<div class="qlabel">Q9 · 5 MARKS</div>
-<span class="marks m5">5 MARKS</span>
-<div class="q">Differentiate between NP-Hard and NP-Complete problems. Give two examples of each.</div>
-<div class="a">
-<table>
-<tr><th>Feature</th><th>NP-Hard</th><th>NP-Complete</th></tr>
-<tr><td>Must be in NP?</td><td>❌ No</td><td>✅ Yes (by definition)</td></tr>
-<tr><td>All NP reduce to it?</td><td>✅ Yes</td><td>✅ Yes</td></tr>
-<tr><td>Decision Problem?</td><td>Not necessarily</td><td>✅ Yes (always)</td></tr>
-<tr><td>Verifiable in poly time?</td><td>Not necessarily</td><td>✅ Yes</td></tr>
-<tr><td>Examples</td><td>Halting Problem, TSP-Opt</td><td>SAT, Vertex Cover</td></tr>
-<tr><td>Relation</td><td>NP-Hard ⊇ NP-Complete</td><td>NP-C ⊂ NP-Hard</td></tr>
-</table>
-<p><strong>NP-Hard Examples:</strong></p>
-<ul>
-<li>Halting Problem — undecidable, not even in NP</li>
-<li>TSP Optimization — find minimum tour cost</li>
-</ul>
-<p><strong>NP-Complete Examples:</strong></p>
-<ul>
-<li>SAT — first NP-Complete problem (Cook, 1971)</li>
-<li>Vertex Cover Decision — is there a cover of size ≤ k?</li>
-</ul>
-</div>
-</div>
-<!-- Q10 -->
-<div class="qcard">
-<div class="qlabel">Q10 · 5 MARKS</div>
-<span class="marks m5">5 MARKS</span>
-<div class="q">Show that 2-SAT ∈ P but 3-SAT is NP-Complete. Why does one extra literal per clause make such a difference?</div>
-<div class="a">
-<p><strong>2-SAT ∈ P:</strong> In 2-SAT each clause has exactly 2 literals. A clause (a ∨ b) is equivalent to two implications: ¬a → b and ¬b → a. Construct an implication graph with 2n nodes (one per variable and its negation). 2-SAT is SATISFIABLE iff no variable and its negation belong to the same Strongly Connected Component (SCC). SCC computation takes O(V+E) → polynomial. So 2-SAT ∈ P.</p>
-<p><strong>3-SAT is NP-Complete:</strong> Every clause in SAT can be converted to clauses of 3 literals (introduce auxiliary variables for clauses with more literals, split into 3-literal clauses). This shows SAT ≤ₚ 3-SAT, and since 3-SAT ≤ₚ SAT trivially, 3-SAT is NP-Complete.</p>
-<p><strong>Why the difference?</strong> The implication graph trick works for 2-SAT because each clause gives exactly 2 implications, keeping the problem structurally tractable. With 3 literals, the exponential case branching kicks in — no known polynomial algorithm can handle the combinatorial explosion of possible assignments.</p>
-</div>
-</div>
-<!-- Q11 -->
-<div class="qcard">
-<div class="qlabel">Q11 · 5 MARKS — Short Note</div>
-<span class="marks m5">5 MARKS</span>
-<div class="q">Write a short note on the P vs NP problem and its implications.</div>
-<div class="a">
-<p>The <strong>P vs NP problem</strong> asks whether every problem whose solution can be quickly verified (NP) can also be quickly solved (P). It is one of the seven Millennium Prize Problems with a $1,000,000 reward.</p>
-<p><strong>If P = NP:</strong></p>
-<ul>
-<li>All NP-Complete problems become efficiently solvable</li>
-<li>RSA encryption (based on factoring hardness) would be broken</li>
-<li>Drug discovery, logistics optimization would become trivial</li>
-<li>The entire field of cryptography would collapse</li>
-</ul>
-<p><strong>If P ≠ NP (widely believed):</strong></p>
-<ul>
-<li>NP-Complete problems have no efficient solution</li>
-<li>Encryption remains secure</li>
-<li>Approximation algorithms remain important</li>
-</ul>
-<p>Despite decades of research, no proof exists either way. The best known algorithms for NP-Complete problems still require exponential time in the worst case.</p>
-</div>
-</div>
 </div><!-- end qsection -->
 <!-- Footer Note -->
 <div style="margin-top:60px; padding:20px 24px; border:1px dashed var(--border); border-radius:10px; color:var(--muted); font-size:13px;">

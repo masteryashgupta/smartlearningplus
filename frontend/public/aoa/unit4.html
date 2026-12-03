@@ -17,7 +17,7 @@
 <div class="nav">
 <a href="index.html">🏠 AOA Hub</a>
 <a href="#content">📖 Content</a>
-<a href="#qa">❓ Q&amp;A</a>
+
 <a class="back-btn" href="unit3.html" style="background:var(--surface2);border:1px solid var(--border);">← Prev Unit</a>
 <a class="back-btn" href="unit5.html" style="background:var(--accent);color:#000;border:none;">Next Unit →</a>
 </div>
@@ -53,8 +53,8 @@
 <div><a href="#u4-rk">4.8 Rabin-Karp Algorithm</a></div>
 <div><a href="#u4-kmp">4.9 KMP Matcher</a></div>
 <div><a href="#u4-bm">4.10 Boyer-Moore Algorithm</a></div>
-<div><a href="#u4-tables">4.11 Comparison Tables</a></div>
-<div><a href="#u4-qa">4.12 RTU Exam Q&amp;A</a></div>
+<div></div>
+<div></div>
 </div>
 </div>
 <!-- 4.1 BRANCH AND BOUND -->
@@ -270,7 +270,6 @@ where d = number of characters in alphabet (e.g., 256), q = a large prime</div>
 <li><strong>Match from <code>i = 5</code>:</strong> <code>T[5..9] = "ABABC"</code> matches <code>P[0..4]</code> completely! <strong>Pattern found at index 5.</strong></li>
 </ol>
 </div>
-
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">KMP ka core idea hai: jab mismatch ho, toh hum text mein wapas pichhe nahi jaate — balki pattern ke andar pehle se match hue hisse ki "self-similarity" (prefix=suffix property) use karke seedha aage badh jaate hain. Iske liye pehle ek failure function (π array) precompute karte hain jo batata hai ki har position tak pattern ka sabse lamba prefix kya hai jo suffix bhi hai. Isse text ko ek baar hi scan karna padta hai — O(n+m) guaranteed, koi worst case slowdown nahi.</p>
@@ -321,32 +320,6 @@ Total: O(n + m)   — guaranteed in ALL cases (best, average, worst)</div>
 <p style="margin-top:8px;">In practice, Boyer-Moore is considered the <strong>fastest general-purpose string-matching algorithm</strong> for large alphabets like English text.</p>
 </div>
 <!-- 4.11 TABLES -->
-<h2 class="topic" id="u4-tables">4.11 Important Comparison Tables <span class="imp h">RAPID REVISION</span></h2>
-<h3 class="sub">Naïve vs Rabin-Karp vs KMP vs Boyer-Moore</h3>
-<div class="card">
-<table style="margin-top:10px;">
-<tr><th>Basis</th><th>Naïve</th><th>Rabin-Karp</th><th>KMP</th><th>Boyer-Moore</th></tr>
-<tr><td>Core idea</td><td>Direct character-by-character check at every shift</td><td>Hash-based comparison + rolling hash</td><td>Prefix/failure function avoids re-checking matched chars</td><td>Right-to-left scan with bad-character &amp; good-suffix shifts</td></tr>
-<tr><td>Pre-processing</td><td>None</td><td>O(m) hash computation</td><td>O(m) prefix function</td><td>O(m + alphabet) heuristic tables</td></tr>
-<tr><td>Worst-case time</td><td>O(nm)</td><td>O(nm) (rare collisions)</td><td>O(n+m) — guaranteed</td><td>O(nm) (rare)</td></tr>
-<tr><td>Best/Practical case</td><td>O(n)</td><td>O(n+m)</td><td>O(n+m)</td><td>O(n/m) — sub-linear</td></tr>
-<tr><td>Best suited for</td><td>Small texts, simplicity</td><td>Multiple pattern matching</td><td>Guaranteed linear-time matching</td><td>Large alphabets, large texts (fastest in practice)</td></tr>
-</table>
-</div>
-<h3 class="sub">Branch &amp; Bound vs Backtracking</h3>
-<div class="card">
-<table style="margin-top:10px;">
-<tr><th>Basis</th><th>Branch and Bound</th><th>Backtracking</th></tr>
-<tr><td>Problem type</td><td>Optimization (min/max)</td><td>Decision / feasibility (find valid solution(s))</td></tr>
-<tr><td>Pruning criterion</td><td>Numeric bound comparison</td><td>Constraint/feasibility check</td></tr>
-<tr><td>Search strategy</td><td>Often best-first / least-cost</td><td>Typically depth-first</td></tr>
-<tr><td>Example</td><td>Traveling Salesman Problem</td><td>N-Queens Problem</td></tr>
-</table>
-</div>
-<div class="hin" style="margin-top:12px;">
-<span class="tag">Hinglish Trick</span>
-<p><b>String Matching (NRKB):</b> <b>Naïve</b> = Sidha scan (O(nm)). <b>Rabin-Karp</b> = Hash match. <b>KMP</b> = Pi table (Kabhi text mein peeche mat mudo!). <b>Boyer-Moore</b> = Ulta chalo (Right to left, sublinear O(n/m)).</p>
-</div>
 <h2 class="topic">🗺️ Unit 4 Overview Map <span class="imp h">Quick Revise</span></h2>
 <div class="card" style="padding: 24px; background: var(--surface2); border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 24px;">
 <div style="background: #4f46e5; color: white; padding: 16px; border-radius: 8px; text-align: center; font-size: 1.2rem; font-weight: bold; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);">
@@ -381,102 +354,6 @@ Total: O(n + m)   — guaranteed in ALL cases (best, average, worst)</div>
 </div>
 </div>
 <!-- 4.12 Q&A -->
-<h2 class="topic" id="u4-qa">4.12 RTU Exam Questions &amp; Answers (Importance-Wise)</h2>
-<div id="qsection">
-<div class="qcard">
-<div class="qlabel">Q1</div>
-<div class="q">Explain the Branch and Bound approach to solve the Traveling Salesman Problem, including lower bound calculation. <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>Branch and Bound solves TSP by building a state-space tree of partial tours, where each node's lower bound is computed by summing the two smallest outgoing edge costs for every city and halving the total, giving an optimistic minimum cost for completing the tour from that node. Using a least-cost-first expansion strategy, the algorithm prunes any node whose bound is no better than the cheapest complete tour found so far, continuing until all live nodes are either expanded into a complete tour or pruned, guaranteeing the optimal Hamiltonian cycle is found without exhaustively checking all (n-1)! routes.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q2</div>
-<div class="q">Write the backtracking algorithm for the N-Queens problem and explain with a 4-Queens example. <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>The backtracking algorithm places queens row by row, trying each column in turn and checking via isSafe() that no previously placed queen shares the same column or diagonal; if safe, it places the queen and recurses to the next row, and if no column in a row is safe, it backtracks to the previous row and tries the next alternative there. For 4-Queens, after several conflicting attempts and backtracks, the algorithm eventually finds the valid solution placing queens at (0,1),(1,3),(2,0),(3,2), where no two queens attack each other.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q3</div>
-<div class="q">Explain the KMP string matching algorithm. Compute the failure function for the pattern "ABABCABAB" and explain how matching proceeds. <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>KMP pre-computes a failure function π, where π[q] gives the length of the longest proper prefix of the pattern that is also a suffix ending at position q, allowing the matcher to skip re-comparison of already-matched characters after a mismatch by falling back to π[q-1] instead of restarting. For pattern "ABABCABAB", the computed failure function values are [0,0,1,2,0,1,2,3,4], and during matching, whenever a mismatch occurs after partially matching characters, the algorithm uses this table to resume comparison at the correct offset, giving an overall guaranteed time complexity of O(n+m).</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q4</div>
-<div class="q">Explain the Rabin-Karp string matching algorithm with its rolling hash formula. <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>Rabin-Karp computes a numeric hash for the pattern and for each equal-length window of the text, comparing hash values first and only performing a full character comparison when hashes match (to rule out spurious collisions). The rolling hash formula hash(s+1) = (d·(hash(s) − T[s]·d^(m-1)) + T[s+m]) mod q allows each subsequent window's hash to be computed in O(1) from the previous one, giving an average-case time complexity of O(n+m), though the worst case remains O(nm) if many spurious hash collisions occur.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q5</div>
-<div class="q">Explain the Boyer-Moore string matching algorithm and its bad-character and good-suffix heuristics. <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>Boyer-Moore compares the pattern against the text from right to left at each alignment; on a mismatch, the bad-character heuristic shifts the pattern so the last occurrence of the mismatched text character in the pattern aligns with that position (or skips past it entirely if the character doesn't appear in the pattern), while the good-suffix heuristic uses the already-matched suffix to find the next valid alignment elsewhere in the pattern. The larger of the two suggested shifts is used at each step, giving Boyer-Moore a best-case sub-linear time of O(n/m) and making it the fastest general-purpose string matcher in practice, despite a rare worst case of O(nm).</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q6</div>
-<div class="q">Differentiate between Branch and Bound and Backtracking techniques. <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>Branch and Bound is used for optimization problems and prunes branches using a numeric lower/upper bound comparison against the current best solution, often expanding the most promising node first. Backtracking is used for decision/feasibility problems and prunes branches purely based on whether a partial solution still satisfies the problem's constraints, typically following a strict depth-first exploration order.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q7</div>
-<div class="q">Explain the Naïve string matching algorithm and derive its worst-case time complexity. <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>The Naïve algorithm checks the pattern against the text at every possible starting shift (0 to n−m), comparing characters one by one and sliding forward by exactly one position regardless of match success. Its worst case occurs when the text and pattern consist of highly repetitive characters causing almost-full comparisons at every shift, giving a worst-case time complexity of O((n−m+1)·m), commonly approximated as O(nm).</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q8</div>
-<div class="q">What is Lower Bound Theory in Branch and Bound? Why is a tighter lower bound preferred? <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>Lower Bound Theory provides a guaranteed minimum achievable cost from a given partial solution node, ensuring that the true optimal completion of that branch can never cost less than this bound. A tighter (higher) lower bound is preferred because it allows the algorithm to prune more branches whose bound already exceeds the current best solution, reducing the search space and speeding up the overall Branch and Bound process without sacrificing optimality.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q9</div>
-<div class="q">Compare the four string matching algorithms (Naïve, Rabin-Karp, KMP, Boyer-Moore) on the basis of time complexity and use cases. <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>Naïve matching needs no pre-processing but has a worst case of O(nm); Rabin-Karp adds O(m) hash pre-processing and achieves O(n+m) on average via rolling hashes, suiting multiple-pattern search, though it can degrade to O(nm) with hash collisions. KMP guarantees O(n+m) in every case using its O(m) failure-function pre-processing, making it reliable for worst-case-sensitive applications, while Boyer-Moore, using bad-character and good-suffix heuristics, achieves sub-linear O(n/m) best-case performance and is generally the fastest in practice for large-alphabet text such as English.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q10</div>
-<div class="q">Explain the general backtracking algorithm structure with a flow describing how partial solutions are extended and discarded. <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>Backtracking builds a solution incrementally by trying each available candidate choice to extend the current partial solution, checking at every step whether the choice keeps the partial solution "safe" (consistent with the problem's constraints). If safe, the choice is added and the algorithm recurses to extend it further; if a complete valid solution is reached it is recorded, and whenever no candidate choice remains safe at a given step, the algorithm backtracks by undoing the most recent choice and trying the next alternative at the previous level.</p>
-</div>
-</div>
-</div><!-- end qsection -->
-<!-- CHEAT SHEET -->
-<div class="card" style="margin-top:40px; background:linear-gradient(135deg,#0a1525,#0b0d10); border:2px solid var(--accent);">
-<div style="color:var(--accent); font-family:'Consolas',monospace; font-weight:700; font-size:15px; margin-bottom:14px;">📌 UNIT 4 — MASTER FORMULA CHEAT SHEET</div>
-<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-<div class="formula" style="margin:3px 0; font-size:12px;">TSP Lower Bound = (Σ 2 smallest edges per city) / 2</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">B&amp;B prunes when bound ≥ current best complete solution</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">N-Queens: O(N!) worst case with pruning</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Naïve search: O(nm) worst, O(n) best</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Rabin-Karp rolling hash: O(n+m) average</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">hash(s+1)=(d(hash(s)−T[s]d^(m-1))+T[s+m]) mod q</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">KMP: π[q] = longest prefix=suffix at q; O(n+m) always</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Boyer-Moore: bad-character + good-suffix shifts</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Boyer-Moore best case: O(n/m) — sub-linear</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">KMP is the only algorithm with guaranteed O(n+m) worst case</div>
-</div>
-</div>
-<!-- Unit 4 Footer -->
-<div style="margin-top:50px; padding:20px 24px; border:1px dashed var(--line); border-radius:10px; color:var(--muted); font-size:13px;">
-<div style="color:var(--accent); font-family:'Consolas',monospace; font-weight:700; margin-bottom:6px;">ZYREX // AOA_VAULT — UNIT 4 · Branch &amp; Bound, Backtracking and Pattern Matching</div>
-<p>RTU B.Tech CSE 5th Semester · 5CS4-05 Analysis of Algorithms · Unit 4 of 6</p>
-<p style="margin-top:6px;">📌 Key formulas: TSP lower bound · N-Queens safe-placement check · KMP failure function · Rabin-Karp rolling hash · Boyer-Moore heuristics</p>
-<p style="margin-top:6px;">⚡ Unit 5 — Assignment Problems &amp; Randomized Algorithms can be appended directly below this section.</p>
-</div>
 </div><!-- end unit4 -->
 <hr class="sep"/>
 </div>
