@@ -1,625 +1,440 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<link rel="icon" type="image/png" href="/logo.png?v=4" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="/logo.png?v=4" rel="icon" type="image/png"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Smart Learning Plus // AOA · Unit 3</title>
-<link rel="stylesheet" href="../style.css">
+<link href="../style.css" rel="stylesheet"/>
 <script>if(localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');</script>
 </head>
 <body>
-  <main class="main-wrapper" style="width:100%;">
-    <div class="topbar">
-      <a href="index.html" class="back-btn">⬅ AOA Hub</a>
-      <div class="brand">Smart<span>Learning</span>+ <span style="color:var(--muted);font-weight:400;font-size:14px;">// AOA · Unit 3</span></div>
-      <div class="nav">
-        <a href="index.html">🏠 AOA Hub</a>
-        <a href="#content">📖 Content</a>
-        <a href="#qa">❓ Q&amp;A</a>
-        <a href="unit2.html" class="back-btn" style="background:var(--surface2);border:1px solid var(--border);">← Prev Unit</a>
-        <a href="unit4.html" class="back-btn" style="background:var(--accent);color:#000;border:none;">Next Unit →</a>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="hero">
-        <h1>🪙 Unit 3 — Greedy Method &amp; Dynamic Programming</h1>
-        <p>Knapsack Problem · Job Sequencing · Optimal Merge Patterns · Minimal Spanning Trees · Matrix Chain Multiplication · Longest Common Subsequence · 0/1 Knapsack | Hours: 10</p>
-        <div class="badges" style="margin-top:14px;">
-          <a href="index.html" style="text-decoration:none;"><span class="badge b-teal">← Back to AOA Hub</span></a>
-          <span class="badge b-gold">5CS4-05 · Analysis of Algorithms · RTU</span>
-        </div>
-      </div>
-      <div id="content">
+<main class="main-wrapper" style="width:100%;">
+<div class="topbar">
+<a class="back-btn" href="index.html">⬅ AOA Hub</a>
+<div class="brand">Smart<span>Learning</span>+ <span style="color:var(--muted);font-weight:400;font-size:14px;">// AOA · Unit 3</span></div>
+<div class="nav">
+<a href="index.html">🏠 AOA Hub</a>
+<a href="#content">📖 Content</a>
+<a href="#qa">❓ Q&amp;A</a>
+<a class="back-btn" href="unit2.html" style="background:var(--surface2);border:1px solid var(--border);">← Prev Unit</a>
+<a class="back-btn" href="unit4.html" style="background:var(--accent);color:#000;border:none;">Next Unit →</a>
+</div>
+</div>
+<div class="wrap">
+<div class="hero">
+<h1>🪙 Unit 3 — Greedy Method &amp; Dynamic Programming</h1>
+<p>Knapsack Problem · Job Sequencing · Optimal Merge Patterns · Minimal Spanning Trees · Matrix Chain Multiplication · Longest Common Subsequence · 0/1 Knapsack | Hours: 10</p>
+<div class="badges" style="margin-top:14px;">
+<a href="index.html" style="text-decoration:none;"><span class="badge b-teal">← Back to AOA Hub</span></a>
+<span class="badge b-gold">5CS4-05 · Analysis of Algorithms · RTU</span>
+</div>
+</div>
+<div id="content">
 <div id="unit3">
 <div class="unit-title">🪙 Unit 3 — Greedy Method &amp; Dynamic Programming</div>
-<div class="unit-sub">Greedy Method &middot; Fractional Knapsack Problem &middot; Job Sequencing with Deadlines &middot; Optimal Merge Patterns &middot; Minimal Spanning Trees (Prim's &amp; Kruskal's) &middot; Dynamic Programming &middot; Matrix Chain Multiplication &middot; Longest Common Subsequence &middot; 0/1 Knapsack Problem</div>
-
+<div class="unit-sub">Greedy Method · Fractional Knapsack Problem · Job Sequencing with Deadlines · Optimal Merge Patterns · Minimal Spanning Trees (Prim's &amp; Kruskal's) · Dynamic Programming · Matrix Chain Multiplication · Longest Common Subsequence · 0/1 Knapsack Problem</div>
 <div class="badge-row">
-  <span class="badge b-red">🔥 HIGHEST WEIGHT UNIT — 10 Hours, Numerical-Heavy</span>
-  <span class="badge b-gold">⚠ 10-Mark: 0/1 Knapsack DP, MST (Prim's/Kruskal's), MCM</span>
-  <span class="badge b-teal">✅ Greedy vs DP Difference Asked Almost Every Year</span>
+<span class="badge b-red">🔥 HIGHEST WEIGHT UNIT — 10 Hours, Numerical-Heavy</span>
+<span class="badge b-gold">⚠ 10-Mark: 0/1 Knapsack DP, MST (Prim's/Kruskal's), MCM</span>
+<span class="badge b-teal">✅ Greedy vs DP Difference Asked Almost Every Year</span>
 </div>
-
 <div class="card" style="margin-bottom:28px;">
-  <div style="color:var(--accent2); font-weight:700; margin-bottom:10px;">📑 Unit 3 Quick Navigation</div>
-  <div class="toc" style="columns:2; column-gap:24px;">
-    <div><a href="#u3-greedy">3.1 Greedy Method — Concept &amp; Flowchart</a></div>
-    <div><a href="#u3-knapsack-frac">3.2 Fractional Knapsack Problem</a></div>
-    <div><a href="#u3-jobseq">3.3 Job Sequencing with Deadlines</a></div>
-    <div><a href="#u3-merge">3.4 Optimal Merge Patterns</a></div>
-    <div><a href="#u3-mst">3.5 Minimal Spanning Trees</a></div>
-    <div><a href="#u3-dp">3.6 Dynamic Programming — Concept</a></div>
-    <div><a href="#u3-mcm">3.7 Matrix Chain Multiplication</a></div>
-    <div><a href="#u3-lcs">3.8 Longest Common Subsequence</a></div>
-    <div><a href="#u3-01knap">3.9 0/1 Knapsack Problem (DP)</a></div>
-    <div><a href="#u3-complexity">3.10 Complexity Cheat-Table</a></div>
-    <div><a href="#u3-tables">3.11 Comparison Tables</a></div>
-    <div><a href="#u3-mistakes">3.12 Common Exam Mistakes</a></div>
-    <div><a href="#u3-qa">3.13 RTU Exam Q&amp;A</a></div>
-  </div>
+<div style="color:var(--accent2); font-weight:700; margin-bottom:10px;">📑 Unit 3 Quick Navigation</div>
+<div class="toc" style="columns:2; column-gap:24px;">
+<div><a href="#u3-greedy">3.1 Greedy Method — Concept &amp; Flowchart</a></div>
+<div><a href="#u3-knapsack-frac">3.2 Fractional Knapsack Problem</a></div>
+<div><a href="#u3-jobseq">3.3 Job Sequencing with Deadlines</a></div>
+<div><a href="#u3-merge">3.4 Optimal Merge Patterns</a></div>
+<div><a href="#u3-mst">3.5 Minimal Spanning Trees</a></div>
+<div><a href="#u3-dp">3.6 Dynamic Programming — Concept</a></div>
+<div><a href="#u3-mcm">3.7 Matrix Chain Multiplication</a></div>
+<div><a href="#u3-lcs">3.8 Longest Common Subsequence</a></div>
+<div><a href="#u3-01knap">3.9 0/1 Knapsack Problem (DP)</a></div>
+<div><a href="#u3-complexity">3.10 Complexity Cheat-Table</a></div>
+<div><a href="#u3-tables">3.11 Comparison Tables</a></div>
+<div><a href="#u3-mistakes">3.12 Common Exam Mistakes</a></div>
+<div><a href="#u3-qa">3.13 RTU Exam Q&amp;A</a></div>
 </div>
-
+</div>
 <!-- 3.1 GREEDY METHOD -->
 <h2 class="topic" id="u3-greedy">3.1 Greedy Method — Concept <span class="imp h">FOUNDATION</span></h2>
-
 <div class="card def">
-  <div class="tag">📖 Definition</div>
-  <p style="margin-top:8px;">The <strong>Greedy Method</strong> is a problem-solving strategy that builds up a solution piece by piece, at each step choosing the option that looks <strong>locally optimal (best at that moment)</strong>, without reconsidering earlier choices, in the hope that this sequence of local choices leads to a globally optimal solution.</p>
+<div class="tag">📖 Definition</div>
+<p style="margin-top:8px;">The <strong>Greedy Method</strong> is a problem-solving strategy that builds up a solution piece by piece, at each step choosing the option that looks <strong>locally optimal (best at that moment)</strong>, without reconsidering earlier choices, in the hope that this sequence of local choices leads to a globally optimal solution.</p>
 </div>
-
 <div class="hin">
-  <div class="tag">🗣️ Hinglish Explanation</div>
-  <p style="margin-top:6px;">Greedy approach mein hum har step par "abhi ke liye sabse best" choice lete hain, bina yeh soche ki future mein iska kya effect hoga, aur kabhi bhi piche jaakar decision change nahi karte. Yeh fast aur simple hota hai, lekin hamesha optimal (sabse best) answer nahi deta — sirf un problems ke liye guaranteed optimal hota hai jinme "greedy choice property" aur "optimal substructure" hoti hai.</p>
+<div class="tag">🗣️ Hinglish Explanation</div>
+<p style="margin-top:6px;">Greedy approach mein hum har step par "abhi ke liye sabse best" choice lete hain, bina yeh soche ki future mein iska kya effect hoga, aur kabhi bhi piche jaakar decision change nahi karte. Yeh fast aur simple hota hai, lekin hamesha optimal (sabse best) answer nahi deta — sirf un problems ke liye guaranteed optimal hota hai jinme "greedy choice property" aur "optimal substructure" hoti hai.</p>
 </div>
-
 <h3 class="sub">Key Requirements for Greedy to Work</h3>
 <div class="card">
-  <ul>
-    <li>🎯 <strong>Greedy Choice Property:</strong> A globally optimal solution can be reached by making a locally optimal (greedy) choice at each step.</li>
-    <li>🧩 <strong>Optimal Substructure:</strong> An optimal solution to the problem contains optimal solutions to its sub-problems.</li>
-  </ul>
+<ul>
+<li>🎯 <strong>Greedy Choice Property:</strong> A globally optimal solution can be reached by making a locally optimal (greedy) choice at each step.</li>
+<li>🧩 <strong>Optimal Substructure:</strong> An optimal solution to the problem contains optimal solutions to its sub-problems.</li>
+</ul>
 </div>
-
 <h3 class="sub">General Structure of a Greedy Algorithm</h3>
 <div class="card steps">
-  <ol>
-    <li><strong>Candidate Set:</strong> Identify the full set of candidates/inputs from which the solution will be built (items, jobs, edges, files, etc.).</li>
-    <li><strong>Selection Function / Heuristic:</strong> Define an ordering rule — e.g. sort by profit/weight ratio, by deadline, by edge weight, by file size.</li>
-    <li><strong>Feasibility Check:</strong> At each step, test whether adding the next-best candidate still keeps the partial solution valid (does not violate the capacity/deadline/cycle constraint).</li>
-    <li><strong>Objective Function:</strong> The function being maximised/minimised (total profit, total cost, total weight).</li>
-    <li><strong>Solution Function:</strong> Tests whether a complete solution has been reached (all vertices covered, all slots tried, capacity exhausted).</li>
-  </ol>
+<ol>
+<li><strong>Candidate Set:</strong> Identify the full set of candidates/inputs from which the solution will be built (items, jobs, edges, files, etc.).</li>
+<li><strong>Selection Function / Heuristic:</strong> Define an ordering rule — e.g. sort by profit/weight ratio, by deadline, by edge weight, by file size.</li>
+<li><strong>Feasibility Check:</strong> At each step, test whether adding the next-best candidate still keeps the partial solution valid (does not violate the capacity/deadline/cycle constraint).</li>
+<li><strong>Objective Function:</strong> The function being maximised/minimised (total profit, total cost, total weight).</li>
+<li><strong>Solution Function:</strong> Tests whether a complete solution has been reached (all vertices covered, all slots tried, capacity exhausted).</li>
+</ol>
 </div>
-
 <div class="svgbox">
-<svg viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;width:100%;">
-  <defs>
-    <marker id="arrGreedy" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" style="fill:var(--accent)"/></marker>
-  </defs>
-  <ellipse cx="320" cy="30" rx="90" ry="24" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"/>
-  <text x="320" y="35" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--accent)">START</text>
-
-  <rect x="180" y="80" width="280" height="46" rx="8" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5"/>
-  <text x="320" y="108" text-anchor="middle" font-size="13" style="fill:var(--text)">List all candidates (items / jobs / edges)</text>
-
-  <rect x="150" y="150" width="340" height="46" rx="8" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5"/>
-  <text x="320" y="178" text-anchor="middle" font-size="13" style="fill:var(--text)">Sort by greedy heuristic (ratio / profit / weight)</text>
-
-  <polygon points="320,220 420,270 320,320 220,270" style="fill:var(--amber-light);stroke:var(--amber);stroke-width:1.5"/>
-  <text x="320" y="266" text-anchor="middle" font-size="12" font-weight="700" style="fill:#b45309">Candidates</text>
-  <text x="320" y="282" text-anchor="middle" font-size="12" font-weight="700" style="fill:#b45309">remaining?</text>
-
-  <rect x="170" y="350" width="300" height="46" rx="8" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5"/>
-  <text x="320" y="378" text-anchor="middle" font-size="13" style="fill:var(--text)">Pick next-best candidate</text>
-
-  <polygon points="320,420 440,470 320,520 200,470" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"/>
-  <text x="320" y="466" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--red)">Feasible (fits</text>
-  <text x="320" y="482" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--red)">constraint)?</text>
-
-  <line x1="320" y1="54" x2="320" y2="78" style="stroke:var(--accent);stroke-width:2" marker-end="url(#arrGreedy)"/>
-  <line x1="320" y1="126" x2="320" y2="148" style="stroke:var(--accent);stroke-width:2" marker-end="url(#arrGreedy)"/>
-  <line x1="320" y1="196" x2="320" y2="218" style="stroke:var(--accent);stroke-width:2" marker-end="url(#arrGreedy)"/>
-  <line x1="320" y1="320" x2="320" y2="348" style="stroke:var(--accent);stroke-width:2" marker-end="url(#arrGreedy)"/>
-  <text x="345" y="335" font-size="11" style="fill:var(--green)">yes</text>
-  <line x1="320" y1="396" x2="320" y2="418" style="stroke:var(--accent);stroke-width:2" marker-end="url(#arrGreedy)"/>
-
-  <path d="M 220 470 C 60 470, 60 270, 218 270" style="fill:none;stroke:var(--green);stroke-width:2" marker-end="url(#arrGreedy)"/>
-  <text x="65" y="375" font-size="11" font-weight="700" style="fill:var(--green)">add to</text>
-  <text x="65" y="390" font-size="11" font-weight="700" style="fill:var(--green)">solution</text>
-
-  <path d="M 440 470 C 600 470, 600 270, 422 270" style="fill:none;stroke:var(--muted);stroke-width:2" marker-end="url(#arrGreedy)"/>
-  <text x="565" y="375" font-size="11" font-weight="700" style="fill:var(--muted)">discard /</text>
-  <text x="565" y="390" font-size="11" font-weight="700" style="fill:var(--muted)">reject</text>
-
-  <ellipse cx="320" cy="200" rx="0" ry="0"/>
-  <text x="440" y="250" font-size="11" style="fill:var(--muted)">no</text>
-  <path d="M 420 270 C 520 270, 520 60, 412 32" style="fill:none;stroke:var(--muted);stroke-width:2" marker-end="url(#arrGreedy)"/>
-
-  <ellipse cx="320" cy="30" rx="0" ry="0"/>
-  <ellipse cx="320" cy="540" rx="0" ry="0" style="fill:none"/>
-  <ellipse cx="320" cy="540" rx="90" ry="0"/>
+<svg style="max-width:520px;width:100%;" viewbox="0 0 640 560" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrGreedy" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="3"><path d="M0,0 L8,3 L0,6 Z" style="fill:var(--accent)"></path></marker>
+</defs>
+<ellipse cx="320" cy="30" rx="90" ry="24" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"></ellipse>
+<text font-size="14" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="320" y="35">START</text>
+<rect height="46" rx="8" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5" width="280" x="180" y="80"></rect>
+<text font-size="13" style="fill:var(--text)" text-anchor="middle" x="320" y="108">List all candidates (items / jobs / edges)</text>
+<rect height="46" rx="8" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5" width="340" x="150" y="150"></rect>
+<text font-size="13" style="fill:var(--text)" text-anchor="middle" x="320" y="178">Sort by greedy heuristic (ratio / profit / weight)</text>
+<polygon points="320,220 420,270 320,320 220,270" style="fill:var(--amber-light);stroke:var(--amber);stroke-width:1.5"></polygon>
+<text font-size="12" font-weight="700" style="fill:#b45309" text-anchor="middle" x="320" y="266">Candidates</text>
+<text font-size="12" font-weight="700" style="fill:#b45309" text-anchor="middle" x="320" y="282">remaining?</text>
+<rect height="46" rx="8" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5" width="300" x="170" y="350"></rect>
+<text font-size="13" style="fill:var(--text)" text-anchor="middle" x="320" y="378">Pick next-best candidate</text>
+<polygon points="320,420 440,470 320,520 200,470" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"></polygon>
+<text font-size="12" font-weight="700" style="fill:var(--red)" text-anchor="middle" x="320" y="466">Feasible (fits</text>
+<text font-size="12" font-weight="700" style="fill:var(--red)" text-anchor="middle" x="320" y="482">constraint)?</text>
+<line marker-end="url(#arrGreedy)" style="stroke:var(--accent);stroke-width:2" x1="320" x2="320" y1="54" y2="78"></line>
+<line marker-end="url(#arrGreedy)" style="stroke:var(--accent);stroke-width:2" x1="320" x2="320" y1="126" y2="148"></line>
+<line marker-end="url(#arrGreedy)" style="stroke:var(--accent);stroke-width:2" x1="320" x2="320" y1="196" y2="218"></line>
+<line marker-end="url(#arrGreedy)" style="stroke:var(--accent);stroke-width:2" x1="320" x2="320" y1="320" y2="348"></line>
+<text font-size="11" style="fill:var(--green)" x="345" y="335">yes</text>
+<line marker-end="url(#arrGreedy)" style="stroke:var(--accent);stroke-width:2" x1="320" x2="320" y1="396" y2="418"></line>
+<path d="M 220 470 C 60 470, 60 270, 218 270" marker-end="url(#arrGreedy)" style="fill:none;stroke:var(--green);stroke-width:2"></path>
+<text font-size="11" font-weight="700" style="fill:var(--green)" x="65" y="375">add to</text>
+<text font-size="11" font-weight="700" style="fill:var(--green)" x="65" y="390">solution</text>
+<path d="M 440 470 C 600 470, 600 270, 422 270" marker-end="url(#arrGreedy)" style="fill:none;stroke:var(--muted);stroke-width:2"></path>
+<text font-size="11" font-weight="700" style="fill:var(--muted)" x="565" y="375">discard /</text>
+<text font-size="11" font-weight="700" style="fill:var(--muted)" x="565" y="390">reject</text>
+<ellipse cx="320" cy="200" rx="0" ry="0"></ellipse>
+<text font-size="11" style="fill:var(--muted)" x="440" y="250">no</text>
+<path d="M 420 270 C 520 270, 520 60, 412 32" marker-end="url(#arrGreedy)" style="fill:none;stroke:var(--muted);stroke-width:2"></path>
+<ellipse cx="320" cy="30" rx="0" ry="0"></ellipse>
+<ellipse cx="320" cy="540" rx="0" ry="0" style="fill:none"></ellipse>
+<ellipse cx="320" cy="540" rx="90" ry="0"></ellipse>
 </svg>
 <div class="cap">Fig 3.1 — General flow of any Greedy Algorithm: sort → pick best → check feasibility → loop until candidates exhausted.</div>
 </div>
-
 <h3 class="sub">Advantages, Limitations &amp; Real-World Uses</h3>
 <div class="compare">
-  <div class="compare-card">
-    <h4 style="color:var(--green);">✅ Advantages</h4>
-    <p>Simple to design and implement, usually runs in polynomial time (often O(n log n) due to sorting), needs very little extra memory, and gives exact optimal answers for a well-defined class of problems (matroid-structured problems).</p>
-  </div>
-  <div class="compare-card">
-    <h4 style="color:var(--red);">⚠ Limitations</h4>
-    <p>Never reconsiders a decision once made, so it can get trapped in a locally-optimal but globally-suboptimal solution (classic failure: 0/1 Knapsack). It must be proved correct for each problem separately — there is no universal correctness guarantee.</p>
-  </div>
+<div class="compare-card">
+<h4 style="color:var(--green);">✅ Advantages</h4>
+<p>Simple to design and implement, usually runs in polynomial time (often O(n log n) due to sorting), needs very little extra memory, and gives exact optimal answers for a well-defined class of problems (matroid-structured problems).</p>
+</div>
+<div class="compare-card">
+<h4 style="color:var(--red);">⚠ Limitations</h4>
+<p>Never reconsiders a decision once made, so it can get trapped in a locally-optimal but globally-suboptimal solution (classic failure: 0/1 Knapsack). It must be proved correct for each problem separately — there is no universal correctness guarantee.</p>
+</div>
 </div>
 <div class="keypoint">
-  <span class="icon">📌</span>
-  <span><strong>Real-life analogy:</strong> Giving minimum currency notes/coins for change (coin-change with standard denominations), Huffman encoding for compression, Dijkstra's shortest path, and network routing protocols all use the greedy strategy.</span>
+<span class="icon">📌</span>
+<span><strong>Real-life analogy:</strong> Giving minimum currency notes/coins for change (coin-change with standard denominations), Huffman encoding for compression, Dijkstra's shortest path, and network routing protocols all use the greedy strategy.</span>
 </div>
-
 <!-- 3.2 FRACTIONAL KNAPSACK -->
 <h2 class="topic" id="u3-knapsack-frac">3.2 Fractional Knapsack Problem (Greedy) <span class="imp h">EXAM HOT — NUMERICAL</span></h2>
-
 <div class="card def">
-  <div class="tag">📖 Definition</div>
-  <p style="margin-top:8px;">The <strong>Fractional Knapsack Problem</strong> requires filling a knapsack of capacity W with items (each having a weight and a profit/value) — items can be broken into <strong>fractions</strong> — to maximize the total profit, solved optimally by the greedy strategy of picking items in decreasing order of <strong>profit/weight ratio</strong>.</p>
+<div class="tag">📖 Definition</div>
+<p style="margin-top:8px;">The <strong>Fractional Knapsack Problem</strong> requires filling a knapsack of capacity W with items (each having a weight and a profit/value) — items can be broken into <strong>fractions</strong> — to maximize the total profit, solved optimally by the greedy strategy of picking items in decreasing order of <strong>profit/weight ratio</strong>.</p>
 </div>
-
 <div class="hin">
-  <div class="tag">🗣️ Hinglish</div>
-  <p style="margin-top:6px;">Fractional Knapsack mein item ko todha (fraction mein liya) ja sakta hai — jaise sona ka kuch gram le lo. Strategy simple hai: har item ka profit/weight ratio nikalo, sabse high ratio wale item ko poora utha lo, fir agla, jab tak bag bhar na jaaye — agar last item poora nahi aata toh uska fraction le lo. Yeh greedy approach hamesha optimal solution deta hai is problem ke liye.</p>
+<div class="tag">🗣️ Hinglish</div>
+<p style="margin-top:6px;">Fractional Knapsack mein item ko todha (fraction mein liya) ja sakta hai — jaise sona ka kuch gram le lo. Strategy simple hai: har item ka profit/weight ratio nikalo, sabse high ratio wale item ko poora utha lo, fir agla, jab tak bag bhar na jaaye — agar last item poora nahi aata toh uska fraction le lo. Yeh greedy approach hamesha optimal solution deta hai is problem ke liye.</p>
 </div>
 
-<h3 class="sub">Algorithm</h3>
-<div class="card">
-  <div class="formula">Algorithm: FractionalKnapsack(W, items, n)
-Input:  Knapsack capacity W, item weights weight[1..n], profits profit[1..n]
-Output: Maximum total profit obtained
-
-FractionalKnapsack(W, items, n):
-    1. For each item i = 1 to n:
-           ratio[i] = profit[i] / weight[i]
-           
-    2. Sort all n items in descending order of ratio[i]:
-           ratio[1] &gt;= ratio[2] &gt;= ... &gt;= ratio[n]
-           
-    3. current_weight = 0
-       total_profit   = 0.0
-       
-    4. For each item i (in sorted order):
-           if current_weight + weight[i] &lt;= W:
-               current_weight = current_weight + weight[i]
-               total_profit   = total_profit + profit[i]
-           else:
-               remaining_capacity = W - current_weight
-               total_profit = total_profit + profit[i] * (remaining_capacity / weight[i])
-               break                    // Knapsack is completely full
-               
-    5. return total_profit</div>
-</div>
 
 <h3 class="sub">🖥️ Step-by-Step Simulation</h3>
 <div class="card example">
-  <div class="tag">💡 Numerical Example: W=50, Items (profit,weight): (60,10),(100,20),(120,30)</div>
-  <p style="margin-top:6px;">Ratios: 60/10=6, 100/20=5, 120/30=4 → sort by ratio: Item1(6), Item2(5), Item3(4).</p>
-  <table style="margin-top:10px;">
-    <tr><th>Step</th><th>Item taken</th><th>Fraction</th><th>Weight used</th><th>Capacity left</th><th>Profit added</th></tr>
-    <tr><td>1</td><td>Item1 (60,10)</td><td>1 (full)</td><td>10</td><td>50−10 = 40</td><td>60</td></tr>
-    <tr><td>2</td><td>Item2 (100,20)</td><td>1 (full)</td><td>20</td><td>40−20 = 20</td><td>100</td></tr>
-    <tr><td>3</td><td>Item3 (120,30)</td><td>20/30 = 2/3</td><td>20</td><td>20−20 = 0</td><td class="hi">120×2/3 = 80</td></tr>
-  </table>
-  <div class="formula">Total Profit = 60 + 100 + 80 = <strong>240</strong>  (knapsack fully utilised — 50/50)</div>
+<div class="tag">💡 Numerical Example: W=50, Items (profit,weight): (60,10),(100,20),(120,30)</div>
+<p style="margin-top:6px;">Ratios: 60/10=6, 100/20=5, 120/30=4 → sort by ratio: Item1(6), Item2(5), Item3(4).</p>
+<table style="margin-top:10px;">
+<tr><th>Step</th><th>Item taken</th><th>Fraction</th><th>Weight used</th><th>Capacity left</th><th>Profit added</th></tr>
+<tr><td>1</td><td>Item1 (60,10)</td><td>1 (full)</td><td>10</td><td>50−10 = 40</td><td>60</td></tr>
+<tr><td>2</td><td>Item2 (100,20)</td><td>1 (full)</td><td>20</td><td>40−20 = 20</td><td>100</td></tr>
+<tr><td>3</td><td>Item3 (120,30)</td><td>20/30 = 2/3</td><td>20</td><td>20−20 = 0</td><td class="hi">120×2/3 = 80</td></tr>
+</table>
+<div class="formula">Total Profit = 60 + 100 + 80 = <strong>240</strong>  (knapsack fully utilised — 50/50)</div>
 </div>
-
 <h3 class="sub">Why Greedy is Provably Optimal Here</h3>
 <div class="card">
-  <p>This can be proved by an <strong>exchange argument</strong>: suppose an optimal solution does not pick items in decreasing ratio order. Then two adjacent items can be swapped (moving more of the higher-ratio item in, and less of the lower-ratio item) without decreasing total profit — because fractions are allowed, there is no "wasted" leftover capacity, so the greedy choice never costs anything.</p>
+<p>This can be proved by an <strong>exchange argument</strong>: suppose an optimal solution does not pick items in decreasing ratio order. Then two adjacent items can be swapped (moving more of the higher-ratio item in, and less of the lower-ratio item) without decreasing total profit — because fractions are allowed, there is no "wasted" leftover capacity, so the greedy choice never costs anything.</p>
 </div>
 <div class="keypoint">
-  <span class="icon">📌</span>
-  <span><strong>Complexity:</strong> Sorting dominates — O(n log n) time, O(1) extra space (in-place greedy scan after sort).</span>
+<span class="icon">📌</span>
+<span><strong>Complexity:</strong> Sorting dominates — O(n log n) time, O(1) extra space (in-place greedy scan after sort).</span>
 </div>
-
 <!-- 3.3 JOB SEQUENCING -->
 <h2 class="topic" id="u3-jobseq">3.3 Job Sequencing with Deadlines (Greedy) <span class="imp h">EXAM HOT</span></h2>
-
 <div class="card def">
-  <div class="tag">📖 Definition</div>
-  <p style="margin-top:8px;"><strong>Job Sequencing with Deadlines</strong> is the problem of scheduling a set of jobs, each with a <strong>deadline</strong> and a <strong>profit</strong>, on a single processor (one job per unit time slot) to <strong>maximize total profit</strong>, where profit is earned only if a job completes within its deadline.</p>
+<div class="tag">📖 Definition</div>
+<p style="margin-top:8px;"><strong>Job Sequencing with Deadlines</strong> is the problem of scheduling a set of jobs, each with a <strong>deadline</strong> and a <strong>profit</strong>, on a single processor (one job per unit time slot) to <strong>maximize total profit</strong>, where profit is earned only if a job completes within its deadline.</p>
 </div>
-
 <div class="hin">
-  <div class="tag">🗣️ Hinglish</div>
-  <p style="margin-top:6px;">Har job ek deadline aur profit ke saath aati hai. Hum jobs ko profit ke decreasing order mein sort karte hain, aur har job ko uske deadline se ek slot pehle, sabse late available free slot mein fit karne ki koshish karte hain (taaki earlier slots dusri jobs ke liye free rahein). Agar koi free slot nahi milta deadline tak, toh job skip kar di jaati hai.</p>
+<div class="tag">🗣️ Hinglish</div>
+<p style="margin-top:6px;">Har job ek deadline aur profit ke saath aati hai. Hum jobs ko profit ke decreasing order mein sort karte hain, aur har job ko uske deadline se ek slot pehle, sabse late available free slot mein fit karne ki koshish karte hain (taaki earlier slots dusri jobs ke liye free rahein). Agar koi free slot nahi milta deadline tak, toh job skip kar di jaati hai.</p>
 </div>
 
-<h3 class="sub">Algorithm</h3>
-<div class="card">
-  <div class="formula">Algorithm: JobSequencingWithDeadlines(Jobs, n)
-Input:  Set of n jobs with profits profit[1..n] and deadlines deadline[1..n]
-Output: Scheduled job slots and maximum total profit
-
-JobSequencingWithDeadlines(Jobs, n):
-    1. Sort all jobs in descending order of profit:
-           profit[1] &gt;= profit[2] &gt;= ... &gt;= profit[n]
-           
-    2. Find maximum deadline:
-           d_max = max(deadline[1], deadline[2], ..., deadline[n])
-           
-    3. Initialize time slots:
-           slot[1..d_max] = EMPTY
-           total_profit   = 0
-           
-    4. For i = 1 to n:
-           // Search backwards for the latest free slot before or at job's deadline
-           for k = min(d_max, deadline[i]) down to 1:
-               if slot[k] == EMPTY:
-                   slot[k] = job[i]             // Assign job i to slot k
-                   total_profit = total_profit + profit[i]
-                   break
-                   
-    5. return slot[1..d_max], total_profit</div>
-</div>
 
 <div class="svgbox">
-<svg viewBox="0 0 620 340" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%;">
-  <defs>
-    <marker id="arrJob" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" style="fill:var(--accent)"/></marker>
-  </defs>
-  <ellipse cx="310" cy="26" rx="80" ry="22" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"/>
-  <text x="310" y="31" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--accent)">Sort jobs ↓profit</text>
-
-  <rect x="170" y="68" width="280" height="42" rx="8" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5"/>
-  <text x="310" y="94" text-anchor="middle" font-size="12.5" style="fill:var(--text)">Take next job Ji (highest profit left)</text>
-
-  <polygon points="310,135 430,180 310,225 190,180" style="fill:var(--amber-light);stroke:var(--amber);stroke-width:1.5"/>
-  <text x="310" y="176" text-anchor="middle" font-size="12" font-weight="700" style="fill:#b45309">Free slot ≤</text>
-  <text x="310" y="192" text-anchor="middle" font-size="12" font-weight="700" style="fill:#b45309">deadline(Ji)?</text>
-
-  <rect x="150" y="255" width="180" height="42" rx="8" style="fill:var(--green-light);stroke:var(--green);stroke-width:1.5"/>
-  <text x="240" y="281" text-anchor="middle" font-size="12.5" style="fill:#065f46">Place Ji in that slot</text>
-
-  <rect x="360" y="255" width="180" height="42" rx="8" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"/>
-  <text x="450" y="281" text-anchor="middle" font-size="12.5" style="fill:var(--red)">Reject Ji</text>
-
-  <line x1="310" y1="48" x2="310" y2="66" style="stroke:var(--accent);stroke-width:2" marker-end="url(#arrJob)"/>
-  <line x1="310" y1="110" x2="310" y2="133" style="stroke:var(--accent);stroke-width:2" marker-end="url(#arrJob)"/>
-  <line x1="270" y1="210" x2="240" y2="253" style="stroke:var(--green);stroke-width:2" marker-end="url(#arrJob)"/>
-  <text x="200" y="230" font-size="11" style="fill:var(--green)">yes</text>
-  <line x1="350" y1="210" x2="440" y2="253" style="stroke:var(--red);stroke-width:2" marker-end="url(#arrJob)"/>
-  <text x="400" y="230" font-size="11" style="fill:var(--red)">no</text>
-
-  <path d="M 240 297 C 60 320, 60 90, 168 90" style="fill:none;stroke:var(--muted);stroke-width:2" marker-end="url(#arrJob)"/>
-  <path d="M 450 297 C 590 320, 590 90, 452 90" style="fill:none;stroke:var(--muted);stroke-width:2" marker-end="url(#arrJob)"/>
-  <text x="60" y="200" font-size="11" style="fill:var(--muted)">next job</text>
-  <text x="555" y="200" font-size="11" style="fill:var(--muted)">next job</text>
+<svg style="max-width:480px;width:100%;" viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrJob" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="3"><path d="M0,0 L8,3 L0,6 Z" style="fill:var(--accent)"></path></marker>
+</defs>
+<ellipse cx="310" cy="26" rx="80" ry="22" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"></ellipse>
+<text font-size="13" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="310" y="31">Sort jobs ↓profit</text>
+<rect height="42" rx="8" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5" width="280" x="170" y="68"></rect>
+<text font-size="12.5" style="fill:var(--text)" text-anchor="middle" x="310" y="94">Take next job Ji (highest profit left)</text>
+<polygon points="310,135 430,180 310,225 190,180" style="fill:var(--amber-light);stroke:var(--amber);stroke-width:1.5"></polygon>
+<text font-size="12" font-weight="700" style="fill:#b45309" text-anchor="middle" x="310" y="176">Free slot ≤</text>
+<text font-size="12" font-weight="700" style="fill:#b45309" text-anchor="middle" x="310" y="192">deadline(Ji)?</text>
+<rect height="42" rx="8" style="fill:var(--green-light);stroke:var(--green);stroke-width:1.5" width="180" x="150" y="255"></rect>
+<text font-size="12.5" style="fill:#065f46" text-anchor="middle" x="240" y="281">Place Ji in that slot</text>
+<rect height="42" rx="8" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5" width="180" x="360" y="255"></rect>
+<text font-size="12.5" style="fill:var(--red)" text-anchor="middle" x="450" y="281">Reject Ji</text>
+<line marker-end="url(#arrJob)" style="stroke:var(--accent);stroke-width:2" x1="310" x2="310" y1="48" y2="66"></line>
+<line marker-end="url(#arrJob)" style="stroke:var(--accent);stroke-width:2" x1="310" x2="310" y1="110" y2="133"></line>
+<line marker-end="url(#arrJob)" style="stroke:var(--green);stroke-width:2" x1="270" x2="240" y1="210" y2="253"></line>
+<text font-size="11" style="fill:var(--green)" x="200" y="230">yes</text>
+<line marker-end="url(#arrJob)" style="stroke:var(--red);stroke-width:2" x1="350" x2="440" y1="210" y2="253"></line>
+<text font-size="11" style="fill:var(--red)" x="400" y="230">no</text>
+<path d="M 240 297 C 60 320, 60 90, 168 90" marker-end="url(#arrJob)" style="fill:none;stroke:var(--muted);stroke-width:2"></path>
+<path d="M 450 297 C 590 320, 590 90, 452 90" marker-end="url(#arrJob)" style="fill:none;stroke:var(--muted);stroke-width:2"></path>
+<text font-size="11" style="fill:var(--muted)" x="60" y="200">next job</text>
+<text font-size="11" style="fill:var(--muted)" x="555" y="200">next job</text>
 </svg>
 <div class="cap">Fig 3.2 — Decision flow for placing each job into the latest available free slot.</div>
 </div>
-
 <h3 class="sub">🖥️ Step-by-Step Simulation</h3>
 <div class="card example">
-  <div class="tag">💡 Numerical Example</div>
-  <p style="margin-top:6px;">Jobs (Job, Deadline, Profit): J1(2,100), J2(1,19), J3(2,27), J4(1,25), J5(3,15) — sorted by profit: J1(100), J3(27), J4(25), J2(19), J5(15). Max deadline = 3, so slots [1][2][3].</p>
-  <table style="margin-top:10px;">
-    <tr><th>Job (d,p)</th><th>Latest free slot ≤ d</th><th>Action</th><th>Slot 1</th><th>Slot 2</th><th>Slot 3</th></tr>
-    <tr><td>J1 (2,100)</td><td>slot 2 free</td><td class="hi">Placed</td><td>—</td><td>J1</td><td>—</td></tr>
-    <tr><td>J3 (2,27)</td><td>slot 2 taken → slot 1 free</td><td class="hi">Placed</td><td>J3</td><td>J1</td><td>—</td></tr>
-    <tr><td>J4 (1,25)</td><td>slot 1 taken, no earlier slot</td><td class="warn2">Rejected</td><td>J3</td><td>J1</td><td>—</td></tr>
-    <tr><td>J2 (1,19)</td><td>slot 1 taken</td><td class="warn2">Rejected</td><td>J3</td><td>J1</td><td>—</td></tr>
-    <tr><td>J5 (3,15)</td><td>slot 3 free</td><td class="hi">Placed</td><td>J3</td><td>J1</td><td>J5</td></tr>
-  </table>
-  <div class="formula">Selected jobs: J3, J1, J5 | Total Profit = 27+100+15 = <strong>142</strong>
+<div class="tag">💡 Numerical Example</div>
+<p style="margin-top:6px;">Jobs (Job, Deadline, Profit): J1(2,100), J2(1,19), J3(2,27), J4(1,25), J5(3,15) — sorted by profit: J1(100), J3(27), J4(25), J2(19), J5(15). Max deadline = 3, so slots [1][2][3].</p>
+<table style="margin-top:10px;">
+<tr><th>Job (d,p)</th><th>Latest free slot ≤ d</th><th>Action</th><th>Slot 1</th><th>Slot 2</th><th>Slot 3</th></tr>
+<tr><td>J1 (2,100)</td><td>slot 2 free</td><td class="hi">Placed</td><td>—</td><td>J1</td><td>—</td></tr>
+<tr><td>J3 (2,27)</td><td>slot 2 taken → slot 1 free</td><td class="hi">Placed</td><td>J3</td><td>J1</td><td>—</td></tr>
+<tr><td>J4 (1,25)</td><td>slot 1 taken, no earlier slot</td><td class="warn2">Rejected</td><td>J3</td><td>J1</td><td>—</td></tr>
+<tr><td>J2 (1,19)</td><td>slot 1 taken</td><td class="warn2">Rejected</td><td>J3</td><td>J1</td><td>—</td></tr>
+<tr><td>J5 (3,15)</td><td>slot 3 free</td><td class="hi">Placed</td><td>J3</td><td>J1</td><td>J5</td></tr>
+</table>
+<div class="formula">Selected jobs: J3, J1, J5 | Total Profit = 27+100+15 = <strong>142</strong>
 (Note: if only deadlines up to max=2 are considered, i.e. slot 3 does not exist, J5 is rejected and profit = 127 — always re-check d_max from the actual job list first.)</div>
 </div>
 <div class="keypoint">
-  <span class="icon">📌</span>
-  <span><strong>Optimisation:</strong> Linear scanning for "latest free slot" is O(n²) in the worst case; using a <strong>Disjoint Set (Union-Find)</strong> over slots reduces this to nearly O(n α(n)). Overall complexity with sorting: O(n log n) + O(n²) (array) or O(n log n) (union-find version).</span>
+<span class="icon">📌</span>
+<span><strong>Optimisation:</strong> Linear scanning for "latest free slot" is O(n²) in the worst case; using a <strong>Disjoint Set (Union-Find)</strong> over slots reduces this to nearly O(n α(n)). Overall complexity with sorting: O(n log n) + O(n²) (array) or O(n log n) (union-find version).</span>
 </div>
-
 <!-- 3.4 OPTIMAL MERGE -->
 <h2 class="topic" id="u3-merge">3.4 Optimal Merge Patterns (Greedy) <span class="imp m">5-MARK</span></h2>
-
 <div class="card def">
-  <div class="tag">📖 Definition</div>
-  <p style="margin-top:8px;">The <strong>Optimal Merge Pattern</strong> problem finds the order in which a set of sorted files (of given sizes) should be pairwise merged so that the <strong>total number of record comparisons (cost)</strong> across all merges is minimized, solved greedily by always merging the <strong>two smallest</strong> files/lists available at each step.</p>
+<div class="tag">📖 Definition</div>
+<p style="margin-top:8px;">The <strong>Optimal Merge Pattern</strong> problem finds the order in which a set of sorted files (of given sizes) should be pairwise merged so that the <strong>total number of record comparisons (cost)</strong> across all merges is minimized, solved greedily by always merging the <strong>two smallest</strong> files/lists available at each step.</p>
 </div>
-
 <div class="hin">
-  <div class="tag">🗣️ Hinglish</div>
-  <p style="margin-top:6px;">Jab humein multiple sorted files ko ek single sorted file mein merge karna hota hai, toh order important hai — galat order se zyada comparisons lagte hain. Greedy strategy: hamesha do sabse chhoti files ko pehle merge karo, unka result wapas list mein daalo, aur phir se do sabse chhoti uthao. Yeh exactly Huffman coding jaisi technique hai aur min-heap se efficiently implement hoti hai.</p>
+<div class="tag">🗣️ Hinglish</div>
+<p style="margin-top:6px;">Jab humein multiple sorted files ko ek single sorted file mein merge karna hota hai, toh order important hai — galat order se zyada comparisons lagte hain. Greedy strategy: hamesha do sabse chhoti files ko pehle merge karo, unka result wapas list mein daalo, aur phir se do sabse chhoti uthao. Yeh exactly Huffman coding jaisi technique hai aur min-heap se efficiently implement hoti hai.</p>
 </div>
 
-<h3 class="sub">Algorithm</h3>
-<div class="card">
-  <div class="formula">Algorithm: OptimalMergePatterns(files, n)
-Input:  Array file_sizes[1..n]
-Output: Minimum total merge cost
-
-OptimalMergePatterns(files, n):
-    1. Insert all n file sizes into a Min-Priority-Queue (Min-Heap) H
-    
-    2. total_cost = 0
-    
-    3. while H.size() &gt; 1:
-           // Greedily extract the two smallest files
-           x = H.extractMin()
-           y = H.extractMin()
-           
-           merged_size = x + y
-           total_cost  = total_cost + merged_size
-           
-           // Insert the merged file back into the heap
-           H.insert(merged_size)
-           
-    4. return total_cost                        // Total weighted record movements</div>
-</div>
 
 <h3 class="sub">🖥️ Step-by-Step Simulation (Min-Heap Trace)</h3>
 <div class="card example">
-  <div class="tag">💡 Numerical Example: Files of sizes 20, 30, 10, 5</div>
-  <table style="margin-top:10px;">
-    <tr><th>Step</th><th>Heap contents (sorted)</th><th>Extract 2 smallest</th><th>Merge cost</th><th>Insert back</th></tr>
-    <tr><td>1</td><td>5, 10, 20, 30</td><td>5, 10</td><td>15</td><td>15, 20, 30</td></tr>
-    <tr><td>2</td><td>15, 20, 30</td><td>15, 20</td><td>35</td><td>35, 30</td></tr>
-    <tr><td>3</td><td>30, 35</td><td>30, 35</td><td>65</td><td>65</td></tr>
-  </table>
-  <div class="formula">Total Merge Cost = 15 + 35 + 65 = <strong>115</strong></div>
+<div class="tag">💡 Numerical Example: Files of sizes 20, 30, 10, 5</div>
+<table style="margin-top:10px;">
+<tr><th>Step</th><th>Heap contents (sorted)</th><th>Extract 2 smallest</th><th>Merge cost</th><th>Insert back</th></tr>
+<tr><td>1</td><td>5, 10, 20, 30</td><td>5, 10</td><td>15</td><td>15, 20, 30</td></tr>
+<tr><td>2</td><td>15, 20, 30</td><td>15, 20</td><td>35</td><td>35, 30</td></tr>
+<tr><td>3</td><td>30, 35</td><td>30, 35</td><td>65</td><td>65</td></tr>
+</table>
+<div class="formula">Total Merge Cost = 15 + 35 + 65 = <strong>115</strong></div>
 </div>
-
 <div class="svgbox">
-<svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg" style="max-width:360px;width:100%;">
-  <circle cx="230" cy="30" r="26" style="fill:var(--purple-light);stroke:var(--purple);stroke-width:1.5"/>
-  <text x="230" y="35" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--purple)">65</text>
-  <circle cx="140" cy="100" r="24" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"/>
-  <text x="140" y="105" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--accent)">30</text>
-  <circle cx="320" cy="100" r="24" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"/>
-  <text x="320" y="105" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--accent)">35</text>
-  <circle cx="260" cy="170" r="22" style="fill:var(--green-light);stroke:var(--green);stroke-width:1.5"/>
-  <text x="260" y="175" text-anchor="middle" font-size="12" font-weight="700" style="fill:#065f46">15</text>
-  <circle cx="380" cy="170" r="22" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5"/>
-  <text x="380" y="175" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--text)">20</text>
-  <circle cx="220" cy="230" r="20" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5"/>
-  <text x="220" y="235" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--text)">5</text>
-  <circle cx="300" cy="230" r="20" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5"/>
-  <text x="300" y="235" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--text)">10</text>
-  <line x1="230" y1="56" x2="140" y2="76" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="230" y1="56" x2="320" y2="76" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="140" y1="124" x2="260" y2="148" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="140" y1="124" x2="380" y2="148" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="260" y1="192" x2="220" y2="210" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="260" y1="192" x2="300" y2="210" style="stroke:var(--border2);stroke-width:1.5"/>
+<svg style="max-width:360px;width:100%;" viewbox="0 0 460 260" xmlns="http://www.w3.org/2000/svg">
+<circle cx="230" cy="30" r="26" style="fill:var(--purple-light);stroke:var(--purple);stroke-width:1.5"></circle>
+<text font-size="13" font-weight="700" style="fill:var(--purple)" text-anchor="middle" x="230" y="35">65</text>
+<circle cx="140" cy="100" r="24" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"></circle>
+<text font-size="13" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="140" y="105">30</text>
+<circle cx="320" cy="100" r="24" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"></circle>
+<text font-size="13" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="320" y="105">35</text>
+<circle cx="260" cy="170" r="22" style="fill:var(--green-light);stroke:var(--green);stroke-width:1.5"></circle>
+<text font-size="12" font-weight="700" style="fill:#065f46" text-anchor="middle" x="260" y="175">15</text>
+<circle cx="380" cy="170" r="22" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5"></circle>
+<text font-size="12" font-weight="700" style="fill:var(--text)" text-anchor="middle" x="380" y="175">20</text>
+<circle cx="220" cy="230" r="20" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5"></circle>
+<text font-size="11" font-weight="700" style="fill:var(--text)" text-anchor="middle" x="220" y="235">5</text>
+<circle cx="300" cy="230" r="20" style="fill:var(--surface);stroke:var(--border2);stroke-width:1.5"></circle>
+<text font-size="11" font-weight="700" style="fill:var(--text)" text-anchor="middle" x="300" y="235">10</text>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="230" x2="140" y1="56" y2="76"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="230" x2="320" y1="56" y2="76"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="140" x2="260" y1="124" y2="148"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="140" x2="380" y1="124" y2="148"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="260" x2="220" y1="192" y2="210"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="260" x2="300" y1="192" y2="210"></line>
 </svg>
 <div class="cap">Fig 3.3 — Merge tree (identical structure to a Huffman coding tree): leaves = original file sizes, internal nodes = merge costs.</div>
 </div>
 <div class="keypoint">
-  <span class="icon">📌</span>
-  <span><strong>Complexity:</strong> With a min-heap, each extract-min/insert is O(log n) and there are (n−1) merges → total O(n log n). This is exactly the same technique used to build a Huffman coding tree.</span>
+<span class="icon">📌</span>
+<span><strong>Complexity:</strong> With a min-heap, each extract-min/insert is O(log n) and there are (n−1) merges → total O(n log n). This is exactly the same technique used to build a Huffman coding tree.</span>
 </div>
-
 <!-- 3.5 MST -->
 <h2 class="topic" id="u3-mst">3.5 Minimal Spanning Trees — Prim's &amp; Kruskal's (Greedy) <span class="imp h">EXAM HOT — 10 MARK</span></h2>
-
 <div class="card def">
-  <div class="tag">📖 Definition</div>
-  <p style="margin-top:8px;">A <strong>Minimum Spanning Tree (MST)</strong> of a connected, weighted, undirected graph is a subset of its edges that connects all vertices together, without any cycles, while minimizing the total edge weight. <strong>Prim's</strong> and <strong>Kruskal's</strong> algorithms are two classic greedy methods to construct an MST.</p>
+<div class="tag">📖 Definition</div>
+<p style="margin-top:8px;">A <strong>Minimum Spanning Tree (MST)</strong> of a connected, weighted, undirected graph is a subset of its edges that connects all vertices together, without any cycles, while minimizing the total edge weight. <strong>Prim's</strong> and <strong>Kruskal's</strong> algorithms are two classic greedy methods to construct an MST.</p>
 </div>
-
 <div class="hin">
-  <div class="tag">🗣️ Hinglish</div>
-  <p style="margin-top:6px;">MST woh tree hai jo graph ke saare vertices ko jodta hai minimum total edge weight ke saath, bina koi cycle banaye. Prim's algorithm ek vertex se start karke tree ko grow karta hai (har baar minimum weight wala connecting edge jodte hue), jabki Kruskal's algorithm saare edges ko weight ke according sort karke, cycle avoid karte hue, sabse chhote edges choose karta hai.</p>
+<div class="tag">🗣️ Hinglish</div>
+<p style="margin-top:6px;">MST woh tree hai jo graph ke saare vertices ko jodta hai minimum total edge weight ke saath, bina koi cycle banaye. Prim's algorithm ek vertex se start karke tree ko grow karta hai (har baar minimum weight wala connecting edge jodte hue), jabki Kruskal's algorithm saare edges ko weight ke according sort karke, cycle avoid karte hue, sabse chhote edges choose karta hai.</p>
 </div>
 
-<h3 class="sub">Prim's Algorithm</h3>
-<div class="card">
-  <div class="formula">Algorithm: PrimMST(G = (V, E))
-Input:  Connected, weighted undirected graph G with vertices V and edges E
-Output: Set of edges forming Minimum Spanning Tree (MST)
 
-PrimMST(G = (V, E)):
-    1. For each vertex v ∈ V:
-           key[v]    = ∞
-           parent[v] = NULL
-           
-    2. Select an arbitrary start vertex s ∈ V:
-           key[s] = 0
-           
-    3. Initialize Min-Priority-Queue Q containing all vertices V keyed by key[v]
-    
-    4. while Q is not empty:
-           u = Q.extractMin()                  // Vertex with minimum key
-           
-           for each neighbor v of u:
-               weight = edge_weight(u, v)
-               if v ∈ Q and weight &lt; key[v]:
-                   parent[v] = u
-                   key[v]    = weight
-                   Q.decreaseKey(v, weight)
-                   
-    5. return MST edges: {(parent[v], v) for all v ≠ s}</div>
-  <p>Implemented efficiently using a min-priority-queue; grows the tree vertex by vertex.</p>
-</div>
 
-<h3 class="sub">Kruskal's Algorithm</h3>
-<div class="card">
-  <div class="formula">Algorithm: KruskalMST(G = (V, E))
-Input:  Connected, weighted undirected graph G with vertices V and edges E
-Output: Set of edges forming Minimum Spanning Tree (MST)
-
-KruskalMST(G = (V, E)):
-    1. MST = ∅                                 // Initialize empty edge set
-    
-    2. For each vertex v ∈ V:
-           MakeSet(v)                          // Disjoint Set initialization
-           
-    3. Sort all edges E in non-decreasing order of weight:
-           w(e₁) &lt;= w(e₂) &lt;= ... &lt;= w(e_m)
-           
-    4. For each edge (u, v) ∈ E in sorted order:
-           if FindSet(u) ≠ FindSet(v):         // If u and v belong to different components (no cycle)
-               MST = MST ∪ {(u, v)}
-               Union(u, v)
-               if |MST| == |V| - 1:
-                   break                       // MST is complete with (V - 1) edges
-                   
-    5. return MST</div>
-  <p>Uses the <strong>Union-Find (Disjoint Set)</strong> data structure to efficiently detect cycles; grows the forest edge by edge.</p>
-</div>
 
 <h3 class="sub">🖥️ Fully Worked Graph Example</h3>
 <div class="svgbox">
-<svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" style="max-width:420px;width:100%;">
-  <line x1="80" y1="60" x2="240" y2="40" style="stroke:var(--border2);stroke-width:2"/>
-  <text x="150" y="42" font-size="12" style="fill:var(--muted)">4</text>
-  <line x1="80" y1="60" x2="80" y2="220" style="stroke:var(--border2);stroke-width:2"/>
-  <text x="60" y="145" font-size="12" style="fill:var(--muted)">8</text>
-  <line x1="240" y1="40" x2="400" y2="60" style="stroke:var(--border2);stroke-width:2"/>
-  <text x="320" y="42" font-size="12" style="fill:var(--muted)">8</text>
-  <line x1="240" y1="40" x2="80" y2="220" style="stroke:var(--border2);stroke-width:2"/>
-  <text x="150" y="145" font-size="12" style="fill:var(--muted)">11</text>
-  <line x1="240" y1="40" x2="240" y2="200" style="stroke:var(--border2);stroke-width:2"/>
-  <text x="248" y="120" font-size="12" style="fill:var(--muted)">7</text>
-  <line x1="400" y1="60" x2="240" y2="200" style="stroke:var(--border2);stroke-width:2"/>
-  <text x="330" y="130" font-size="12" style="fill:var(--muted)">4</text>
-  <line x1="80" y1="220" x2="240" y2="200" style="stroke:var(--border2);stroke-width:2"/>
-  <text x="155" y="225" font-size="12" style="fill:var(--muted)">2</text>
-  <line x1="80" y1="220" x2="240" y2="280" style="stroke:var(--border2);stroke-width:2"/>
-  <text x="150" y="260" font-size="12" style="fill:var(--muted)">7</text>
-  <line x1="240" y1="200" x2="240" y2="280" style="stroke:var(--border2);stroke-width:2"/>
-  <text x="248" y="245" font-size="12" style="fill:var(--muted)">6</text>
-  <line x1="400" y1="60" x2="240" y2="280" style="stroke:var(--border2);stroke-width:2"/>
-  <text x="345" y="180" font-size="12" style="fill:var(--muted)">14</text>
-
-  <circle cx="80" cy="60" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"/><text x="80" y="65" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--accent)">A</text>
-  <circle cx="240" cy="40" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"/><text x="240" y="45" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--accent)">B</text>
-  <circle cx="400" cy="60" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"/><text x="400" y="65" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--accent)">C</text>
-  <circle cx="240" cy="200" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"/><text x="240" y="205" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--accent)">D</text>
-  <circle cx="80" cy="220" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"/><text x="80" y="225" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--accent)">E</text>
-  <circle cx="240" cy="280" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"/><text x="240" y="285" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--accent)">F</text>
+<svg style="max-width:420px;width:100%;" viewbox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+<line style="stroke:var(--border2);stroke-width:2" x1="80" x2="240" y1="60" y2="40"></line>
+<text font-size="12" style="fill:var(--muted)" x="150" y="42">4</text>
+<line style="stroke:var(--border2);stroke-width:2" x1="80" x2="80" y1="60" y2="220"></line>
+<text font-size="12" style="fill:var(--muted)" x="60" y="145">8</text>
+<line style="stroke:var(--border2);stroke-width:2" x1="240" x2="400" y1="40" y2="60"></line>
+<text font-size="12" style="fill:var(--muted)" x="320" y="42">8</text>
+<line style="stroke:var(--border2);stroke-width:2" x1="240" x2="80" y1="40" y2="220"></line>
+<text font-size="12" style="fill:var(--muted)" x="150" y="145">11</text>
+<line style="stroke:var(--border2);stroke-width:2" x1="240" x2="240" y1="40" y2="200"></line>
+<text font-size="12" style="fill:var(--muted)" x="248" y="120">7</text>
+<line style="stroke:var(--border2);stroke-width:2" x1="400" x2="240" y1="60" y2="200"></line>
+<text font-size="12" style="fill:var(--muted)" x="330" y="130">4</text>
+<line style="stroke:var(--border2);stroke-width:2" x1="80" x2="240" y1="220" y2="200"></line>
+<text font-size="12" style="fill:var(--muted)" x="155" y="225">2</text>
+<line style="stroke:var(--border2);stroke-width:2" x1="80" x2="240" y1="220" y2="280"></line>
+<text font-size="12" style="fill:var(--muted)" x="150" y="260">7</text>
+<line style="stroke:var(--border2);stroke-width:2" x1="240" x2="240" y1="200" y2="280"></line>
+<text font-size="12" style="fill:var(--muted)" x="248" y="245">6</text>
+<line style="stroke:var(--border2);stroke-width:2" x1="400" x2="240" y1="60" y2="280"></line>
+<text font-size="12" style="fill:var(--muted)" x="345" y="180">14</text>
+<circle cx="80" cy="60" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"></circle><text font-size="13" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="80" y="65">A</text>
+<circle cx="240" cy="40" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"></circle><text font-size="13" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="240" y="45">B</text>
+<circle cx="400" cy="60" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"></circle><text font-size="13" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="400" y="65">C</text>
+<circle cx="240" cy="200" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"></circle><text font-size="13" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="240" y="205">D</text>
+<circle cx="80" cy="220" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"></circle><text font-size="13" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="80" y="225">E</text>
+<circle cx="240" cy="280" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:2"></circle><text font-size="13" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="240" y="285">F</text>
 </svg>
 <div class="cap">Fig 3.4 — Sample connected weighted graph, 6 vertices (A–F), 9 edges. Used for both Prim's and Kruskal's trace below.</div>
 </div>
-
 <div class="card">
-  <div class="tag" style="color:var(--accent2);text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:1.5px;">Edge List (sorted by weight for Kruskal's)</div>
-  <table style="margin-top:10px;">
-    <tr><th>Edge</th><th>E–D</th><th>A–E</th><th>C–D</th><th>A–B</th><th>D–F</th><th>B–C</th><th>E–F</th><th>A–D</th><th>C–F</th></tr>
-    <tr><td>Weight</td><td>2</td><td>8</td><td>4</td><td>4</td><td>6</td><td>8</td><td>7</td><td>11</td><td>14</td></tr>
-  </table>
+<div class="tag" style="color:var(--accent2);text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:1.5px;">Edge List (sorted by weight for Kruskal's)</div>
+<table style="margin-top:10px;">
+<tr><th>Edge</th><th>E–D</th><th>A–E</th><th>C–D</th><th>A–B</th><th>D–F</th><th>B–C</th><th>E–F</th><th>A–D</th><th>C–F</th></tr>
+<tr><td>Weight</td><td>2</td><td>8</td><td>4</td><td>4</td><td>6</td><td>8</td><td>7</td><td>11</td><td>14</td></tr>
+</table>
 </div>
-
 <h4 style="color:var(--purple);margin-top:20px;font-size:14px;">🔹 Kruskal's Trace (Union-Find)</h4>
 <div class="card example">
-  <table style="margin-top:10px;">
-    <tr><th>Edge (w)</th><th>find(u) vs find(v)</th><th>Decision</th><th>MST edges so far</th></tr>
-    <tr><td>E–D (2)</td><td>different sets</td><td class="hi">Accept</td><td>E–D</td></tr>
-    <tr><td>A–E (8)... skip, check next lowest C–D(4)</td><td>—</td><td>—</td><td>—</td></tr>
-    <tr><td>C–D (4)</td><td>different sets</td><td class="hi">Accept</td><td>E–D, C–D</td></tr>
-    <tr><td>A–B (4)</td><td>different sets</td><td class="hi">Accept</td><td>E–D, C–D, A–B</td></tr>
-    <tr><td>D–F (6)</td><td>different sets</td><td class="hi">Accept</td><td>E–D, C–D, A–B, D–F</td></tr>
-    <tr><td>B–C (8)</td><td>different sets</td><td class="hi">Accept</td><td>E–D, C–D, A–B, D–F, B–C</td></tr>
-    <tr><td>E–F (7)</td><td>same set (cycle)</td><td class="warn2">Reject</td><td>— (no change)</td></tr>
-    <tr><td>A–D (11)</td><td>same set (cycle)</td><td class="warn2">Reject</td><td>— (no change)</td></tr>
-  </table>
-  <div class="formula">MST complete with (6−1)=5 edges: {E–D, C–D, A–B, D–F, B–C}
+<table style="margin-top:10px;">
+<tr><th>Edge (w)</th><th>find(u) vs find(v)</th><th>Decision</th><th>MST edges so far</th></tr>
+<tr><td>E–D (2)</td><td>different sets</td><td class="hi">Accept</td><td>E–D</td></tr>
+<tr><td>A–E (8)... skip, check next lowest C–D(4)</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>C–D (4)</td><td>different sets</td><td class="hi">Accept</td><td>E–D, C–D</td></tr>
+<tr><td>A–B (4)</td><td>different sets</td><td class="hi">Accept</td><td>E–D, C–D, A–B</td></tr>
+<tr><td>D–F (6)</td><td>different sets</td><td class="hi">Accept</td><td>E–D, C–D, A–B, D–F</td></tr>
+<tr><td>B–C (8)</td><td>different sets</td><td class="hi">Accept</td><td>E–D, C–D, A–B, D–F, B–C</td></tr>
+<tr><td>E–F (7)</td><td>same set (cycle)</td><td class="warn2">Reject</td><td>— (no change)</td></tr>
+<tr><td>A–D (11)</td><td>same set (cycle)</td><td class="warn2">Reject</td><td>— (no change)</td></tr>
+</table>
+<div class="formula">MST complete with (6−1)=5 edges: {E–D, C–D, A–B, D–F, B–C}
 Total MST weight = 2+4+4+6+8 = <strong>24</strong></div>
 </div>
-
 <h4 style="color:var(--purple);margin-top:20px;font-size:14px;">🔹 Prim's Trace (starting from vertex A)</h4>
 <div class="card example">
-  <table style="margin-top:10px;">
-    <tr><th>Step</th><th>MST set</th><th>Candidate edges crossing cut</th><th>Min edge chosen</th></tr>
-    <tr><td>1</td><td>{A}</td><td>A–B(4), A–E(8), A–D(11)</td><td class="hi">A–B (4)</td></tr>
-    <tr><td>2</td><td>{A,B}</td><td>A–E(8), B–C(8), A–D(11)</td><td class="hi">A–E (8)</td></tr>
-    <tr><td>3</td><td>{A,B,E}</td><td>E–D(2), B–C(8), E–F(7)</td><td class="hi">E–D (2)</td></tr>
-    <tr><td>4</td><td>{A,B,E,D}</td><td>C–D(4), D–F(6), B–C(8)</td><td class="hi">C–D (4)</td></tr>
-    <tr><td>5</td><td>{A,B,E,D,C}</td><td>D–F(6), C–F(14)</td><td class="hi">D–F (6)</td></tr>
-    <tr><td>6</td><td>{A,B,E,D,C,F}</td><td>— all vertices covered —</td><td>Stop</td></tr>
-  </table>
-  <div class="formula">MST edges: {A–B, A–E, E–D, C–D, D–F}
+<table style="margin-top:10px;">
+<tr><th>Step</th><th>MST set</th><th>Candidate edges crossing cut</th><th>Min edge chosen</th></tr>
+<tr><td>1</td><td>{A}</td><td>A–B(4), A–E(8), A–D(11)</td><td class="hi">A–B (4)</td></tr>
+<tr><td>2</td><td>{A,B}</td><td>A–E(8), B–C(8), A–D(11)</td><td class="hi">A–E (8)</td></tr>
+<tr><td>3</td><td>{A,B,E}</td><td>E–D(2), B–C(8), E–F(7)</td><td class="hi">E–D (2)</td></tr>
+<tr><td>4</td><td>{A,B,E,D}</td><td>C–D(4), D–F(6), B–C(8)</td><td class="hi">C–D (4)</td></tr>
+<tr><td>5</td><td>{A,B,E,D,C}</td><td>D–F(6), C–F(14)</td><td class="hi">D–F (6)</td></tr>
+<tr><td>6</td><td>{A,B,E,D,C,F}</td><td>— all vertices covered —</td><td>Stop</td></tr>
+</table>
+<div class="formula">MST edges: {A–B, A–E, E–D, C–D, D–F}
 Total MST weight = 4+8+2+4+6 = <strong>24</strong>  (same weight as Kruskal's, confirming correctness)</div>
 </div>
-
 <div class="keypoint">
-  <span class="icon">📌</span>
-  <span><strong>Prim's vs Kruskal's:</strong> Prim's works well on dense graphs (grows one connected tree), while Kruskal's works well on sparse graphs (sorts all edges globally and uses Union-Find). Both always produce a minimum-weight spanning tree, though the specific set of edges may differ if weights repeat — the total weight will not.</span>
+<span class="icon">📌</span>
+<span><strong>Prim's vs Kruskal's:</strong> Prim's works well on dense graphs (grows one connected tree), while Kruskal's works well on sparse graphs (sorts all edges globally and uses Union-Find). Both always produce a minimum-weight spanning tree, though the specific set of edges may differ if weights repeat — the total weight will not.</span>
 </div>
-
 <!-- 3.6 DP CONCEPT -->
 <h2 class="topic" id="u3-dp">3.6 Dynamic Programming — Concept <span class="imp h">FOUNDATION</span></h2>
-
 <div class="card def">
-  <div class="tag">📖 Definition</div>
-  <p style="margin-top:8px;"><strong>Dynamic Programming (DP)</strong> is an optimization technique that solves complex problems by breaking them into <strong>overlapping sub-problems</strong>, solving each sub-problem only once, and <strong>storing (memoizing)</strong> its result — avoiding the re-computation that plain recursion would otherwise repeat.</p>
+<div class="tag">📖 Definition</div>
+<p style="margin-top:8px;"><strong>Dynamic Programming (DP)</strong> is an optimization technique that solves complex problems by breaking them into <strong>overlapping sub-problems</strong>, solving each sub-problem only once, and <strong>storing (memoizing)</strong> its result — avoiding the re-computation that plain recursion would otherwise repeat.</p>
 </div>
-
 <div class="hin">
-  <div class="tag">🗣️ Hinglish</div>
-  <p style="margin-top:6px;">DP tab use hoti hai jab problem ko chhote sub-problems mein todha jaa sakta ho, aur woh sub-problems baar-baar repeat (overlap) hote hों. DP unke results ko ek table (array) mein store kar leti hai, taaki dobara calculate na karna pade — isse exponential time complexity polynomial time mein convert ho jaati hai. Do approaches hoti hain: Top-Down (Memoization, recursion + cache) aur Bottom-Up (Tabulation, iterative table filling).</p>
+<div class="tag">🗣️ Hinglish</div>
+<p style="margin-top:6px;">DP tab use hoti hai jab problem ko chhote sub-problems mein todha jaa sakta ho, aur woh sub-problems baar-baar repeat (overlap) hote hों. DP unke results ko ek table (array) mein store kar leti hai, taaki dobara calculate na karna pade — isse exponential time complexity polynomial time mein convert ho jaati hai. Do approaches hoti hain: Top-Down (Memoization, recursion + cache) aur Bottom-Up (Tabulation, iterative table filling).</p>
 </div>
-
 <h3 class="sub">Key Requirements for DP to Apply</h3>
 <div class="card">
-  <ul>
-    <li>🔁 <strong>Overlapping Sub-problems:</strong> The same smaller sub-problems are solved multiple times in a naive recursive solution.</li>
-    <li>🧩 <strong>Optimal Substructure:</strong> The optimal solution to the problem can be built from optimal solutions of its sub-problems.</li>
-  </ul>
+<ul>
+<li>🔁 <strong>Overlapping Sub-problems:</strong> The same smaller sub-problems are solved multiple times in a naive recursive solution.</li>
+<li>🧩 <strong>Optimal Substructure:</strong> The optimal solution to the problem can be built from optimal solutions of its sub-problems.</li>
+</ul>
 </div>
-
 <h3 class="sub">Why Plain Recursion Fails — Fibonacci Example</h3>
 <div class="svgbox">
-<svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" style="max-width:440px;width:100%;">
-  <circle cx="260" cy="26" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"/><text x="260" y="31" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--accent)">F(5)</text>
-  <circle cx="150" cy="90" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"/><text x="150" y="95" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--accent)">F(4)</text>
-  <circle cx="370" cy="90" r="20" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"/><text x="370" y="95" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--red)">F(3)</text>
-  <circle cx="80" cy="155" r="18" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"/><text x="80" y="160" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--accent)">F(3)</text>
-  <circle cx="220" cy="155" r="18" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"/><text x="220" y="160" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--red)">F(2)</text>
-  <circle cx="310" cy="155" r="18" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"/><text x="310" y="160" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--red)">F(2)</text>
-  <circle cx="430" cy="155" r="18" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"/><text x="430" y="160" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--red)">F(1)</text>
-  <circle cx="40" cy="215" r="16" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"/><text x="40" y="220" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--red)">F(2)</text>
-  <circle cx="120" cy="215" r="16" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"/><text x="120" y="220" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--red)">F(1)</text>
-  <line x1="260" y1="46" x2="150" y2="72" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="260" y1="46" x2="370" y2="72" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="150" y1="108" x2="80" y2="139" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="150" y1="108" x2="220" y2="139" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="370" y1="108" x2="310" y2="139" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="370" y1="108" x2="430" y2="139" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="80" y1="171" x2="40" y2="201" style="stroke:var(--border2);stroke-width:1.5"/>
-  <line x1="80" y1="171" x2="120" y2="201" style="stroke:var(--border2);stroke-width:1.5"/>
+<svg style="max-width:440px;width:100%;" viewbox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+<circle cx="260" cy="26" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"></circle><text font-size="12" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="260" y="31">F(5)</text>
+<circle cx="150" cy="90" r="20" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"></circle><text font-size="12" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="150" y="95">F(4)</text>
+<circle cx="370" cy="90" r="20" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"></circle><text font-size="12" font-weight="700" style="fill:var(--red)" text-anchor="middle" x="370" y="95">F(3)</text>
+<circle cx="80" cy="155" r="18" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"></circle><text font-size="11" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="80" y="160">F(3)</text>
+<circle cx="220" cy="155" r="18" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"></circle><text font-size="11" font-weight="700" style="fill:var(--red)" text-anchor="middle" x="220" y="160">F(2)</text>
+<circle cx="310" cy="155" r="18" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"></circle><text font-size="11" font-weight="700" style="fill:var(--red)" text-anchor="middle" x="310" y="160">F(2)</text>
+<circle cx="430" cy="155" r="18" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"></circle><text font-size="11" font-weight="700" style="fill:var(--red)" text-anchor="middle" x="430" y="160">F(1)</text>
+<circle cx="40" cy="215" r="16" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"></circle><text font-size="10" font-weight="700" style="fill:var(--red)" text-anchor="middle" x="40" y="220">F(2)</text>
+<circle cx="120" cy="215" r="16" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"></circle><text font-size="10" font-weight="700" style="fill:var(--red)" text-anchor="middle" x="120" y="220">F(1)</text>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="260" x2="150" y1="46" y2="72"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="260" x2="370" y1="46" y2="72"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="150" x2="80" y1="108" y2="139"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="150" x2="220" y1="108" y2="139"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="370" x2="310" y1="108" y2="139"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="370" x2="430" y1="108" y2="139"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="80" x2="40" y1="171" y2="201"></line>
+<line style="stroke:var(--border2);stroke-width:1.5" x1="80" x2="120" y1="171" y2="201"></line>
 </svg>
 <div class="cap">Fig 3.5 — Recursion tree for naive Fibonacci F(5). Red nodes (F(3), F(2), F(1)) are recomputed multiple times — these are the "overlapping sub-problems" that DP eliminates by caching.</div>
 </div>
-
 <h3 class="sub">Top-Down (Memoization) vs Bottom-Up (Tabulation)</h3>
 <div class="compare">
-  <div class="compare-card">
-    <h4 style="color:var(--accent);">Top-Down (Memoization)</h4>
-    <p>Recursive solution + a lookup table (cache) to store already-computed results, avoiding recomputation. Natural to write, computes only the sub-problems actually needed.</p>
-  </div>
-  <div class="compare-card">
-    <h4 style="color:var(--accent2);">Bottom-Up (Tabulation)</h4>
-    <p>Iterative approach that fills a table starting from base cases, building up to the final solution — usually more space/time efficient (no recursion/call-stack overhead).</p>
-  </div>
+<div class="compare-card">
+<h4 style="color:var(--accent);">Top-Down (Memoization)</h4>
+<p>Recursive solution + a lookup table (cache) to store already-computed results, avoiding recomputation. Natural to write, computes only the sub-problems actually needed.</p>
 </div>
-
+<div class="compare-card">
+<h4 style="color:var(--accent2);">Bottom-Up (Tabulation)</h4>
+<p>Iterative approach that fills a table starting from base cases, building up to the final solution — usually more space/time efficient (no recursion/call-stack overhead).</p>
+</div>
+</div>
 <!-- 3.7 MCM -->
 <h2 class="topic" id="u3-mcm">3.7 Matrix Chain Multiplication (DP) <span class="imp h">EXAM HOT — 10 MARK</span></h2>
-
 <div class="card def">
-  <div class="tag">📖 Definition</div>
-  <p style="margin-top:8px;">The <strong>Matrix Chain Multiplication</strong> problem finds the most efficient way (i.e., the order of parenthesization) to multiply a chain of matrices, so as to <strong>minimize the total number of scalar multiplications</strong> — the matrices themselves are not actually reordered, only the placement of parentheses (which pairs to multiply first) is optimized.</p>
+<div class="tag">📖 Definition</div>
+<p style="margin-top:8px;">The <strong>Matrix Chain Multiplication</strong> problem finds the most efficient way (i.e., the order of parenthesization) to multiply a chain of matrices, so as to <strong>minimize the total number of scalar multiplications</strong> — the matrices themselves are not actually reordered, only the placement of parentheses (which pairs to multiply first) is optimized.</p>
 </div>
-
 <div class="hin">
-  <div class="tag">🗣️ Hinglish</div>
-  <p style="margin-top:6px;">Matrices ka multiplication associative hota hai, lekin order of multiplication (kaunsa pehle multiply karna hai) se total scalar multiplications ki count bahut change ho sakti hai. MCM problem optimal parenthesization (bracket placement) dhoondhti hai jisse minimum multiplications lagein — DP table m[i][j] use karke saare possible split points try kiye jaate hain aur minimum cost wala choose hota hai.</p>
+<div class="tag">🗣️ Hinglish</div>
+<p style="margin-top:6px;">Matrices ka multiplication associative hota hai, lekin order of multiplication (kaunsa pehle multiply karna hai) se total scalar multiplications ki count bahut change ho sakti hai. MCM problem optimal parenthesization (bracket placement) dhoondhti hai jisse minimum multiplications lagein — DP table m[i][j] use karke saare possible split points try kiye jaate hain aur minimum cost wala choose hota hai.</p>
 </div>
-
 <h3 class="sub">DP Recurrence</h3>
 <div class="card">
-  <div class="formula">DP Recurrence for Matrix Chain Multiplication:
+<div class="formula">DP Recurrence for Matrix Chain Multiplication:
 
 Base Case:
     m[i][i] = 0                                (single matrix, 0 scalar multiplications)
@@ -632,19 +447,18 @@ Where:
     p[i-1] × p[i] = dimensions of matrix Aᵢ
     k is the optimal split point between matrix k and matrix k+1</div>
 </div>
-
 <h3 class="sub">🖥️ Full Worked Example — 4 Matrices</h3>
 <div class="card example">
-  <div class="tag">💡 Dimensions p = [5, 4, 6, 2, 7]  →  A1(5×4), A2(4×6), A3(6×2), A4(2×7)</div>
-  <p style="margin-top:6px;">The DP fills the upper-triangular m-table diagonal by diagonal (chain length L = 2, then 3, then 4):</p>
-  <table style="margin-top:10px;">
-    <tr><th>m[i][j]</th><th>j=1</th><th>j=2</th><th>j=3</th><th>j=4</th></tr>
-    <tr><td>i=1</td><td>0</td><td>120</td><td>88</td><td>158</td></tr>
-    <tr><td>i=2</td><td>—</td><td>0</td><td>48</td><td>104</td></tr>
-    <tr><td>i=3</td><td>—</td><td>—</td><td>0</td><td>84</td></tr>
-    <tr><td>i=4</td><td>—</td><td>—</td><td>—</td><td>0</td></tr>
-  </table>
-  <div class="formula">m[1][2] = p0·p1·p2 = 5×4×6 = 120
+<div class="tag">💡 Dimensions p = [5, 4, 6, 2, 7]  →  A1(5×4), A2(4×6), A3(6×2), A4(2×7)</div>
+<p style="margin-top:6px;">The DP fills the upper-triangular m-table diagonal by diagonal (chain length L = 2, then 3, then 4):</p>
+<table style="margin-top:10px;">
+<tr><th>m[i][j]</th><th>j=1</th><th>j=2</th><th>j=3</th><th>j=4</th></tr>
+<tr><td>i=1</td><td>0</td><td>120</td><td>88</td><td>158</td></tr>
+<tr><td>i=2</td><td>—</td><td>0</td><td>48</td><td>104</td></tr>
+<tr><td>i=3</td><td>—</td><td>—</td><td>0</td><td>84</td></tr>
+<tr><td>i=4</td><td>—</td><td>—</td><td>—</td><td>0</td></tr>
+</table>
+<div class="formula">m[1][2] = p0·p1·p2 = 5×4×6 = 120
 m[2][3] = p1·p2·p3 = 4×6×2 = 48
 m[3][4] = p2·p3·p4 = 6×2×7 = 84
 m[1][3] = min( m[1][1]+m[2][3]+p0p1p3 , m[1][2]+m[3][3]+p0p2p3 )
@@ -656,38 +470,33 @@ m[1][4] = min over k=1,2,3 of m[1][k]+m[k+1][4]+p0·pk·p4
    k=2: 120 + 84 + 5·6·7 = 414
    k=3: 88  + 0  + 5·2·7 =  158   ← minimum
 m[1][4] = 158, optimal split at k=3</div>
-  <p style="margin-top:10px;">Tracing splits back: <strong>((A1(A2A3))A4)</strong> is <em>not</em> the optimum — the recorded split k=3 at the top level gives <strong>(A1A2A3)(A4)</strong> reducing to parenthesization <strong>((A1(A2A3))A4)</strong> only if k=1 at the inner level; here k=3 means split into (A1A2A3) and (A4), and since m[1][3] used k=1, the full optimal parenthesization is <strong>(A1(A2A3))A4</strong>, costing a minimum of <strong>158</strong> scalar multiplications.</p>
+<p style="margin-top:10px;">Tracing splits back: <strong>((A1(A2A3))A4)</strong> is <em>not</em> the optimum — the recorded split k=3 at the top level gives <strong>(A1A2A3)(A4)</strong> reducing to parenthesization <strong>((A1(A2A3))A4)</strong> only if k=1 at the inner level; here k=3 means split into (A1A2A3) and (A4), and since m[1][3] used k=1, the full optimal parenthesization is <strong>(A1(A2A3))A4</strong>, costing a minimum of <strong>158</strong> scalar multiplications.</p>
 </div>
-
 <h3 class="sub">Quick Example (3 Matrices, for fast revision)</h3>
 <div class="card example">
-  <div class="tag">💡 Numerical Example: Dimensions p = [10,20,30,40] (3 matrices A1,A2,A3)</div>
-  <div class="formula">A1: 10×20, A2: 20×30, A3: 30×40
+<div class="tag">💡 Numerical Example: Dimensions p = [10,20,30,40] (3 matrices A1,A2,A3)</div>
+<div class="formula">A1: 10×20, A2: 20×30, A3: 30×40
 Option 1: (A1A2)A3 = (10×20×30) + (10×30×40) = 6000+12000 = 18000
 Option 2: A1(A2A3) = (20×30×40) + (10×20×40) = 24000+8000  = 32000
 Minimum cost = 18000, achieved by parenthesization (A1A2)A3</div>
 </div>
 <div class="keypoint">
-  <span class="icon">📌</span>
-  <span><strong>Complexity:</strong> O(n³) time (three nested loops over chain length, i, and split point k), O(n²) space for the DP table. A second table s[i][j] stores the optimal split point to reconstruct the actual parenthesization.</span>
+<span class="icon">📌</span>
+<span><strong>Complexity:</strong> O(n³) time (three nested loops over chain length, i, and split point k), O(n²) space for the DP table. A second table s[i][j] stores the optimal split point to reconstruct the actual parenthesization.</span>
 </div>
-
 <!-- 3.8 LCS -->
 <h2 class="topic" id="u3-lcs">3.8 Longest Common Subsequence (DP) <span class="imp h">EXAM HOT — NUMERICAL</span></h2>
-
 <div class="card def">
-  <div class="tag">📖 Definition</div>
-  <p style="margin-top:8px;">The <strong>Longest Common Subsequence (LCS)</strong> problem finds the longest sequence of characters that appears, in the same relative order (not necessarily contiguous), in both of two given strings; solved using DP by building a table of LCS lengths for all prefix-pairs of the two strings.</p>
+<div class="tag">📖 Definition</div>
+<p style="margin-top:8px;">The <strong>Longest Common Subsequence (LCS)</strong> problem finds the longest sequence of characters that appears, in the same relative order (not necessarily contiguous), in both of two given strings; solved using DP by building a table of LCS lengths for all prefix-pairs of the two strings.</p>
 </div>
-
 <div class="hin">
-  <div class="tag">🗣️ Hinglish</div>
-  <p style="margin-top:6px;">Subsequence ka matlab hai characters same order mein hों, lekin continuous (adjacent) hona zaroori nahi — beech mein gaps ho sakte hain. LCS dono strings mein common aisa sabse lamba subsequence dhoondhta hai. DP table dp[i][j] banta hai: agar character match karta hai toh dp[i][j]=dp[i-1][j-1]+1, warna dp[i][j]=max(dp[i-1][j], dp[i][j-1]).</p>
+<div class="tag">🗣️ Hinglish</div>
+<p style="margin-top:6px;">Subsequence ka matlab hai characters same order mein hों, lekin continuous (adjacent) hona zaroori nahi — beech mein gaps ho sakte hain. LCS dono strings mein common aisa sabse lamba subsequence dhoondhta hai. DP table dp[i][j] banta hai: agar character match karta hai toh dp[i][j]=dp[i-1][j-1]+1, warna dp[i][j]=max(dp[i-1][j], dp[i][j-1]).</p>
 </div>
-
 <h3 class="sub">DP Recurrence</h3>
 <div class="card">
-  <div class="formula">DP Recurrence for Longest Common Subsequence (LCS):
+<div class="formula">DP Recurrence for Longest Common Subsequence (LCS):
 
 Base Cases:
     dp[i][0] = 0   for all 0 &lt;= i &lt;= m         (string Y is empty)
@@ -699,45 +508,40 @@ Recurrence Formula (for 1 &lt;= i &lt;= m, 1 &lt;= j &lt;= n):
     else:
         dp[i][j] = max( dp[i-1][j], dp[i][j-1] ) // Character mismatch: carry over best</div>
 </div>
-
 <h3 class="sub">🖥️ Full DP Table — Step-by-Step Fill</h3>
 <div class="card example">
-  <div class="tag">💡 Numerical Example: X = "ABCBDAB" (7 chars), Y = "BDCABA" (6 chars)</div>
-  <p style="margin-top:6px;">Full dp[i][j] table (rows = prefixes of X, columns = prefixes of Y). Diagonal +1 on a match, else the max of the cell above / to the left:</p>
-  <table style="margin-top:10px;font-size:13px;">
-    <tr><th>X\Y</th><th>""</th><th>B</th><th>D</th><th>C</th><th>A</th><th>B</th><th>A</th></tr>
-    <tr><td>""</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-    <tr><td>A</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="hi">1</td><td>1</td><td class="hi">1</td></tr>
-    <tr><td>B</td><td>0</td><td class="hi">1</td><td>1</td><td>1</td><td>1</td><td class="hi">2</td><td>2</td></tr>
-    <tr><td>C</td><td>0</td><td>1</td><td>1</td><td class="hi">2</td><td>2</td><td>2</td><td>2</td></tr>
-    <tr><td>B</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td class="hi">3</td><td>3</td></tr>
-    <tr><td>D</td><td>0</td><td>1</td><td class="hi">2</td><td>2</td><td>2</td><td>3</td><td>3</td></tr>
-    <tr><td>A</td><td>0</td><td>1</td><td>2</td><td>2</td><td class="hi">3</td><td>3</td><td class="hi">4</td></tr>
-    <tr><td>B</td><td>0</td><td>1</td><td>2</td><td>2</td><td>3</td><td class="hi">4</td><td>4</td></tr>
-  </table>
-  <p style="margin-top:10px;">Tracing back from dp[7][6]=4 through the diagonal-match cells (highlighted) reconstructs the subsequence <strong>"BCBA"</strong> — one valid LCS of length 4 (another valid answer of the same length is "BDAB").</p>
+<div class="tag">💡 Numerical Example: X = "ABCBDAB" (7 chars), Y = "BDCABA" (6 chars)</div>
+<p style="margin-top:6px;">Full dp[i][j] table (rows = prefixes of X, columns = prefixes of Y). Diagonal +1 on a match, else the max of the cell above / to the left:</p>
+<table style="margin-top:10px;font-size:13px;">
+<tr><th>X\Y</th><th>""</th><th>B</th><th>D</th><th>C</th><th>A</th><th>B</th><th>A</th></tr>
+<tr><td>""</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>A</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="hi">1</td><td>1</td><td class="hi">1</td></tr>
+<tr><td>B</td><td>0</td><td class="hi">1</td><td>1</td><td>1</td><td>1</td><td class="hi">2</td><td>2</td></tr>
+<tr><td>C</td><td>0</td><td>1</td><td>1</td><td class="hi">2</td><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>B</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td class="hi">3</td><td>3</td></tr>
+<tr><td>D</td><td>0</td><td>1</td><td class="hi">2</td><td>2</td><td>2</td><td>3</td><td>3</td></tr>
+<tr><td>A</td><td>0</td><td>1</td><td>2</td><td>2</td><td class="hi">3</td><td>3</td><td class="hi">4</td></tr>
+<tr><td>B</td><td>0</td><td>1</td><td>2</td><td>2</td><td>3</td><td class="hi">4</td><td>4</td></tr>
+</table>
+<p style="margin-top:10px;">Tracing back from dp[7][6]=4 through the diagonal-match cells (highlighted) reconstructs the subsequence <strong>"BCBA"</strong> — one valid LCS of length 4 (another valid answer of the same length is "BDAB").</p>
 </div>
 <div class="keypoint">
-  <span class="icon">📌</span>
-  <span><strong>Complexity:</strong> O(m×n) time and O(m×n) space for the table (m,n = lengths of the two strings). Space can be optimised to O(min(m,n)) if only the length (not the actual subsequence) is required, by keeping just two rows.</span>
+<span class="icon">📌</span>
+<span><strong>Complexity:</strong> O(m×n) time and O(m×n) space for the table (m,n = lengths of the two strings). Space can be optimised to O(min(m,n)) if only the length (not the actual subsequence) is required, by keeping just two rows.</span>
 </div>
-
 <!-- 3.9 0/1 KNAPSACK -->
 <h2 class="topic" id="u3-01knap">3.9 0/1 Knapsack Problem (DP) <span class="imp h">MOST IMPORTANT — 10 MARK NUMERICAL</span></h2>
-
 <div class="card def">
-  <div class="tag">📖 Definition</div>
-  <p style="margin-top:8px;">The <strong>0/1 Knapsack Problem</strong> requires selecting a subset of items (each with a weight and a profit), where each item is either taken <strong>whole or not at all (0/1, no fractions allowed)</strong>, to maximize total profit without exceeding the knapsack's weight capacity W — solved optimally using Dynamic Programming (unlike the fractional version, Greedy does NOT guarantee optimality here).</p>
+<div class="tag">📖 Definition</div>
+<p style="margin-top:8px;">The <strong>0/1 Knapsack Problem</strong> requires selecting a subset of items (each with a weight and a profit), where each item is either taken <strong>whole or not at all (0/1, no fractions allowed)</strong>, to maximize total profit without exceeding the knapsack's weight capacity W — solved optimally using Dynamic Programming (unlike the fractional version, Greedy does NOT guarantee optimality here).</p>
 </div>
-
 <div class="hin">
-  <div class="tag">🗣️ Hinglish</div>
-  <p style="margin-top:6px;">0/1 Knapsack mein item ko todha nahi ja sakta — ya toh poora lo ya bilkul mat lo. Isliye greedy (ratio-based) approach yahan optimal solution guarantee nahi karta, DP use karni padti hai. Hum ek 2D table dp[i][w] banate hain jisme i = items consider kiye gaye, w = capacity — har cell mein decide karte hain ki current item lena better hai ya chodhna.</p>
+<div class="tag">🗣️ Hinglish</div>
+<p style="margin-top:6px;">0/1 Knapsack mein item ko todha nahi ja sakta — ya toh poora lo ya bilkul mat lo. Isliye greedy (ratio-based) approach yahan optimal solution guarantee nahi karta, DP use karni padti hai. Hum ek 2D table dp[i][w] banate hain jisme i = items consider kiye gaye, w = capacity — har cell mein decide karte hain ki current item lena better hai ya chodhna.</p>
 </div>
-
 <h3 class="sub">DP Recurrence</h3>
 <div class="card">
-  <div class="formula">DP Recurrence for 0/1 Knapsack:
+<div class="formula">DP Recurrence for 0/1 Knapsack:
 
 Base Cases:
     dp[0][w] = 0   for all 0 &lt;= w &lt;= W         (no items available)
@@ -752,333 +556,297 @@ Recurrence Formula (for item i with weight[i-1] and profit[i-1]):
             profit[i-1] + dp[i-1][w - weight[i-1]] // Option 2: Include item i
         )</div>
 </div>
-
 <div class="svgbox">
-<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;width:100%;">
-  <defs>
-    <marker id="arrKnap" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" style="fill:var(--accent)"/></marker>
-  </defs>
-  <rect x="230" y="10" width="140" height="42" rx="8" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5"/>
-  <text x="300" y="36" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--accent)">Consider item i, capacity w</text>
-  <polygon points="300,80 400,120 300,160 200,120" style="fill:var(--amber-light);stroke:var(--amber);stroke-width:1.5"/>
-  <text x="300" y="116" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#b45309">weight[i] &gt; w ?</text>
-  <text x="300" y="132" text-anchor="middle" font-size="11" style="fill:#b45309">(doesn't fit)</text>
-  <rect x="30" y="195" width="200" height="46" rx="8" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5"/>
-  <text x="130" y="215" text-anchor="middle" font-size="11.5" style="fill:var(--red)">Skip item i</text>
-  <text x="130" y="230" text-anchor="middle" font-size="11" style="fill:var(--red)">dp[i][w] = dp[i−1][w]</text>
-  <rect x="370" y="195" width="210" height="56" rx="8" style="fill:var(--green-light);stroke:var(--green);stroke-width:1.5"/>
-  <text x="475" y="213" text-anchor="middle" font-size="11" style="fill:#065f46">Take MAX of "include" &amp; "exclude"</text>
-  <text x="475" y="228" text-anchor="middle" font-size="10.5" style="fill:#065f46">dp[i][w]=max(dp[i−1][w],</text>
-  <text x="475" y="242" text-anchor="middle" font-size="10.5" style="fill:#065f46">p[i]+dp[i−1][w−wt[i]])</text>
-  <line x1="300" y1="52" x2="300" y2="78" style="stroke:var(--accent);stroke-width:2" marker-end="url(#arrKnap)"/>
-  <line x1="240" y1="145" x2="140" y2="193" style="stroke:var(--red);stroke-width:2" marker-end="url(#arrKnap)"/>
-  <text x="160" y="175" font-size="11" style="fill:var(--red)">yes</text>
-  <line x1="365" y1="145" x2="465" y2="193" style="stroke:var(--green);stroke-width:2" marker-end="url(#arrKnap)"/>
-  <text x="410" y="175" font-size="11" style="fill:var(--green)">no</text>
+<svg style="max-width:480px;width:100%;" viewbox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrKnap" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="3"><path d="M0,0 L8,3 L0,6 Z" style="fill:var(--accent)"></path></marker>
+</defs>
+<rect height="42" rx="8" style="fill:var(--accent-light);stroke:var(--accent);stroke-width:1.5" width="140" x="230" y="10"></rect>
+<text font-size="12" font-weight="700" style="fill:var(--accent)" text-anchor="middle" x="300" y="36">Consider item i, capacity w</text>
+<polygon points="300,80 400,120 300,160 200,120" style="fill:var(--amber-light);stroke:var(--amber);stroke-width:1.5"></polygon>
+<text font-size="11.5" font-weight="700" style="fill:#b45309" text-anchor="middle" x="300" y="116">weight[i] &gt; w ?</text>
+<text font-size="11" style="fill:#b45309" text-anchor="middle" x="300" y="132">(doesn't fit)</text>
+<rect height="46" rx="8" style="fill:var(--red-light);stroke:var(--red);stroke-width:1.5" width="200" x="30" y="195"></rect>
+<text font-size="11.5" style="fill:var(--red)" text-anchor="middle" x="130" y="215">Skip item i</text>
+<text font-size="11" style="fill:var(--red)" text-anchor="middle" x="130" y="230">dp[i][w] = dp[i−1][w]</text>
+<rect height="56" rx="8" style="fill:var(--green-light);stroke:var(--green);stroke-width:1.5" width="210" x="370" y="195"></rect>
+<text font-size="11" style="fill:#065f46" text-anchor="middle" x="475" y="213">Take MAX of "include" &amp; "exclude"</text>
+<text font-size="10.5" style="fill:#065f46" text-anchor="middle" x="475" y="228">dp[i][w]=max(dp[i−1][w],</text>
+<text font-size="10.5" style="fill:#065f46" text-anchor="middle" x="475" y="242">p[i]+dp[i−1][w−wt[i]])</text>
+<line marker-end="url(#arrKnap)" style="stroke:var(--accent);stroke-width:2" x1="300" x2="300" y1="52" y2="78"></line>
+<line marker-end="url(#arrKnap)" style="stroke:var(--red);stroke-width:2" x1="240" x2="140" y1="145" y2="193"></line>
+<text font-size="11" style="fill:var(--red)" x="160" y="175">yes</text>
+<line marker-end="url(#arrKnap)" style="stroke:var(--green);stroke-width:2" x1="365" x2="465" y1="145" y2="193"></line>
+<text font-size="11" style="fill:var(--green)" x="410" y="175">no</text>
 </svg>
 <div class="cap">Fig 3.6 — Decision made when filling each dp[i][w] cell of the 0/1 Knapsack table.</div>
 </div>
-
 <h3 class="sub">🖥️ Full Worked Example</h3>
 <div class="card example">
-  <div class="tag">💡 Numerical Example: W=5, Items (weight,profit): (2,3),(3,4),(4,5),(5,6)</div>
-  <p style="margin-top:6px;">Building dp[i][w] for w=0..5 across 4 items:</p>
-  <table style="margin-top:10px;">
-    <tr><th>Item \ W</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
-    <tr><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-    <tr><td>(2,3)</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
-    <tr><td>(3,4)</td><td>0</td><td>0</td><td>3</td><td>4</td><td>4</td><td>7</td></tr>
-    <tr><td>(4,5)</td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td></tr>
-    <tr><td>(5,6)</td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td></tr>
-  </table>
-  <p style="margin-top:8px;">Maximum profit dp[4][5] = <strong>7</strong>, achieved by selecting items (2,3) and (3,4) → total weight=5, total profit=7.</p>
+<div class="tag">💡 Numerical Example: W=5, Items (weight,profit): (2,3),(3,4),(4,5),(5,6)</div>
+<p style="margin-top:6px;">Building dp[i][w] for w=0..5 across 4 items:</p>
+<table style="margin-top:10px;">
+<tr><th>Item \ W</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>(2,3)</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><td>(3,4)</td><td>0</td><td>0</td><td>3</td><td>4</td><td>4</td><td>7</td></tr>
+<tr><td>(4,5)</td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td></tr>
+<tr><td>(5,6)</td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td></tr>
+</table>
+<p style="margin-top:8px;">Maximum profit dp[4][5] = <strong>7</strong>, achieved by selecting items (2,3) and (3,4) → total weight=5, total profit=7.</p>
 </div>
-
 <h3 class="sub">Why Greedy Fails Here (Comparison with Fractional)</h3>
 <div class="card">
-  <p>With capacity W=10 and items (profit,weight) = (10,5), (10,5), (12,8): the greedy ratio-based choice picks the (12,8) item first (ratio 1.5), leaving only 2 capacity unused — giving profit 12. DP correctly identifies that taking both (10,5) items uses exactly 10 capacity for a profit of <strong>20</strong>, proving greedy is not optimal when items cannot be fractionally split.</p>
+<p>With capacity W=10 and items (profit,weight) = (10,5), (10,5), (12,8): the greedy ratio-based choice picks the (12,8) item first (ratio 1.5), leaving only 2 capacity unused — giving profit 12. DP correctly identifies that taking both (10,5) items uses exactly 10 capacity for a profit of <strong>20</strong>, proving greedy is not optimal when items cannot be fractionally split.</p>
 </div>
 <div class="keypoint">
-  <span class="icon">📌</span>
-  <span><strong>Complexity:</strong> O(n×W) time and O(n×W) space (pseudo-polynomial — depends on the numeric value of W, not just n). Space can be reduced to O(W) using a 1-D array updated right-to-left.</span>
+<span class="icon">📌</span>
+<span><strong>Complexity:</strong> O(n×W) time and O(n×W) space (pseudo-polynomial — depends on the numeric value of W, not just n). Space can be reduced to O(W) using a 1-D array updated right-to-left.</span>
 </div>
-
 <!-- 3.10 COMPLEXITY CHEAT TABLE -->
 <h2 class="topic" id="u3-complexity">3.10 Complexity Cheat-Table (All Unit 3 Algorithms)</h2>
 <div class="card">
-  <table style="margin-top:10px;">
-    <tr><th>Algorithm</th><th>Technique</th><th>Time Complexity</th><th>Space Complexity</th></tr>
-    <tr><td>Fractional Knapsack</td><td>Greedy</td><td>O(n log n)</td><td>O(1)</td></tr>
-    <tr><td>Job Sequencing (array scan)</td><td>Greedy</td><td>O(n²)</td><td>O(n)</td></tr>
-    <tr><td>Job Sequencing (Union-Find)</td><td>Greedy</td><td>O(n log n)</td><td>O(n)</td></tr>
-    <tr><td>Optimal Merge Pattern</td><td>Greedy (min-heap)</td><td>O(n log n)</td><td>O(n)</td></tr>
-    <tr><td>Prim's MST (binary heap)</td><td>Greedy</td><td>O(E log V)</td><td>O(V)</td></tr>
-    <tr><td>Kruskal's MST</td><td>Greedy (Union-Find)</td><td>O(E log E)</td><td>O(V)</td></tr>
-    <tr><td>Matrix Chain Multiplication</td><td>DP</td><td>O(n³)</td><td>O(n²)</td></tr>
-    <tr><td>Longest Common Subsequence</td><td>DP</td><td>O(m×n)</td><td>O(m×n) → O(min(m,n))*</td></tr>
-    <tr><td>0/1 Knapsack</td><td>DP</td><td>O(n×W)</td><td>O(n×W) → O(W)*</td></tr>
-  </table>
-  <p style="margin-top:8px;font-size:13px;color:var(--muted);">* Space-optimised versions when only the optimal value (not the actual sequence/selection) is needed.</p>
+<table style="margin-top:10px;">
+<tr><th>Algorithm</th><th>Technique</th><th>Time Complexity</th><th>Space Complexity</th></tr>
+<tr><td>Fractional Knapsack</td><td>Greedy</td><td>O(n log n)</td><td>O(1)</td></tr>
+<tr><td>Job Sequencing (array scan)</td><td>Greedy</td><td>O(n²)</td><td>O(n)</td></tr>
+<tr><td>Job Sequencing (Union-Find)</td><td>Greedy</td><td>O(n log n)</td><td>O(n)</td></tr>
+<tr><td>Optimal Merge Pattern</td><td>Greedy (min-heap)</td><td>O(n log n)</td><td>O(n)</td></tr>
+<tr><td>Prim's MST (binary heap)</td><td>Greedy</td><td>O(E log V)</td><td>O(V)</td></tr>
+<tr><td>Kruskal's MST</td><td>Greedy (Union-Find)</td><td>O(E log E)</td><td>O(V)</td></tr>
+<tr><td>Matrix Chain Multiplication</td><td>DP</td><td>O(n³)</td><td>O(n²)</td></tr>
+<tr><td>Longest Common Subsequence</td><td>DP</td><td>O(m×n)</td><td>O(m×n) → O(min(m,n))*</td></tr>
+<tr><td>0/1 Knapsack</td><td>DP</td><td>O(n×W)</td><td>O(n×W) → O(W)*</td></tr>
+</table>
+<p style="margin-top:8px;font-size:13px;color:var(--muted);">* Space-optimised versions when only the optimal value (not the actual sequence/selection) is needed.</p>
 </div>
-
 <!-- 3.11 TABLES -->
 <h2 class="topic" id="u3-tables">3.11 Important Comparison Tables <span class="imp h">RAPID REVISION</span></h2>
-
 <h3 class="sub">Greedy Method vs Dynamic Programming</h3>
 <div class="card">
-  <table style="margin-top:10px;">
-    <tr><th>Basis</th><th>Greedy Method</th><th>Dynamic Programming</th></tr>
-    <tr><td>Choice making</td><td>Makes one locally-optimal choice and never reconsiders it</td><td>Explores/stores results of all relevant sub-problems before deciding</td></tr>
-    <tr><td>Sub-problems</td><td>Solves each sub-problem only once (no overlap exploited)</td><td>Solves overlapping sub-problems and reuses stored results</td></tr>
-    <tr><td>Optimality guarantee</td><td>Only optimal when greedy-choice property holds</td><td>Always finds the global optimum (if optimal substructure holds)</td></tr>
-    <tr><td>Speed</td><td>Generally faster, simpler</td><td>Generally slower, needs extra memory for table</td></tr>
-    <tr><td>Example</td><td>Fractional Knapsack, Prim's/Kruskal's MST</td><td>0/1 Knapsack, Matrix Chain Multiplication, LCS</td></tr>
-  </table>
+<table style="margin-top:10px;">
+<tr><th>Basis</th><th>Greedy Method</th><th>Dynamic Programming</th></tr>
+<tr><td>Choice making</td><td>Makes one locally-optimal choice and never reconsiders it</td><td>Explores/stores results of all relevant sub-problems before deciding</td></tr>
+<tr><td>Sub-problems</td><td>Solves each sub-problem only once (no overlap exploited)</td><td>Solves overlapping sub-problems and reuses stored results</td></tr>
+<tr><td>Optimality guarantee</td><td>Only optimal when greedy-choice property holds</td><td>Always finds the global optimum (if optimal substructure holds)</td></tr>
+<tr><td>Speed</td><td>Generally faster, simpler</td><td>Generally slower, needs extra memory for table</td></tr>
+<tr><td>Example</td><td>Fractional Knapsack, Prim's/Kruskal's MST</td><td>0/1 Knapsack, Matrix Chain Multiplication, LCS</td></tr>
+</table>
 </div>
-
 <h3 class="sub">Fractional vs 0/1 Knapsack</h3>
 <div class="card">
-  <table style="margin-top:10px;">
-    <tr><th>Basis</th><th>Fractional Knapsack</th><th>0/1 Knapsack</th></tr>
-    <tr><td>Item selection</td><td>Items can be broken into fractions</td><td>Items must be taken whole or not at all</td></tr>
-    <tr><td>Best approach</td><td>Greedy (profit/weight ratio)</td><td>Dynamic Programming</td></tr>
-    <tr><td>Time Complexity</td><td>O(n log n) — dominated by sorting</td><td>O(n×W)</td></tr>
-  </table>
+<table style="margin-top:10px;">
+<tr><th>Basis</th><th>Fractional Knapsack</th><th>0/1 Knapsack</th></tr>
+<tr><td>Item selection</td><td>Items can be broken into fractions</td><td>Items must be taken whole or not at all</td></tr>
+<tr><td>Best approach</td><td>Greedy (profit/weight ratio)</td><td>Dynamic Programming</td></tr>
+<tr><td>Time Complexity</td><td>O(n log n) — dominated by sorting</td><td>O(n×W)</td></tr>
+</table>
 </div>
-
 <h3 class="sub">Prim's vs Kruskal's Algorithm</h3>
 <div class="card">
-  <table style="margin-top:10px;">
-    <tr><th>Basis</th><th>Prim's Algorithm</th><th>Kruskal's Algorithm</th></tr>
-    <tr><td>Approach</td><td>Grows a single tree vertex by vertex</td><td>Builds a forest, picking edges globally by weight</td></tr>
-    <tr><td>Data structure</td><td>Min-priority-queue (min-heap)</td><td>Union-Find (Disjoint Set)</td></tr>
-    <tr><td>Better for</td><td>Dense graphs</td><td>Sparse graphs</td></tr>
-    <tr><td>Time Complexity</td><td>O(E log V) using a binary heap</td><td>O(E log E) for sorting edges</td></tr>
-  </table>
+<table style="margin-top:10px;">
+<tr><th>Basis</th><th>Prim's Algorithm</th><th>Kruskal's Algorithm</th></tr>
+<tr><td>Approach</td><td>Grows a single tree vertex by vertex</td><td>Builds a forest, picking edges globally by weight</td></tr>
+<tr><td>Data structure</td><td>Min-priority-queue (min-heap)</td><td>Union-Find (Disjoint Set)</td></tr>
+<tr><td>Better for</td><td>Dense graphs</td><td>Sparse graphs</td></tr>
+<tr><td>Time Complexity</td><td>O(E log V) using a binary heap</td><td>O(E log E) for sorting edges</td></tr>
+</table>
 </div>
-
 <h3 class="sub">Memoization vs Tabulation</h3>
 <div class="card">
-  <table style="margin-top:10px;">
-    <tr><th>Basis</th><th>Top-Down (Memoization)</th><th>Bottom-Up (Tabulation)</th></tr>
-    <tr><td>Direction</td><td>Recursive, from the main problem down to base cases</td><td>Iterative, from base cases up to the main problem</td></tr>
-    <tr><td>Sub-problems solved</td><td>Only those actually required</td><td>All sub-problems in the table, regardless of need</td></tr>
-    <tr><td>Overhead</td><td>Recursion / call-stack overhead</td><td>No recursion overhead, usually faster in practice</td></tr>
-  </table>
+<table style="margin-top:10px;">
+<tr><th>Basis</th><th>Top-Down (Memoization)</th><th>Bottom-Up (Tabulation)</th></tr>
+<tr><td>Direction</td><td>Recursive, from the main problem down to base cases</td><td>Iterative, from base cases up to the main problem</td></tr>
+<tr><td>Sub-problems solved</td><td>Only those actually required</td><td>All sub-problems in the table, regardless of need</td></tr>
+<tr><td>Overhead</td><td>Recursion / call-stack overhead</td><td>No recursion overhead, usually faster in practice</td></tr>
+</table>
 </div>
-
 <!-- 3.12 COMMON MISTAKES -->
 <h2 class="topic" id="u3-mistakes">3.12 Common Exam Mistakes &amp; Quick Tips</h2>
 <div class="card">
-  <ul>
-    <li>❌ <strong>Applying greedy to 0/1 Knapsack</strong> — always solve 0/1 Knapsack with DP; greedy ratio-sorting only works for the Fractional version.</li>
-    <li>❌ <strong>Forgetting to sort in Job Sequencing</strong> — jobs must first be sorted by decreasing profit, not by deadline.</li>
-    <li>❌ <strong>Skipping the base row/column in DP tables</strong> — always explicitly write dp[0][*] = 0 and dp[*][0] = 0 before filling the rest; examiners award marks for this.</li>
-    <li>❌ <strong>Mixing up MCM index convention</strong> — matrix Ai has dimension p[i-1] × p[i]; a chain of n matrices has (n+1) dimension values.</li>
-    <li>❌ <strong>Forgetting the (n-1) edges rule for MST</strong> — a spanning tree on n vertices always has exactly n−1 edges; stop as soon as that count is reached.</li>
-    <li>✅ <strong>Always show the trace table</strong> (not just the final answer) for 10-mark numericals — RTU awards significant step-marks for the working shown.</li>
-  </ul>
+<ul>
+<li>❌ <strong>Applying greedy to 0/1 Knapsack</strong> — always solve 0/1 Knapsack with DP; greedy ratio-sorting only works for the Fractional version.</li>
+<li>❌ <strong>Forgetting to sort in Job Sequencing</strong> — jobs must first be sorted by decreasing profit, not by deadline.</li>
+<li>❌ <strong>Skipping the base row/column in DP tables</strong> — always explicitly write dp[0][*] = 0 and dp[*][0] = 0 before filling the rest; examiners award marks for this.</li>
+<li>❌ <strong>Mixing up MCM index convention</strong> — matrix Ai has dimension p[i-1] × p[i]; a chain of n matrices has (n+1) dimension values.</li>
+<li>❌ <strong>Forgetting the (n-1) edges rule for MST</strong> — a spanning tree on n vertices always has exactly n−1 edges; stop as soon as that count is reached.</li>
+<li>✅ <strong>Always show the trace table</strong> (not just the final answer) for 10-mark numericals — RTU awards significant step-marks for the working shown.</li>
+</ul>
 <div class="hin" style="margin-top:12px;">
-  <span class="tag">Hinglish Trick</span>
-  <p><b>Greedy vs DP:</b> <b>Greedy</b> = "Aankh band karke abhi ka best lelo" (No regret, fast). <b>DP</b> = "Har option ka chart banao, purana yaad rakho" (Overlapping + Table look-up, guaranteed best!).</p>
+<span class="tag">Hinglish Trick</span>
+<p><b>Greedy vs DP:</b> <b>Greedy</b> = "Aankh band karke abhi ka best lelo" (No regret, fast). <b>DP</b> = "Har option ka chart banao, purana yaad rakho" (Overlapping + Table look-up, guaranteed best!).</p>
 </div>
-
 <h2 class="topic">🗺️ Unit 3 Overview Map <span class="imp h">Quick Revise</span></h2>
 <div class="card" style="padding: 24px; background: var(--surface2); border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 24px;">
-  <div style="background: #4f46e5; color: white; padding: 16px; border-radius: 8px; text-align: center; font-size: 1.2rem; font-weight: bold; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);">
+<div style="background: #4f46e5; color: white; padding: 16px; border-radius: 8px; text-align: center; font-size: 1.2rem; font-weight: bold; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);">
     UNIT 3: Greedy Method &amp; Dynamic Programming
   </div>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-    
-    <div style="background: var(--surface); padding: 16px; border-radius: 8px; border-left: 5px solid #06b6d4; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-      <h4 style="margin-top: 0; margin-bottom: 12px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px;">1. Greedy Paradigms</h4>
-      <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">
-        <li><b>Fractional Knapsack:</b> Sort by (Profit/Weight) ratio</li>
-        <li><b>Job Sequencing:</b> Sort by profit, schedule in latest free slot</li>
-        <li><b>Optimal Merge:</b> Min-heap, combine 2 smallest files</li>
-        <li><b>MST (V-1 edges):</b> Prim's (dense/vertex) vs Kruskal's (sparse/edge sort)</li>
-      </ul>
-    </div>
-
-    <div style="background: var(--surface); padding: 16px; border-radius: 8px; border-left: 5px solid #10b981; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-      <h4 style="margin-top: 0; margin-bottom: 12px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px;">2. Dynamic Programming</h4>
-      <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">
-        <li><b>Core:</b> Overlapping Subproblems + Optimal Substructure</li>
-        <li><b>Memoization:</b> Top-Down (Recursive + Cache)</li>
-        <li><b>Tabulation:</b> Bottom-Up (Iterative Table, no stack overhead)</li>
-      </ul>
-    </div>
-
-    <div style="background: var(--surface); padding: 16px; border-radius: 8px; border-left: 5px solid #f59e0b; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-      <h4 style="margin-top: 0; margin-bottom: 12px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px;">3. Classical DP Problems</h4>
-      <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">
-        <li><b>0/1 Knapsack:</b> dp[i][w] = max(exclude, include) → O(nW)</li>
-        <li><b>MCM:</b> m[i][j] = min_k(m[i][k]+m[k+1][j]+p[i-1]p[k]p[j]) → O(n³)</li>
-        <li><b>LCS:</b> Match: +1 from diagonal; Mismatch: max(left, top) → O(mn)</li>
-      </ul>
-    </div>
-
-  </div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+<div style="background: var(--surface); padding: 16px; border-radius: 8px; border-left: 5px solid #06b6d4; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+<h4 style="margin-top: 0; margin-bottom: 12px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px;">1. Greedy Paradigms</h4>
+<ul style="margin: 0; padding-left: 20px; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">
+<li><b>Fractional Knapsack:</b> Sort by (Profit/Weight) ratio</li>
+<li><b>Job Sequencing:</b> Sort by profit, schedule in latest free slot</li>
+<li><b>Optimal Merge:</b> Min-heap, combine 2 smallest files</li>
+<li><b>MST (V-1 edges):</b> Prim's (dense/vertex) vs Kruskal's (sparse/edge sort)</li>
+</ul>
 </div>
-
+<div style="background: var(--surface); padding: 16px; border-radius: 8px; border-left: 5px solid #10b981; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+<h4 style="margin-top: 0; margin-bottom: 12px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px;">2. Dynamic Programming</h4>
+<ul style="margin: 0; padding-left: 20px; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">
+<li><b>Core:</b> Overlapping Subproblems + Optimal Substructure</li>
+<li><b>Memoization:</b> Top-Down (Recursive + Cache)</li>
+<li><b>Tabulation:</b> Bottom-Up (Iterative Table, no stack overhead)</li>
+</ul>
+</div>
+<div style="background: var(--surface); padding: 16px; border-radius: 8px; border-left: 5px solid #f59e0b; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+<h4 style="margin-top: 0; margin-bottom: 12px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 8px;">3. Classical DP Problems</h4>
+<ul style="margin: 0; padding-left: 20px; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">
+<li><b>0/1 Knapsack:</b> dp[i][w] = max(exclude, include) → O(nW)</li>
+<li><b>MCM:</b> m[i][j] = min_k(m[i][k]+m[k+1][j]+p[i-1]p[k]p[j]) → O(n³)</li>
+<li><b>LCS:</b> Match: +1 from diagonal; Mismatch: max(left, top) → O(mn)</li>
+</ul>
+</div>
+</div>
+</div>
 <!-- 3.13 Q&A -->
 <h2 class="topic" id="u3-qa">3.13 RTU Exam Questions &amp; Answers (Importance-Wise)</h2>
 <div id="qsection">
-
-  <div class="qcard">
-    <div class="qlabel">Q1</div>
-    <div class="q">Solve the 0/1 Knapsack problem using Dynamic Programming for W=5 and items (weight,profit): (2,3),(3,4),(4,5),(5,6). Show the DP table. <span class="marks m10">10 Marks</span></div>
-    <div class="a">
-      <p>Building the dp[i][w] table row by row, where each cell takes the better of "exclude item i" (dp[i-1][w]) or "include item i" (profit[i] + dp[i-1][w-weight[i]], if it fits), the table fills as shown above, ending with maximum profit dp[4][5] = 7, achieved by choosing items (2,3) and (3,4), using total weight 5 and yielding total profit 7.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q2</div>
-    <div class="q">Explain Greedy Method and Dynamic Programming. Differentiate between them with examples. <span class="marks m10">10 Marks</span></div>
-    <div class="a">
-      <p>The Greedy Method builds a solution by repeatedly making the locally best choice at each step without reconsidering past decisions, which works only when the problem has the greedy-choice property and optimal substructure (e.g., Fractional Knapsack, MST). Dynamic Programming instead solves and stores results for all relevant overlapping sub-problems, guaranteeing the global optimum whenever optimal substructure holds, at the cost of extra time/memory for the DP table (e.g., 0/1 Knapsack, Matrix Chain Multiplication, LCS).</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q3</div>
-    <div class="q">Find the Minimum Spanning Tree of a given graph using both Prim's and Kruskal's algorithms. <span class="marks m10">10 Marks</span></div>
-    <div class="a">
-      <p>Prim's algorithm starts from an arbitrary vertex and repeatedly adds the minimum-weight edge connecting the current tree to a new outside vertex, until all vertices are included. Kruskal's algorithm instead sorts all edges by weight and greedily adds each edge that does not form a cycle (checked via Union-Find), stopping once n−1 edges have been added. Both methods, though structurally different, always produce a spanning tree of the same total minimum weight for a given connected graph.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q4</div>
-    <div class="q">Solve the Matrix Chain Multiplication problem for matrices with dimensions p=[10,20,30,40] and find the minimum number of scalar multiplications. <span class="marks m10">10 Marks</span></div>
-    <div class="a">
-      <p>For three matrices A1(10×20), A2(20×30), A3(30×40), parenthesizing as (A1A2)A3 costs (10×20×30)+(10×30×40) = 6000+12000 = 18000 multiplications, while A1(A2A3) costs (20×30×40)+(10×20×40) = 24000+8000 = 32000. The DP recurrence m[i][j] = min over k of m[i][k]+m[k+1][j]+p[i-1]p[k]p[j] confirms (A1A2)A3 as optimal, giving a minimum cost of 18000.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q5</div>
-    <div class="q">Find the Longest Common Subsequence of X="ABCBDAB" and Y="BDCABA" using Dynamic Programming. Show the complete DP table. <span class="marks m10">10 Marks</span></div>
-    <div class="a">
-      <p>Using the recurrence dp[i][j]=dp[i-1][j-1]+1 when characters match, and dp[i][j]=max(dp[i-1][j],dp[i][j-1]) otherwise, the full DP table is filled across all prefixes of X and Y as shown above. The resulting longest common subsequence has length 4, with "BCBA" (or equivalently "BDAB") being one valid such subsequence found by tracing back through the table's diagonal-match cells.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q6</div>
-    <div class="q">Explain the Fractional Knapsack problem and solve it for W=50 and items (profit,weight): (60,10),(100,20),(120,30). <span class="marks m5">5 Marks</span></div>
-    <div class="a">
-      <p>The greedy strategy computes the profit/weight ratio for each item (6, 5, and 4 respectively), sorts items by decreasing ratio, and takes items fully until capacity is exhausted, taking a fraction of the last item if needed. Taking item1 and item2 fully uses 30 of the 50 capacity (profit 160), and taking 2/3 of item3 (20 of its 30 weight) adds 80 more profit, giving a maximum total profit of 240.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q7</div>
-    <div class="q">Explain Job Sequencing with Deadlines and solve for jobs J1(d=2,p=100), J2(d=1,p=19), J3(d=2,p=27), J4(d=1,p=25), J5(d=3,p=15). <span class="marks m5">5 Marks</span></div>
-    <div class="a">
-      <p>Jobs are sorted in decreasing order of profit, and each is greedily placed into the latest available free time slot at or before its deadline; a job is rejected if no such slot remains. Following this for the given jobs with slots [1][2][3] (max deadline = 3), J1 is placed in slot 2, J3 in slot 1, J4 and J2 are rejected (slot 1 taken, no earlier slot available), and J5 fits in slot 3, giving selected jobs J3, J1, J5 with a maximum total profit of 27+100+15 = 142.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q8</div>
-    <div class="q">Explain the Optimal Merge Pattern problem and find the optimal merge cost for files of sizes 20, 30, 10, 5. <span class="marks m5">5 Marks</span></div>
-    <div class="a">
-      <p>The optimal merge pattern problem minimizes total record comparisons across all pairwise merges by always greedily combining the two currently-smallest files first, typically implemented using a min-heap. For files 5, 10, 20, 30: merging 5+10 costs 15, then merging 15+20 costs 35, then merging 30+35 costs 65, giving a total minimum merge cost of 15+35+65 = 115.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q9</div>
-    <div class="q">Why does the Greedy approach fail to give an optimal solution for the 0/1 Knapsack problem? Explain with an example. <span class="marks m5">5 Marks</span></div>
-    <div class="a">
-      <p>In 0/1 Knapsack, items cannot be split, so greedily picking the item with the highest profit/weight ratio first can leave leftover capacity that cannot be efficiently used by remaining items, resulting in a sub-optimal total profit. For example, with capacity W=10 and items (profit,weight) = (10,5),(10,5),(12,8), the greedy ratio-based choice would pick the 12-profit item first (ratio 1.5), filling 8 of 10 capacity and leaving only 2 capacity unused, yielding total profit 12 — whereas picking both 10-profit items uses exactly 10 capacity for a higher total profit of 20, which DP correctly identifies but greedy does not.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q10</div>
-    <div class="q">Differentiate between Top-Down (Memoization) and Bottom-Up (Tabulation) approaches in Dynamic Programming. <span class="marks m5">5 Marks</span></div>
-    <div class="a">
-      <p>Top-Down (Memoization) uses the natural recursive formulation of the problem along with a cache/lookup table to store results of sub-problems as they are computed, avoiding redundant recursive calls. Bottom-Up (Tabulation) instead iteratively fills a table starting from the smallest base-case sub-problems and builds up to the final answer, which generally avoids recursion overhead and is often more space and time efficient in practice.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q11</div>
-    <div class="q">What are the conditions necessary for a Greedy algorithm to produce an optimal solution? Explain with reference to any two Unit 3 problems. <span class="marks m5">5 Marks</span></div>
-    <div class="a">
-      <p>A greedy algorithm produces a globally optimal solution only when the problem exhibits the greedy-choice property (a locally optimal choice at each step leads toward a global optimum) and optimal substructure (an optimal solution contains optimal solutions to its sub-problems). Fractional Knapsack satisfies both, since taking the highest ratio item never costs anything due to divisibility, while MST construction (Prim's/Kruskal's) satisfies both via the cut property of graphs, guaranteeing that always picking the minimum safe edge is never wrong.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q12</div>
-    <div class="q">Write and explain the algorithm for Prim's method of finding a Minimum Cost Spanning Tree. <span class="marks m5">5 Marks</span></div>
-    <div class="a">
-      <p>Prim's algorithm begins with an arbitrary starting vertex placed in the MST set, and at each of the remaining n−1 steps, selects the minimum-weight edge that connects a vertex already inside the MST set to a vertex still outside it, adding both the edge and the new vertex to the set. Using a min-priority-queue keyed by edge weight, this process runs in O(E log V) time and always produces a tree spanning all vertices with minimum total edge weight, since each greedy choice respects the cut property.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q13</div>
-    <div class="q">Give the recurrence relation for Matrix Chain Multiplication and explain each term. <span class="marks m5">5 Marks</span></div>
-    <div class="a">
-      <p>The recurrence m[i][j] = min over all split points k (i≤k&lt;j) of { m[i][k] + m[k+1][j] + p[i-1]·p[k]·p[j] } computes the minimum multiplication cost for the sub-chain of matrices Ai...Aj, where m[i][k] and m[k+1][j] are the optimal costs of the two resulting sub-chains and p[i-1]·p[k]·p[j] is the cost of multiplying the two resulting product matrices together; the base case m[i][i]=0 reflects that a single matrix needs no multiplication.</p>
-    </div>
-  </div>
-
-  <div class="qcard">
-    <div class="qlabel">Q14</div>
-    <div class="q">What is the time and space complexity of the 0/1 Knapsack DP solution, and how can the space be optimized? <span class="marks m5">5 Marks</span></div>
-    <div class="a">
-      <p>The standard 2-D DP table for 0/1 Knapsack takes O(n×W) time and O(n×W) space, where n is the number of items and W is the capacity. Since each row dp[i][*] only depends on the previous row dp[i-1][*], the space can be optimized to O(W) by using a single 1-D array and updating it from right to left (high capacity to low) for each item, which prevents an item from being counted more than once.</p>
-    </div>
-  </div>
-
+<div class="qcard">
+<div class="qlabel">Q1</div>
+<div class="q">Solve the 0/1 Knapsack problem using Dynamic Programming for W=5 and items (weight,profit): (2,3),(3,4),(4,5),(5,6). Show the DP table. <span class="marks m10">10 Marks</span></div>
+<div class="a">
+<p>Building the dp[i][w] table row by row, where each cell takes the better of "exclude item i" (dp[i-1][w]) or "include item i" (profit[i] + dp[i-1][w-weight[i]], if it fits), the table fills as shown above, ending with maximum profit dp[4][5] = 7, achieved by choosing items (2,3) and (3,4), using total weight 5 and yielding total profit 7.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q2</div>
+<div class="q">Explain Greedy Method and Dynamic Programming. Differentiate between them with examples. <span class="marks m10">10 Marks</span></div>
+<div class="a">
+<p>The Greedy Method builds a solution by repeatedly making the locally best choice at each step without reconsidering past decisions, which works only when the problem has the greedy-choice property and optimal substructure (e.g., Fractional Knapsack, MST). Dynamic Programming instead solves and stores results for all relevant overlapping sub-problems, guaranteeing the global optimum whenever optimal substructure holds, at the cost of extra time/memory for the DP table (e.g., 0/1 Knapsack, Matrix Chain Multiplication, LCS).</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q3</div>
+<div class="q">Find the Minimum Spanning Tree of a given graph using both Prim's and Kruskal's algorithms. <span class="marks m10">10 Marks</span></div>
+<div class="a">
+<p>Prim's algorithm starts from an arbitrary vertex and repeatedly adds the minimum-weight edge connecting the current tree to a new outside vertex, until all vertices are included. Kruskal's algorithm instead sorts all edges by weight and greedily adds each edge that does not form a cycle (checked via Union-Find), stopping once n−1 edges have been added. Both methods, though structurally different, always produce a spanning tree of the same total minimum weight for a given connected graph.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q4</div>
+<div class="q">Solve the Matrix Chain Multiplication problem for matrices with dimensions p=[10,20,30,40] and find the minimum number of scalar multiplications. <span class="marks m10">10 Marks</span></div>
+<div class="a">
+<p>For three matrices A1(10×20), A2(20×30), A3(30×40), parenthesizing as (A1A2)A3 costs (10×20×30)+(10×30×40) = 6000+12000 = 18000 multiplications, while A1(A2A3) costs (20×30×40)+(10×20×40) = 24000+8000 = 32000. The DP recurrence m[i][j] = min over k of m[i][k]+m[k+1][j]+p[i-1]p[k]p[j] confirms (A1A2)A3 as optimal, giving a minimum cost of 18000.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q5</div>
+<div class="q">Find the Longest Common Subsequence of X="ABCBDAB" and Y="BDCABA" using Dynamic Programming. Show the complete DP table. <span class="marks m10">10 Marks</span></div>
+<div class="a">
+<p>Using the recurrence dp[i][j]=dp[i-1][j-1]+1 when characters match, and dp[i][j]=max(dp[i-1][j],dp[i][j-1]) otherwise, the full DP table is filled across all prefixes of X and Y as shown above. The resulting longest common subsequence has length 4, with "BCBA" (or equivalently "BDAB") being one valid such subsequence found by tracing back through the table's diagonal-match cells.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q6</div>
+<div class="q">Explain the Fractional Knapsack problem and solve it for W=50 and items (profit,weight): (60,10),(100,20),(120,30). <span class="marks m5">5 Marks</span></div>
+<div class="a">
+<p>The greedy strategy computes the profit/weight ratio for each item (6, 5, and 4 respectively), sorts items by decreasing ratio, and takes items fully until capacity is exhausted, taking a fraction of the last item if needed. Taking item1 and item2 fully uses 30 of the 50 capacity (profit 160), and taking 2/3 of item3 (20 of its 30 weight) adds 80 more profit, giving a maximum total profit of 240.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q7</div>
+<div class="q">Explain Job Sequencing with Deadlines and solve for jobs J1(d=2,p=100), J2(d=1,p=19), J3(d=2,p=27), J4(d=1,p=25), J5(d=3,p=15). <span class="marks m5">5 Marks</span></div>
+<div class="a">
+<p>Jobs are sorted in decreasing order of profit, and each is greedily placed into the latest available free time slot at or before its deadline; a job is rejected if no such slot remains. Following this for the given jobs with slots [1][2][3] (max deadline = 3), J1 is placed in slot 2, J3 in slot 1, J4 and J2 are rejected (slot 1 taken, no earlier slot available), and J5 fits in slot 3, giving selected jobs J3, J1, J5 with a maximum total profit of 27+100+15 = 142.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q8</div>
+<div class="q">Explain the Optimal Merge Pattern problem and find the optimal merge cost for files of sizes 20, 30, 10, 5. <span class="marks m5">5 Marks</span></div>
+<div class="a">
+<p>The optimal merge pattern problem minimizes total record comparisons across all pairwise merges by always greedily combining the two currently-smallest files first, typically implemented using a min-heap. For files 5, 10, 20, 30: merging 5+10 costs 15, then merging 15+20 costs 35, then merging 30+35 costs 65, giving a total minimum merge cost of 15+35+65 = 115.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q9</div>
+<div class="q">Why does the Greedy approach fail to give an optimal solution for the 0/1 Knapsack problem? Explain with an example. <span class="marks m5">5 Marks</span></div>
+<div class="a">
+<p>In 0/1 Knapsack, items cannot be split, so greedily picking the item with the highest profit/weight ratio first can leave leftover capacity that cannot be efficiently used by remaining items, resulting in a sub-optimal total profit. For example, with capacity W=10 and items (profit,weight) = (10,5),(10,5),(12,8), the greedy ratio-based choice would pick the 12-profit item first (ratio 1.5), filling 8 of 10 capacity and leaving only 2 capacity unused, yielding total profit 12 — whereas picking both 10-profit items uses exactly 10 capacity for a higher total profit of 20, which DP correctly identifies but greedy does not.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q10</div>
+<div class="q">Differentiate between Top-Down (Memoization) and Bottom-Up (Tabulation) approaches in Dynamic Programming. <span class="marks m5">5 Marks</span></div>
+<div class="a">
+<p>Top-Down (Memoization) uses the natural recursive formulation of the problem along with a cache/lookup table to store results of sub-problems as they are computed, avoiding redundant recursive calls. Bottom-Up (Tabulation) instead iteratively fills a table starting from the smallest base-case sub-problems and builds up to the final answer, which generally avoids recursion overhead and is often more space and time efficient in practice.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q11</div>
+<div class="q">What are the conditions necessary for a Greedy algorithm to produce an optimal solution? Explain with reference to any two Unit 3 problems. <span class="marks m5">5 Marks</span></div>
+<div class="a">
+<p>A greedy algorithm produces a globally optimal solution only when the problem exhibits the greedy-choice property (a locally optimal choice at each step leads toward a global optimum) and optimal substructure (an optimal solution contains optimal solutions to its sub-problems). Fractional Knapsack satisfies both, since taking the highest ratio item never costs anything due to divisibility, while MST construction (Prim's/Kruskal's) satisfies both via the cut property of graphs, guaranteeing that always picking the minimum safe edge is never wrong.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q12</div>
+<div class="q">Write and explain the algorithm for Prim's method of finding a Minimum Cost Spanning Tree. <span class="marks m5">5 Marks</span></div>
+<div class="a">
+<p>Prim's algorithm begins with an arbitrary starting vertex placed in the MST set, and at each of the remaining n−1 steps, selects the minimum-weight edge that connects a vertex already inside the MST set to a vertex still outside it, adding both the edge and the new vertex to the set. Using a min-priority-queue keyed by edge weight, this process runs in O(E log V) time and always produces a tree spanning all vertices with minimum total edge weight, since each greedy choice respects the cut property.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q13</div>
+<div class="q">Give the recurrence relation for Matrix Chain Multiplication and explain each term. <span class="marks m5">5 Marks</span></div>
+<div class="a">
+<p>The recurrence m[i][j] = min over all split points k (i≤k&lt;j) of { m[i][k] + m[k+1][j] + p[i-1]·p[k]·p[j] } computes the minimum multiplication cost for the sub-chain of matrices Ai...Aj, where m[i][k] and m[k+1][j] are the optimal costs of the two resulting sub-chains and p[i-1]·p[k]·p[j] is the cost of multiplying the two resulting product matrices together; the base case m[i][i]=0 reflects that a single matrix needs no multiplication.</p>
+</div>
+</div>
+<div class="qcard">
+<div class="qlabel">Q14</div>
+<div class="q">What is the time and space complexity of the 0/1 Knapsack DP solution, and how can the space be optimized? <span class="marks m5">5 Marks</span></div>
+<div class="a">
+<p>The standard 2-D DP table for 0/1 Knapsack takes O(n×W) time and O(n×W) space, where n is the number of items and W is the capacity. Since each row dp[i][*] only depends on the previous row dp[i-1][*], the space can be optimized to O(W) by using a single 1-D array and updating it from right to left (high capacity to low) for each item, which prevents an item from being counted more than once.</p>
+</div>
+</div>
 </div><!-- end qsection -->
-
 <!-- CHEAT SHEET -->
 <div class="card" style="margin-top:40px; background:linear-gradient(135deg,#0a1525,#0b0d10); border:2px solid var(--accent);">
-  <div style="color:var(--accent); font-family:'Consolas',monospace; font-weight:700; font-size:15px; margin-bottom:14px;">📌 UNIT 3 — MASTER FORMULA CHEAT SHEET</div>
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-    <div class="formula" style="margin:3px 0; font-size:12px;">Fractional Knapsack: sort by profit/weight ratio</div>
-    <div class="formula" style="margin:3px 0; font-size:12px;">Job Sequencing: sort by profit, place in latest free slot</div>
-    <div class="formula" style="margin:3px 0; font-size:12px;">Optimal Merge: always merge 2 smallest files (min-heap)</div>
-    <div class="formula" style="margin:3px 0; font-size:12px;">Prim's: min-heap, grows 1 tree; Kruskal's: sort edges + Union-Find</div>
-    <div class="formula" style="margin:3px 0; font-size:12px;">MCM: m[i][j]=min{m[i][k]+m[k+1][j]+p[i-1]p[k]p[j]}</div>
-    <div class="formula" style="margin:3px 0; font-size:12px;">LCS: match→dp[i-1][j-1]+1, else max(dp[i-1][j],dp[i][j-1])</div>
-    <div class="formula" style="margin:3px 0; font-size:12px;">0/1 Knapsack: dp[i][w]=max(dp[i-1][w], p[i]+dp[i-1][w-wt[i]])</div>
-    <div class="formula" style="margin:3px 0; font-size:12px;">Greedy: locally optimal, no backtrack, no overlap reuse</div>
-    <div class="formula" style="margin:3px 0; font-size:12px;">DP: overlapping sub-problems + optimal substructure</div>
-    <div class="formula" style="margin:3px 0; font-size:12px;">0/1 Knapsack DP time: O(n×W) · MCM: O(n³) · LCS: O(m×n)</div>
-  </div>
+<div style="color:var(--accent); font-family:'Consolas',monospace; font-weight:700; font-size:15px; margin-bottom:14px;">📌 UNIT 3 — MASTER FORMULA CHEAT SHEET</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+<div class="formula" style="margin:3px 0; font-size:12px;">Fractional Knapsack: sort by profit/weight ratio</div>
+<div class="formula" style="margin:3px 0; font-size:12px;">Job Sequencing: sort by profit, place in latest free slot</div>
+<div class="formula" style="margin:3px 0; font-size:12px;">Optimal Merge: always merge 2 smallest files (min-heap)</div>
+<div class="formula" style="margin:3px 0; font-size:12px;">Prim's: min-heap, grows 1 tree; Kruskal's: sort edges + Union-Find</div>
+<div class="formula" style="margin:3px 0; font-size:12px;">MCM: m[i][j]=min{m[i][k]+m[k+1][j]+p[i-1]p[k]p[j]}</div>
+<div class="formula" style="margin:3px 0; font-size:12px;">LCS: match→dp[i-1][j-1]+1, else max(dp[i-1][j],dp[i][j-1])</div>
+<div class="formula" style="margin:3px 0; font-size:12px;">0/1 Knapsack: dp[i][w]=max(dp[i-1][w], p[i]+dp[i-1][w-wt[i]])</div>
+<div class="formula" style="margin:3px 0; font-size:12px;">Greedy: locally optimal, no backtrack, no overlap reuse</div>
+<div class="formula" style="margin:3px 0; font-size:12px;">DP: overlapping sub-problems + optimal substructure</div>
+<div class="formula" style="margin:3px 0; font-size:12px;">0/1 Knapsack DP time: O(n×W) · MCM: O(n³) · LCS: O(m×n)</div>
 </div>
-
+</div>
 <!-- Unit 3 Footer -->
 <div style="margin-top:50px; padding:20px 24px; border:1px dashed var(--line); border-radius:10px; color:var(--muted); font-size:13px;">
-  <div style="color:var(--accent); font-family:'Consolas',monospace; font-weight:700; margin-bottom:6px;">ZYREX // AOA_VAULT — UNIT 3 · Greedy Method &amp; Dynamic Programming</div>
-  <p>RTU B.Tech CSE 5th Semester · 5CS4-05 Analysis of Algorithms · Unit 3 of 6</p>
-  <p style="margin-top:6px;">📌 Key formulas: Greedy ratio selection · Job sequencing slot rule · MST (Prim's/Kruskal's) · MCM, LCS &amp; 0/1 Knapsack DP recurrences</p>
-  <p style="margin-top:6px;">⚡ Unit 4 — Branch and Bound &amp; Pattern Matching can be appended directly below this section.</p>
+<div style="color:var(--accent); font-family:'Consolas',monospace; font-weight:700; margin-bottom:6px;">ZYREX // AOA_VAULT — UNIT 3 · Greedy Method &amp; Dynamic Programming</div>
+<p>RTU B.Tech CSE 5th Semester · 5CS4-05 Analysis of Algorithms · Unit 3 of 6</p>
+<p style="margin-top:6px;">📌 Key formulas: Greedy ratio selection · Job sequencing slot rule · MST (Prim's/Kruskal's) · MCM, LCS &amp; 0/1 Knapsack DP recurrences</p>
+<p style="margin-top:6px;">⚡ Unit 4 — Branch and Bound &amp; Pattern Matching can be appended directly below this section.</p>
 </div>
-
 </div><!-- end unit3 -->
-
-<hr class="sep">
-      </div>
-    </div>
-    <div style="display:flex;gap:12px;justify-content:center;padding:30px 20px;flex-wrap:wrap;">
-      <a href="unit2.html" class="back-btn" style="background:var(--surface2);border:1px solid var(--border);">← Prev Unit</a>
-      <a href="index.html" class="back-btn" style="background:var(--surface2);border:1px solid var(--border);">🏠 AOA Hub</a>
-      <a href="unit4.html" class="back-btn" style="background:var(--accent);color:#000;border:none;">Next Unit →</a>
-    </div>
-  </main>
-  <div class="cursor-dot" data-cursor-dot></div>
-  <div class="cursor-outline" data-cursor-outline></div>
-  <script>
+<hr class="sep"/>
+</div>
+</div>
+<div style="display:flex;gap:12px;justify-content:center;padding:30px 20px;flex-wrap:wrap;">
+<a class="back-btn" href="unit2.html" style="background:var(--surface2);border:1px solid var(--border);">← Prev Unit</a>
+<a class="back-btn" href="index.html" style="background:var(--surface2);border:1px solid var(--border);">🏠 AOA Hub</a>
+<a class="back-btn" href="unit4.html" style="background:var(--accent);color:#000;border:none;">Next Unit →</a>
+</div>
+</div></main>
+<div class="cursor-dot" data-cursor-dot=""></div>
+<div class="cursor-outline" data-cursor-outline=""></div>
+<script>
     const cursorDot = document.querySelector("[data-cursor-dot]");
     const cursorOutline = document.querySelector("[data-cursor-outline]");
     window.addEventListener("mousemove", function(e){
@@ -1091,5 +859,5 @@ Recurrence Formula (for item i with weight[i-1] and profit[i-1]):
     });
   </script>
 <script src="../splash-cursor.js"></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "041c39dfd4b2421ba8efa5399c85c4f2"}'></script><!-- End Cloudflare Web Analytics --></body>
+<!-- Cloudflare Web Analytics --><script data-cf-beacon='{"token": "041c39dfd4b2421ba8efa5399c85c4f2"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script><!-- End Cloudflare Web Analytics --></body>
 </html>
