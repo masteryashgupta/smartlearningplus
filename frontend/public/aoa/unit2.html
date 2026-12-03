@@ -17,7 +17,7 @@
 <div class="nav">
 <a href="index.html">🏠 AOA Hub</a>
 <a href="#content">📖 Content</a>
-<a href="#u2-qa">❓ Q&amp;A</a>
+
 <a class="back-btn" href="unit1.html" style="background:var(--surface2);border:1px solid var(--border);">← Prev Unit</a>
 <a class="back-btn" href="unit3.html" style="background:var(--accent);color:#000;border:none;">Next Unit →</a>
 </div>
@@ -46,16 +46,16 @@
 <div><a href="#u2-algo">2.1 Review of Algorithm</a></div>
 <div><a href="#u2-complexity">2.2 Complexity &amp; Calculating Complexity</a></div>
 <div><a href="#u2-notations">2.3 Asymptotic (Order) Notations</a></div>
-<div><a href="#u2-growthsim">2.4 Simulation: Growth-Rate Visualizer</a></div>
+<div></div>
 <div><a href="#u2-dac">2.5 Divide &amp; Conquer + Master Theorem</a></div>
 <div><a href="#u2-binsearch">2.6 Binary Search</a></div>
-<div><a href="#u2-binsim">2.7 Simulation: Binary Search Stepper</a></div>
+<div></div>
 <div><a href="#u2-mergesort">2.8 Merge Sort</a></div>
 <div><a href="#u2-quicksort">2.9 Quick Sort</a></div>
-<div><a href="#u2-sortsim">2.10 Simulation: Sorting Visualizer</a></div>
+<div></div>
 <div><a href="#u2-strassen">2.11 Strassen's Matrix Multiplication</a></div>
-<div><a href="#u2-tables">2.12 Comparison Tables</a></div>
-<div><a href="#u2-qa">2.13 RTU Exam Q&amp;A</a></div>
+<div></div>
+<div></div>
 </div>
 </div>
 <!-- 2.1 REVIEW OF ALGORITHM -->
@@ -237,35 +237,6 @@ Variable Part → space for dynamically allocated structures, recursion stack, i
 <p><b>"1 Log Na N-Log Na, Square Cube 2-ki-power Factorial"</b> → Order of growth from fastest to slowest!</p>
 </div>
 <!-- 2.4 GROWTH RATE SIMULATOR -->
-<h2 class="topic" id="u2-growthsim">2.4 Simulation: Growth-Rate Visualizer <span class="imp m">TRY IT</span></h2>
-<div class="card def">
-<div class="tag">📖 Purpose</div>
-<p style="margin-top:8px;">Drag the slider to change the input size <strong>n</strong> and instantly see how the operation counts of O(1), O(log n), O(n), O(n log n), and O(n²) diverge from each other — this is the single best way to *feel* why algorithmic complexity matters more than raw hardware speed as n grows.</p>
-</div>
-<div class="card" style="background:var(--surface2,#12151b);">
-<div style="margin-bottom:10px;">
-<label style="font-size:12px;color:var(--muted);">Input size n = <span id="gs-nval" style="color:var(--accent);font-weight:700;">20</span></label><br/>
-<input id="gs-slider" max="100" min="2" style="width:100%;" type="range" value="20"/>
-</div>
-<svg id="gs-svg" style="width:100%;max-width:600px;" viewbox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
-<line stroke="var(--muted)" stroke-width="1" x1="45" x2="580" y1="200" y2="200"></line>
-<line stroke="var(--muted)" stroke-width="1" x1="45" x2="45" y1="200" y2="10"></line>
-<path fill="none" id="gs-log" stroke="#22d3ee" stroke-width="2"></path>
-<path fill="none" id="gs-n" stroke="#4ade80" stroke-width="2"></path>
-<path fill="none" id="gs-nlogn" stroke="#facc15" stroke-width="2"></path>
-<path fill="none" id="gs-n2" stroke="#f87171" stroke-width="2"></path>
-</svg>
-<div style="display:flex;flex-wrap:wrap;gap:14px;font-family:'Consolas',monospace;font-size:12px;margin-top:8px;">
-<span style="color:#22d3ee;">■ O(log n) = <b id="gs-vlog"></b></span>
-<span style="color:#4ade80;">■ O(n) = <b id="gs-vn"></b></span>
-<span style="color:#facc15;">■ O(n log n) = <b id="gs-vnlogn"></b></span>
-<span style="color:#f87171;">■ O(n²) = <b id="gs-vn2"></b></span>
-</div>
-</div>
-<div class="hin">
-<div class="tag">🗣️ Hinglish</div>
-<p style="margin-top:6px;">Slider ko move karke dekho — chhote n par sab curves paas-paas hain, lekin n=100 tak jaate jaate O(n²) wali red curve baaki sabse kaafi upar nikal jaati hai. Yahi wajah hai ki O(n²) wale algorithms (jaise Bubble Sort) bade inputs ke liye impractical ho jaate hain, jabki O(n log n) wale (Merge/Quick Sort) scale kar paate hain.</p>
-</div>
 <script>
 (function(){
   const slider = document.getElementById('gs-slider');
@@ -412,31 +383,6 @@ where a = number of sub-problems, n/b = size of each sub-problem, f(n) = cost of
 <p style="margin-top:8px;">Search key=23 in sorted array [4,8,15,16,23,42,56]: low=0,high=6,mid=3→A[3]=16&lt;23→low=4; mid=5→A[5]=42&gt;23→high=4; mid=4→A[4]=23 → Found at index 4 in just 3 comparisons (vs up to 7 for linear search).</p>
 </div>
 <!-- 2.7 BINARY SEARCH SIMULATOR -->
-<h2 class="topic" id="u2-binsim">2.7 Simulation: Binary Search Stepper <span class="imp m">TRY IT</span></h2>
-<div class="card def">
-<div class="tag">📖 Purpose</div>
-<p style="margin-top:8px;">Enter a sorted array and a target value, then click "Next Step" repeatedly to watch low/mid/high pointers move exactly the way an examiner expects you to show them in a dry-run answer.</p>
-</div>
-<div class="card" style="background:var(--surface2,#12151b);">
-<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:14px;">
-<div>
-<label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">Sorted array (comma separated)</label>
-<input id="bs-arr" style="width:260px;padding:8px;border-radius:6px;border:1px solid var(--border,#333);background:var(--surface,#0b0d10);color:inherit;" type="text" value="4,8,15,16,23,42,56,68,71"/>
-</div>
-<div>
-<label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">Target key</label>
-<input id="bs-key" style="width:100px;padding:8px;border-radius:6px;border:1px solid var(--border,#333);background:var(--surface,#0b0d10);color:inherit;" type="number" value="42"/>
-</div>
-<button onclick="bsStart()" style="padding:9px 16px;border-radius:6px;border:none;background:var(--accent2);color:#000;font-weight:700;cursor:pointer;">Start / Reset ↺</button>
-<button onclick="bsNext()" style="padding:9px 16px;border-radius:6px;border:none;background:var(--accent);color:#000;font-weight:700;cursor:pointer;">Next Step ▶</button>
-</div>
-<div id="bs-boxes" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
-<div id="bs-log" style="font-family:'Consolas',monospace;font-size:13px;line-height:1.8;color:var(--muted);white-space:pre-wrap;"></div>
-</div>
-<div class="hin">
-<div class="tag">🗣️ Hinglish</div>
-<p style="margin-top:6px;">Apna khud ka sorted array aur target daal ke "Next Step" click karte jao — box ke rang se pata chalega konsa element ab low/mid/high hai, aur neeche log mein har comparison ka reasoning bhi likha milega, bilkul jaise exam mein dry-run dikhate hain.</p>
-</div>
 <script>
 let bsState = null;
 function bsRender(){
@@ -575,7 +521,6 @@ Merge [3,27,38,43] &amp; [9,10,82] → [3,9,10,27,38,43,82]  (final sorted array
 <li><strong>Recurse:</strong> Now <code>70</code> is in its final sorted position (index 4). Recursively sort <code>[10, 30, 40, 50]</code> and <code>[90, 80]</code>.</li>
 </ol>
 </div>
-
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">Quick Sort ek pivot element choose karta hai (often last element), aur array ko is tarah rearrange karta hai ki pivot se chhote elements left mein aur bade elements right mein chale jaayein — yeh process "partitioning" kehlata hai. Phir dono partitions ko recursively quick-sort kiya jaata hai. In-place hone ki wajah se yeh memory-efficient hai, lekin worst case mein slow ho sakta hai (already sorted array par bad pivot choice se).</p>
@@ -611,25 +556,6 @@ Merge [3,27,38,43] &amp; [9,10,82] → [3,9,10,27,38,43,82]  (final sorted array
   Final: swap(A[4], A[6]) → [10, 30, 40, 50, 70, 90, 80] (pivot 70 placed at index 4)</div>
 </div>
 <!-- 2.10 SORTING VISUALIZER -->
-<h2 class="topic" id="u2-sortsim">2.10 Simulation: Sorting Visualizer (Merge vs Quick Sort) <span class="imp m">TRY IT</span></h2>
-<div class="card def">
-<div class="tag">📖 Purpose</div>
-<p style="margin-top:8px;">Watch Merge Sort and Quick Sort operate on the same random array, bar-by-bar, step-by-step — with a live description of exactly what comparison/swap/merge is happening at each moment.</p>
-</div>
-<div class="card" style="background:var(--surface2,#12151b);">
-<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-<button onclick="svNewArray()" style="padding:9px 14px;border-radius:6px;border:none;background:var(--surface,#0b0d10);border:1px solid var(--border,#333);color:inherit;cursor:pointer;">🎲 New Random Array</button>
-<button onclick="svRun('merge')" style="padding:9px 14px;border-radius:6px;border:none;background:var(--accent);color:#000;font-weight:700;cursor:pointer;">▶ Run Merge Sort</button>
-<button onclick="svRun('quick')" style="padding:9px 14px;border-radius:6px;border:none;background:var(--accent2);color:#000;font-weight:700;cursor:pointer;">▶ Run Quick Sort</button>
-<button onclick="svPause()" style="padding:9px 14px;border-radius:6px;border:1px solid var(--border,#333);background:transparent;color:inherit;cursor:pointer;">⏸ Pause/Resume</button>
-</div>
-<div id="sv-bars" style="display:flex;align-items:flex-end;gap:5px;height:180px;border-bottom:2px solid var(--line);padding:0 4px;"></div>
-<div id="sv-note" style="font-family:'Consolas',monospace;font-size:12px;color:var(--muted);margin-top:10px;min-height:20px;"></div>
-</div>
-<div class="hin">
-<div class="tag">🗣️ Hinglish</div>
-<p style="margin-top:6px;">"New Random Array" se ek naya array banega, phir "Run Merge Sort" ya "Run Quick Sort" click karke dekho ki har algorithm alag tareeke se bars ko kaise sort karta hai — highlighted bars wahi elements hain jo us step mein compare/swap ho rahe hain. Neeche description line mein exact operation likha rehta hai.</p>
-</div>
 <script>
 let svArray = [];
 let svTimer = null;
@@ -794,46 +720,6 @@ Result C = [[19,22],[43,50]]  (matches conventional multiplication ✓)</div>
 <p>This is asymptotically faster than the conventional method's O(n³), especially noticeable for very large matrices — although the larger constant factor and additional additions make it beneficial mainly for large n in practice.</p>
 </div>
 <!-- 2.12 TABLES -->
-<h2 class="topic" id="u2-tables">2.12 Important Comparison Tables <span class="imp h">RAPID REVISION</span></h2>
-<h3 class="sub">Merge Sort vs Quick Sort</h3>
-<div class="card">
-<table style="margin-top:10px;">
-<tr><th>Basis</th><th>Merge Sort</th><th>Quick Sort</th></tr>
-<tr><td>Worst-case Time</td><td>O(n log n)</td><td>O(n²)</td></tr>
-<tr><td>Best/Average Time</td><td>O(n log n)</td><td>O(n log n)</td></tr>
-<tr><td>Space</td><td>O(n) (extra array needed)</td><td>O(log n) (in-place)</td></tr>
-<tr><td>Stability</td><td>Stable</td><td>Not stable</td></tr>
-<tr><td>Approach</td><td>Divide equally, then merge (work in combine step)</td><td>Partition around pivot, then recurse (work in divide step)</td></tr>
-<tr><td>Best suited for</td><td>Linked lists, external sorting, stability needed</td><td>In-memory arrays, average-case speed priority</td></tr>
-</table>
-</div>
-<h3 class="sub">Conventional vs Strassen's Matrix Multiplication</h3>
-<div class="card">
-<table style="margin-top:10px;">
-<tr><th>Basis</th><th>Conventional Method</th><th>Strassen's Method</th></tr>
-<tr><td>Multiplications (per 2×2 split)</td><td>8</td><td>7</td></tr>
-<tr><td>Time Complexity</td><td>O(n³)</td><td>O(n^2.81)</td></tr>
-<tr><td>Additional Additions/Subtractions</td><td>Fewer</td><td>More (trade-off for fewer multiplications)</td></tr>
-</table>
-</div>
-<h3 class="sub">Binary Search vs Linear Search</h3>
-<div class="card">
-<table style="margin-top:10px;">
-<tr><th>Basis</th><th>Linear Search</th><th>Binary Search</th></tr>
-<tr><td>Precondition</td><td>None — works on unsorted data</td><td>Array must be sorted</td></tr>
-<tr><td>Time Complexity</td><td>O(n)</td><td>O(log n)</td></tr>
-<tr><td>Approach</td><td>Sequential Access</td><td>Divide and Conquer</td></tr>
-</table>
-</div>
-<h3 class="sub">Master Theorem Cases — Quick Reference</h3>
-<div class="card">
-<table style="margin-top:10px;">
-<tr><th>Case</th><th>Rule of Thumb</th><th>Result</th></tr>
-<tr><td>1</td><td>Combine cost f(n) is smaller than n<sup>log_b a</sup></td><td>Θ(n<sup>log_b a</sup>)</td></tr>
-<tr><td>2</td><td>Combine cost f(n) equals n<sup>log_b a</sup></td><td>Θ(n<sup>log_b a</sup> log n)</td></tr>
-<tr><td>3</td><td>Combine cost f(n) is larger than n<sup>log_b a</sup></td><td>Θ(f(n))</td></tr>
-</table>
-</div>
 <h2 class="topic">🗺️ Unit 2 Overview Map <span class="imp h">Quick Revise</span></h2>
 <div class="card" style="padding: 24px; background: var(--surface2); border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 24px;">
 <div style="background: #4f46e5; color: white; padding: 16px; border-radius: 8px; text-align: center; font-size: 1.2rem; font-weight: bold; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);">
@@ -867,121 +753,6 @@ Result C = [[19,22],[43,50]]  (matches conventional multiplication ✓)</div>
 </div>
 </div>
 <!-- 2.13 Q&A -->
-<h2 class="topic" id="u2-qa">2.13 RTU Exam Questions &amp; Answers (Importance-Wise)</h2>
-<div id="qsection">
-<div class="qcard">
-<div class="qlabel">Q1</div>
-<div class="q">Define algorithm and explain its characteristics. How is complexity of an algorithm calculated? <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>An algorithm is a finite sequence of unambiguous, well-defined steps that transforms given input into the desired output. Its key characteristics are input, output, finiteness, definiteness, effectiveness, and generality. Complexity is calculated by identifying the basic operation in the algorithm, counting its frequency as a function of input size n (e.g., a single loop gives O(n), nested loops give O(n²), a halving loop gives O(log n)), and then retaining only the dominant term while ignoring constants, to express time complexity asymptotically.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q2</div>
-<div class="q">Explain Big-O, Big-Omega, and Big-Theta asymptotic notations with examples. <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>Big-O notation gives the asymptotic upper bound (worst-case growth) of a function, Big-Omega gives the asymptotic lower bound (best-case growth), and Big-Theta gives a tight bound that holds when the upper and lower bounds coincide, representing the average/exact growth rate. For example, linear search has O(n) worst case and Ω(1) best case, while binary search has Θ(log n) since its best, average, and worst cases all share the same logarithmic order.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q3</div>
-<div class="q">Explain Merge Sort algorithm with example and derive its time complexity. <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>Merge Sort recursively divides the array into two halves until single-element sub-arrays remain, then repeatedly merges adjacent sorted sub-arrays by comparing their front elements until the entire array is sorted, as illustrated by sorting [38,27,43,3,9,82,10] down to single elements and merging back up. Its recurrence is T(n) = 2T(n/2) + O(n), which by the Master Theorem (Case 2) resolves to T(n) = O(n log n) in all cases (best, worst, and average), with O(n) additional space required for merging.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q4</div>
-<div class="q">Write the Quick Sort algorithm and explain its best, average, and worst-case time complexity. <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>Quick Sort selects a pivot, partitions the array using a scheme such as Lomuto's (placing smaller elements before the pivot and larger ones after), and recursively sorts the two resulting partitions. When the pivot consistently splits the array into roughly equal halves, the recurrence T(n)=2T(n/2)+O(n) gives O(n log n) for best and average cases; however, if the pivot is always the smallest or largest element (e.g., on an already-sorted array), the recurrence becomes T(n)=T(n-1)+O(n), giving a worst case of O(n²).</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q5</div>
-<div class="q">Explain Strassen's matrix multiplication algorithm and derive its time complexity. <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>Strassen's algorithm divides each n×n matrix into four n/2×n/2 sub-matrices and computes the product using only 7 cleverly constructed multiplications (M1 through M7, combining sums/differences of sub-matrices) instead of the conventional 8, with the four result quadrants obtained by adding/subtracting these 7 products. The recurrence T(n)=7T(n/2)+O(n²) solves to T(n)=O(n^log₂7) ≈ O(n^2.81), which is asymptotically faster than the conventional O(n³) method, since multiplication is computationally costlier than addition.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q6</div>
-<div class="q">Explain Binary Search algorithm and find its time complexity using recurrence relation. <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>Binary Search operates on a sorted array by comparing the target key with the middle element; if equal it returns the index, if the key is smaller it recurses on the left half, otherwise on the right half, discarding the other half each time. Since each step reduces the problem size to n/2 with constant extra work, its recurrence is T(n)=T(n/2)+O(1), which resolves to T(n)=O(log n).</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q7</div>
-<div class="q">Differentiate between Merge Sort and Quick Sort. <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>Merge Sort guarantees O(n log n) time in all cases and is stable, but requires O(n) extra space for merging, making it well suited for linked lists and external sorting. Quick Sort sorts in-place with only O(log n) extra space and is typically faster in practice due to lower constant factors, but is not stable and can degrade to O(n²) in the worst case (e.g., poor pivot selection on sorted data).</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q8</div>
-<div class="q">Explain the Divide and Conquer strategy with its general structure and recurrence relation. <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>Divide and Conquer solves a problem by dividing it into smaller sub-problems of the same type, recursively conquering (solving) each sub-problem down to a base case, and combining the sub-solutions into the final answer. Its general time complexity follows the recurrence T(n) = a·T(n/b) + f(n), where a is the number of sub-problems, n/b is each sub-problem's size, and f(n) is the cost of dividing and combining; this is typically solved using the Master Theorem.</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q9</div>
-<div class="q">What are best case, worst case, and average case complexity? Explain with an example. <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>Best case complexity is the minimum running time over all possible inputs of a given size (the most favorable scenario), worst case is the maximum running time (least favorable scenario), and average case is the expected running time averaged over all possible inputs. For linear search, the best case is O(1) when the key is found at the first position, the worst case is O(n) when it is at the last position or absent, and the average case is also O(n).</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q10</div>
-<div class="q">Sort the array [10,80,30,90,40,50,70] using Quick Sort, showing the partition steps. <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>Using the last element 70 as pivot, the Lomuto partition scan compares each element to 70 and swaps smaller elements into the front region: 10 stays, 80 is skipped, 30 swaps into position, 90 is skipped, 40 and 50 swap into position, finally placing the pivot at index 4, giving [10,30,40,50,<strong>70</strong>,90,80]. The algorithm then recursively quick-sorts the left partition [10,30,40,50] and the right partition [90,80], eventually producing the fully sorted array [10,30,40,50,70,80,90].</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q11</div>
-<div class="q">State the Master Theorem with all three cases and solve T(n) = 2T(n/2) + n log n. <span class="marks m10">10 Marks</span></div>
-<div class="a">
-<p>For T(n) = aT(n/b) + f(n): Case 1 applies when f(n) = O(n^(log_b a − ε)), giving T(n) = Θ(n^log_b a); Case 2 applies when f(n) = Θ(n^log_b a), giving T(n) = Θ(n^log_b a · log n); and Case 3 applies when f(n) = Ω(n^(log_b a + ε)) with a regularity condition, giving T(n) = Θ(f(n)). For T(n) = 2T(n/2) + n log n: a=2, b=2, so n^log_b a = n. Since f(n) = n log n grows faster than n by more than a polynomial factor of log n (technically a boundary case between Case 2 and 3, solved via the extended/Akra-Bazzi form), the result is T(n) = Θ(n log²n).</p>
-</div>
-</div>
-<div class="qcard">
-<div class="qlabel">Q12</div>
-<div class="q">Explain space complexity with an example comparing iterative and recursive implementations. <span class="marks m5">5 Marks</span></div>
-<div class="a">
-<p>Space complexity is the total memory an algorithm needs, consisting of a fixed part (constants, simple variables, code) and a variable part (dynamic allocations, recursion stack, input-dependent structures) that grows with input size n. An iterative factorial function uses only a constant number of variables regardless of n, giving O(1) space, whereas a recursive factorial function creates a new stack frame for each recursive call down to the base case, requiring O(n) space on the call stack.</p>
-</div>
-</div>
-</div><!-- end qsection -->
-<!-- CHEAT SHEET -->
-<div class="card" style="margin-top:40px; background:linear-gradient(135deg,#0a1525,#0b0d10); border:2px solid var(--accent);">
-<div style="color:var(--accent); font-family:'Consolas',monospace; font-weight:700; font-size:15px; margin-bottom:14px;">📌 UNIT 2 — MASTER FORMULA CHEAT SHEET</div>
-<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-<div class="formula" style="margin:3px 0; font-size:12px;">O = upper bound, Ω = lower bound, Θ = tight bound</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Growth: O(1)<o(log div="" log="" n)<o(n&sup2;)<o(2&#x207f;)<="" n)<o(n)<o(n="">
-<div class="formula" style="margin:3px 0; font-size:12px;">D&amp;C recurrence: T(n) = aT(n/b) + f(n)</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Master Case 1: f(n)&lt;n^log_b(a) → Θ(n^log_b(a))</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Master Case 2: f(n)=n^log_b(a) → Θ(n^log_b(a) log n)</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Master Case 3: f(n)&gt;n^log_b(a) → Θ(f(n))</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Binary Search: T(n)=T(n/2)+O(1) → O(log n)</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Merge Sort: T(n)=2T(n/2)+O(n) → O(n log n)</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Quick Sort best/avg: O(n log n); worst: O(n²)</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Strassen: T(n)=7T(n/2)+O(n²) → O(n^2.81)</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Strassen uses 7 multiplications (not 8)</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Merge Sort: stable, O(n) space</div>
-<div class="formula" style="margin:3px 0; font-size:12px;">Quick Sort: unstable, O(log n) space</div>
-</o(log></div>
-</div>
-<!-- Unit 2 Footer -->
-<div style="margin-top:50px; padding:20px 24px; border:1px dashed var(--line); border-radius:10px; color:var(--muted); font-size:13px;">
-<div style="color:var(--accent); font-family:'Consolas',monospace; font-weight:700; margin-bottom:6px;">ZYREX // AOA_VAULT — UNIT 2 · Background &amp; Divide and Conquer</div>
-<p>RTU B.Tech CSE 5th Semester · 5CS4-05 Analysis of Algorithms · Unit 2 of 6</p>
-<p style="margin-top:6px;">📌 Key formulas: Asymptotic notations · Master Theorem (3 cases) · D&amp;C recurrence T(n)=aT(n/b)+f(n) · Merge/Quick Sort complexities · Strassen's 7-multiplication trick</p>
-<p style="margin-top:6px;">⚡ Unit 3 — Greedy Method &amp; Dynamic Programming can be appended directly below this section.</p>
-</div>
-</div><!-- end unit2 -->
-<hr class="sep"/>
 </div>
 </div>
 <div style="display:flex;gap:12px;justify-content:center;padding:30px 20px;flex-wrap:wrap;">
