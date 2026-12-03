@@ -521,13 +521,21 @@
 <div class="tag">Definition</div>
 <p>Since Vertex Cover is NP-Complete (exact solution in polynomial time is unlikely), we use <strong>approximation algorithms</strong> — algorithms that run in polynomial time and produce a solution whose value is guaranteed to be within a <em>factor</em> of the optimal solution. The approximation ratio for the algorithm below is <strong>2</strong> (called a 2-approximation).</p>
 </div>
+<h3>📝 Step-by-Step Worked Example (2-Approximation)</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Find an approximate Vertex Cover for graph with edges <code>{(1,2), (2,3), (3,4), (4,5)}</code>.</p>
+<ol>
+<li><strong>Initialize:</strong> <code>C = ∅</code>, <code>E' = {(1,2), (2,3), (3,4), (4,5)}</code>.</li>
+<li><strong>Step 1:</strong> Pick edge <code>(1, 2)</code>. Add both endpoints to <code>C = {1, 2}</code>. Remove all edges incident to <code>1</code> or <code>2</code> → <code>E' = {(3,4), (4,5)}</code>.</li>
+<li><strong>Step 2:</strong> Pick edge <code>(3, 4)</code>. Add both endpoints to <code>C = {1, 2, 3, 4}</code>. Remove all edges incident to <code>3</code> or <code>4</code> → <code>E' = ∅</code>.</li>
+<li><strong>Result:</strong> <code>C = {1, 2, 3, 4}</code> (size 4). Optimal cover is <code>{2, 4}</code> (size 2), so <code>4 ≤ 2 × 2</code> (2-approximation holds).</li>
+</ol>
+</div>
 <div class="hin">
 <div class="tag">🇮🇳 Hinglish</div>
           Exact solution mushkil hai, toh hum <strong>approximation algorithm</strong> use karte hain — jo exact nahi but <em>guarantee karta hai ki answer optimal se zyada se zyada 2x bada hoga</em>.
           <br/><em>Yeh "good enough" solution hai NP-Hard problems ke liye!</em>
 </div>
-
-
 <div class="card example">
 <div class="tag">📌 Step-by-Step Example</div>
 <p>Graph G: V = {A,B,C,D,E,F}, E = {(A,B),(B,C),(C,D),(D,E),(E,F),(F,A)}</p>
@@ -602,6 +610,16 @@
 <div class="tag">Definition</div>
 <p>Given a universe U of n elements and a collection S = {S₁, S₂, ..., Sₘ} of subsets of U (where ∪Sᵢ = U), and a cost function c(Sᵢ), the <strong>Set Cover Problem</strong> asks: Find the minimum cost sub-collection of S that covers all elements of U. The decision version asks: Is there a set cover of cost ≤ k?</p>
 </div>
+<h3>📝 Step-by-Step Worked Example (Greedy Set Cover)</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Universe <code>U = {1, 2, 3, 4, 5}</code>, subsets <code>S₁ = {1, 2, 3}</code>, <code>S₂ = {2, 4}</code>, <code>S₃ = {3, 4, 5}</code>.</p>
+<ol>
+<li><strong>Step 1:</strong> <code>S₁</code> covers 3 uncovered elements, <code>S₂</code> covers 2, <code>S₃</code> covers 3. Pick <code>S₁ = {1, 2, 3}</code>. Remaining uncovered: <code>{4, 5}</code>.</li>
+<li><strong>Step 2:</strong> Among remaining subsets, <code>S₂</code> covers 1 uncovered element (<code>4</code>), while <code>S₃</code> covers 2 uncovered elements (<code>4, 5</code>). Pick <code>S₃ = {3, 4, 5}</code>.</li>
+<li><strong>Result:</strong> All elements covered! Selected cover: <code>{S₁, S₃}</code> (2 subsets).</li>
+</ol>
+</div>
+
 <div class="hin">
 <div class="tag">🇮🇳 Hinglish</div>
           Set Cover mein kuch sets diye hote hain. Hume <strong>minimum number of sets</strong> choose karne hote hain taaki <em>saare elements cover ho jaayein</em>.
@@ -615,8 +633,6 @@
 <p>Optimal: {S₁, S₂, S₄} covers all elements with 3 sets.</p>
 <p>Or: {S₁, S₃, S₄} also works.</p>
 </div>
-
-
 <div class="card example">
 <div class="tag">Step-by-Step with Example</div>
 <table>

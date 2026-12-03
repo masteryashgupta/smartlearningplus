@@ -85,8 +85,6 @@
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">TSP mein ek salesman ko saare cities ek baar visit karke wapas start city aana hota hai, minimum total cost mein. Yeh NP-Hard problem hai, isliye brute-force mein (n-1)! routes check karne padte (bahut slow). B&amp;B is state-space tree banata hai jisme har node ek partial tour represent karta hai, aur har node ka lower bound nikal kar un branches ko discard karte hain jo best-known tour se kabhi behtar nahi ho sakti.</p>
 </div>
-
-
 <div class="card example">
 <div class="tag">💡 Example</div>
 <p style="margin-top:8px;">For a 4-city TSP with a given cost matrix, the root lower bound is computed by summing, for every city, its two smallest outgoing edge costs and halving the total. As the tree branches on "include edge (i,j)" vs "exclude edge (i,j)" decisions, nodes with a bound worse than the current best complete tour are pruned, and the search continues until the cheapest complete Hamiltonian cycle is confirmed as optimal.</p>
@@ -121,20 +119,29 @@ Lower Bound = ( Σ (sum of 2 smallest edges for each city) ) / 2  [rounded up]</
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">Backtracking ek tarah ka organized "trial and error" hai. Hum solution ko step-by-step build karte hain, aur har step par check karte hain ki abhi tak ka partial solution valid hai ya nahi (constraint check). Agar invalid ho jaata hai, toh hum waapas (backtrack) jaate hain pichle step par aur dusra option try karte hain — isse pure search tree explore nahi karna padta, sirf promising paths hi explore hote hain.</p>
 </div>
-
-
 <!-- 4.5 N-QUEENS -->
 <h2 class="topic" id="u4-queens">4.5 N-Queens Problem (Backtracking) <span class="imp h">MOST IMPORTANT — 10 MARK</span></h2>
 <div class="card def">
 <div class="tag">📖 Definition</div>
 <p style="margin-top:8px;">The <strong>N-Queens Problem</strong> requires placing N queens on an N×N chessboard such that no two queens attack each other — i.e., <strong>no two queens share the same row, column, or diagonal</strong> — solved using backtracking by placing queens one column (or row) at a time and backtracking whenever a placement leads to a conflict.</p>
 </div>
+<h3>📝 Step-by-Step Worked Example (4-Queens)</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Place 4 queens on a <code>4×4</code> chessboard so no two attack each other.</p>
+<ol>
+<li><strong>Row 1:</strong> Place <code>Q1</code> at <code>(1, 1)</code>.</li>
+<li><strong>Row 2:</strong> Col 1 (same col) &amp; Col 2 (diagonal) are attacked → place <code>Q2</code> at <code>(2, 3)</code>.</li>
+<li><strong>Row 3:</strong> Col 1, 2, 3, 4 are all attacked by <code>Q1</code> or <code>Q2</code> → <strong>Dead End! Backtrack</strong> to Row 2.</li>
+<li><strong>Row 2 (retry):</strong> Move <code>Q2</code> to <code>(2, 4)</code>.</li>
+<li><strong>Row 3:</strong> Place <code>Q3</code> at <code>(3, 2)</code> (safe from <code>Q1</code> and <code>Q2</code>).</li>
+<li><strong>Row 4:</strong> Col 1, 2, 3, 4 are all attacked → <strong>Backtrack</strong> to Row 1 and try <code>Q1</code> at <code>(1, 2)</code>.</li>
+<li><strong>Valid Solution Found:</strong> <code>Q1=(1,2), Q2=(2,4), Q3=(3,1), Q4=(4,3)</code> (solution vector <code>[2, 4, 1, 3]</code>).</li>
+</ol>
+</div>
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">N-Queens mein N queens ko N×N board par is tarah rakhna hota hai ki koi bhi do queens ek dusre ko attack na kar sakein (same row, column, ya diagonal mein na hों). Backtracking approach: ek-ek karke har row mein queen place karte jaao (column choose karke), agar current placement safe hai toh aage badho, nahi toh backtrack karke dusra column try karo.</p>
 </div>
-
-
 <div class="svgbox">
 <svg style="width:100%;max-width:300px;" viewbox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
 <g>
@@ -181,12 +188,21 @@ Lower Bound = ( Σ (sum of 2 smallest edges for each city) ) / 2  [rounded up]</
 <div class="tag">📖 Definition</div>
 <p style="margin-top:8px;">The <strong>Naïve (Brute-Force) String Matching</strong> algorithm checks for the pattern at <strong>every possible starting position</strong> in the text by comparing characters one by one, sliding the pattern forward by exactly one position after each attempt (successful or not).</p>
 </div>
+<h3>📝 Step-by-Step Worked Example</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Find pattern <code>P = "ABAB"</code> (<code>m = 4</code>) in text <code>T = "ABAAABAB"</code> (<code>n = 8</code>).</p>
+<ol>
+<li><strong>Shift s = 0:</strong> Compare <code>T[0..3] = "ABAA"</code> with <code>"ABAB"</code> → mismatch at index 3 (<code>'A' ≠ 'B'</code>).</li>
+<li><strong>Shift s = 1:</strong> Compare <code>T[1..4] = "BAAA"</code> with <code>"ABAB"</code> → mismatch at index 0 (<code>'B' ≠ 'A'</code>).</li>
+<li><strong>Shift s = 2:</strong> Compare <code>T[2..5] = "AAAB"</code> with <code>"ABAB"</code> → mismatch at index 1 (<code>'A' ≠ 'B'</code>).</li>
+<li><strong>Shift s = 3:</strong> Compare <code>T[3..6] = "AABA"</code> with <code>"ABAB"</code> → mismatch at index 1 (<code>'A' ≠ 'B'</code>).</li>
+<li><strong>Shift s = 4:</strong> Compare <code>T[4..7] = "ABAB"</code> with <code>"ABAB"</code> → all 4 characters match! <strong>Pattern found at shift s = 4.</strong></li>
+</ol>
+</div>
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">Naïve method sabse simple hai — har position s (0 se n-m tak) par pattern ko text ke saath character-by-character compare karte hain. Match na hone par bhi sirf 1 position aage shift karte hain. Simple hai but bahut slow ho sakta hai worst case mein (jaise text = "aaaa...a", pattern = "aaa...b").</p>
 </div>
-
-
 <h3 class="sub">Complexity</h3>
 <div class="card">
 <table style="margin-top:10px;">
@@ -201,6 +217,17 @@ Lower Bound = ( Σ (sum of 2 smallest edges for each city) ) / 2  [rounded up]</
 <div class="tag">📖 Definition</div>
 <p style="margin-top:8px;">The <strong>Rabin-Karp Algorithm</strong> uses a <strong>hash function</strong> to compute a numeric fingerprint of the pattern and of each text window of the same length; it compares hash values first, and only performs a full character-by-character comparison when hash values match, using a <strong>rolling hash</strong> to update each window's hash in O(1) time.</p>
 </div>
+<h3>📝 Step-by-Step Worked Example</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Search <code>P = "26"</code> in <code>T = "3141526"</code> using base <code>d = 10</code> and prime <code>q = 11</code>.</p>
+<ol>
+<li><strong>Pattern Hash:</strong> <code>p = 26 mod 11 = 4</code>.</li>
+<li><strong>Window 1 (<code>"31"</code>):</strong> <code>t₀ = 31 mod 11 = 9 ≠ 4</code> (no match).</li>
+<li><strong>Rolling Hash to <code>"14"</code>:</strong> <code>t₁ = (10×(9 - 3×10) + 4) mod 11 = 14 mod 11 = 3 ≠ 4</code>.</li>
+<li><strong>Continue rolling:</strong> <code>"41" → 8</code>, <code>"15" → 4</code> (<strong>Spurious hit!</strong> Hash matches <code>4</code>, but <code>"15" ≠ "26"</code>), <code>"52" → 8</code>.</li>
+<li><strong>Window 6 (<code>"26"</code>):</strong> <code>t₅ = 26 mod 11 = 4 == p</code>. Character check confirms <code>"26" == "26"</code> → <strong>Valid match at index 5!</strong></li>
+</ol>
+</div>
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">Rabin-Karp pattern aur text ke har window ka ek hash value (number) calculate karta hai. Agar dono ke hash match karte hain tabhi actual characters compare karte hain (kyunki different strings ka hash kabhi-kabhi accidentally same ho sakta hai — "spurious hit"). Rolling hash ka use karke next window ka hash purane hash se O(1) mein nikal liya jaata hai (poora dobara calculate nahi karna padta) — isse yeh average case mein bahut fast ho jaata hai, especially multiple pattern search mein.</p>
@@ -214,8 +241,6 @@ hash(s+1) = ( d·( hash(s) − T[s]·d^(m-1) ) + T[s+m] ) mod q
 
 where d = number of characters in alphabet (e.g., 256), q = a large prime</div>
 </div>
-
-
 <div class="card example">
 <div class="tag">💡 Example</div>
 <p style="margin-top:8px;">Searching pattern "26" in text "31415926..." with d=10, q=11: hash("26")=26 mod 11=4. Each text window's hash is similarly computed and rolled forward; whenever a window's hash equals 4, a direct character check confirms whether it's a true match or a rare spurious hash collision.</p>
@@ -235,12 +260,21 @@ where d = number of characters in alphabet (e.g., 256), q = a large prime</div>
 <div class="tag">📖 Definition</div>
 <p style="margin-top:8px;">The <strong>KMP Algorithm</strong> avoids re-examining previously matched text characters by pre-computing a <strong>prefix function (failure function) π</strong> for the pattern, which records the length of the longest proper prefix of the pattern that is also a suffix at each position, allowing the matcher to skip ahead intelligently after a mismatch instead of restarting from the next text position.</p>
 </div>
+<h3>📝 Step-by-Step Worked Example</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Search <code>P = "ABABC"</code> in <code>T = "ABABDABABC"</code>.</p>
+<ol>
+<li><strong>Build Prefix Table (π) for <code>"ABABC"</code>:</strong> <code>π = [0, 0, 1, 2, 0]</code>.</li>
+<li><strong>Match from <code>i = 0</code>:</strong> <code>T[0..3] = "ABAB"</code> matches <code>P[0..3]</code>. At <code>j = 4</code>, <code>T[4] = 'D' ≠ P[4] = 'C'</code>.</li>
+<li><strong>Use π on mismatch:</strong> Instead of resetting to <code>i = 1</code>, jump pattern to <code>j = π[3] = 2</code>. Compare <code>T[4] = 'D'</code> with <code>P[2] = 'A'</code> → mismatch, <code>j = π[1] = 0</code>, advance <code>i = 5</code>.</li>
+<li><strong>Match from <code>i = 5</code>:</strong> <code>T[5..9] = "ABABC"</code> matches <code>P[0..4]</code> completely! <strong>Pattern found at index 5.</strong></li>
+</ol>
+</div>
+
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">KMP ka core idea hai: jab mismatch ho, toh hum text mein wapas pichhe nahi jaate — balki pattern ke andar pehle se match hue hisse ki "self-similarity" (prefix=suffix property) use karke seedha aage badh jaate hain. Iske liye pehle ek failure function (π array) precompute karte hain jo batata hai ki har position tak pattern ka sabse lamba prefix kya hai jo suffix bhi hai. Isse text ko ek baar hi scan karna padta hai — O(n+m) guaranteed, koi worst case slowdown nahi.</p>
 </div>
-
-
 <div class="card example">
 <div class="tag">💡 Example: Failure function for P = "ABABCABAB"</div>
 <table style="margin-top:10px;">
@@ -249,8 +283,6 @@ where d = number of characters in alphabet (e.g., 256), q = a large prime</div>
 <tr><th>π[i]</th><td>0</td><td>0</td><td>1</td><td>2</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
 </table>
 </div>
-
-
 <h3 class="sub">Complexity</h3>
 <div class="card">
 <div class="formula">Pre-processing (prefix function): O(m)

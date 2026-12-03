@@ -382,14 +382,20 @@ where a = number of sub-problems, n/b = size of each sub-problem, f(n) = cost of
 <div class="tag">📖 Definition</div>
 <p style="margin-top:8px;"><strong>Binary Search</strong> is a Divide and Conquer searching algorithm that finds a target value in a <strong>sorted array</strong> by repeatedly comparing the target with the middle element and discarding the half of the array that cannot contain it.</p>
 </div>
+<h3>📝 Step-by-Step Worked Example</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Search for <code>key = 23</code> in sorted array <code>A = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]</code> (indices <code>0</code> to <code>9</code>).</p>
+<ol>
+<li><strong>Step 1:</strong> <code>low = 0, high = 9</code> → <code>mid = ⌊(0 + 9) / 2⌋ = 4</code>. <code>A[4] = 16</code>. Since <code>23 &gt; 16</code>, discard left half and set <code>low = mid + 1 = 5</code>.</li>
+<li><strong>Step 2:</strong> <code>low = 5, high = 9</code> → <code>mid = ⌊(5 + 9) / 2⌋ = 7</code>. <code>A[7] = 56</code>. Since <code>23 &lt; 56</code>, discard right half and set <code>high = mid - 1 = 6</code>.</li>
+<li><strong>Step 3:</strong> <code>low = 5, high = 6</code> → <code>mid = ⌊(5 + 6) / 2⌋ = 5</code>. <code>A[5] = 23</code>. Match found! Return index <code>5</code>.</li>
+</ol>
+<p><strong>Result:</strong> Found <code>23</code> at index <code>5</code> in just <strong>3 comparisons</strong> (vs 6 in Linear Search).</p>
+</div>
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">Binary search sirf sorted array par kaam karta hai. Hum middle element check karte hain — agar target usse chhota hai toh left half mein search karo, bada hai toh right half mein, equal hai toh mil gaya. Har step par array aadha ho jaata hai, isliye yeh bahut fast hai.</p>
 </div>
-
-
-
-
 <h3 class="sub">Recurrence &amp; Complexity</h3>
 <div class="card">
 <div class="formula">T(n) = T(n/2) + O(1)  →  T(n) = O(log n)   [Master Theorem: a=1, b=2, f(n)=O(1)=n⁰, log₂1=0, Case 2]</div>
@@ -492,12 +498,26 @@ window.addEventListener('DOMContentLoaded', bsStart);
 <div class="tag">📖 Definition</div>
 <p style="margin-top:8px;"><strong>Merge Sort</strong> is a stable, Divide and Conquer sorting algorithm that recursively splits the array into two halves, sorts each half independently, and then <strong>merges</strong> the two sorted halves into a single sorted array.</p>
 </div>
+<h3>📝 Step-by-Step Worked Example</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Sort <code>A = [38, 27, 43, 3, 9, 82, 10]</code> using Merge Sort.</p>
+<ol>
+<li><strong>Divide:</strong> Split into halves recursively until each subarray has 1 element:
+      <br/><code>[38, 27, 43, 3]</code> and <code>[9, 82, 10]</code>
+<br/>→ <code>[38, 27]</code>, <code>[43, 3]</code>, <code>[9, 82]</code>, <code>[10]</code>
+<br/>→ <code>[38]</code>, <code>[27]</code>, <code>[43]</code>, <code>[3]</code>, <code>[9]</code>, <code>[82]</code>, <code>[10]</code></li>
+<li><strong>Conquer &amp; Merge (Level 1):</strong> Compare and merge pairs in sorted order:
+      <br/><code>[38] + [27] → [27, 38]</code> | <code>[43] + [3] → [3, 43]</code> | <code>[9] + [82] → [9, 82]</code> | <code>[10]</code></li>
+<li><strong>Merge (Level 2):</strong>
+<br/><code>[27, 38] + [3, 43] → [3, 27, 38, 43]</code>
+<br/><code>[9, 82] + [10] → [9, 10, 82]</code></li>
+<li><strong>Final Merge:</strong> <code>[3, 27, 38, 43] + [9, 10, 82] → [3, 9, 10, 27, 38, 43, 82]</code>.</li>
+</ol>
+</div>
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">Merge Sort array ko baar-baar aadha-aadha todhta hai jab tak single element na bach jaaye (jo already sorted hai), phir un chhote sorted pieces ko jodte (merge) hue wapas badi sorted array banata hai. Merging step mein dono sorted halves ko compare karke ek-ek element nikal kar final array banti hai.</p>
 </div>
-
-
 <h3 class="sub">Recurrence &amp; Complexity</h3>
 <div class="card">
 <div class="formula">T(n) = 2T(n/2) + O(n)   →   T(n) = O(n log n)   (by Master Theorem, Case 2)</div>
@@ -542,14 +562,24 @@ Merge [3,27,38,43] &amp; [9,10,82] → [3,9,10,27,38,43,82]  (final sorted array
 <div class="tag">📖 Definition</div>
 <p style="margin-top:8px;"><strong>Quick Sort</strong> is a Divide and Conquer sorting algorithm that selects a <strong>pivot</strong> element, <strong>partitions</strong> the array so all elements smaller than the pivot go to its left and all larger elements go to its right, and then recursively sorts the two partitions.</p>
 </div>
+<h3>📝 Step-by-Step Worked Example (Lomuto Partition)</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Partition <code>A = [10, 80, 30, 90, 40, 50, 70]</code> with last element <code>pivot = 70</code>.</p>
+<ol>
+<li><strong>Initialize:</strong> <code>i = -1</code> (boundary of elements <code>&lt; 70</code>). Scan <code>j</code> from <code>0</code> to <code>5</code>:</li>
+<li><code>j = 0 (10 &lt; 70)</code>: <code>i = 0</code>, swap <code>A[0], A[0]</code> → <code>[10, 80, 30, 90, 40, 50, 70]</code></li>
+<li><code>j = 1 (80 &gt; 70)</code>: skip. <code>j = 2 (30 &lt; 70)</code>: <code>i = 1</code>, swap <code>A[1], A[2]</code> → <code>[10, 30, 80, 90, 40, 50, 70]</code></li>
+<li><code>j = 3 (90 &gt; 70)</code>: skip. <code>j = 4 (40 &lt; 70)</code>: <code>i = 2</code>, swap <code>A[2], A[4]</code> → <code>[10, 30, 40, 90, 80, 50, 70]</code></li>
+<li><code>j = 5 (50 &lt; 70)</code>: <code>i = 3</code>, swap <code>A[3], A[5]</code> → <code>[10, 30, 40, 50, 80, 90, 70]</code></li>
+<li><strong>Place Pivot:</strong> Swap <code>A[i+1]</code> (<code>A[4]=80</code>) with <code>pivot</code> (<code>A[6]=70</code>) → <code>[10, 30, 40, 50, <b>70</b>, 90, 80]</code>.</li>
+<li><strong>Recurse:</strong> Now <code>70</code> is in its final sorted position (index 4). Recursively sort <code>[10, 30, 40, 50]</code> and <code>[90, 80]</code>.</li>
+</ol>
+</div>
+
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">Quick Sort ek pivot element choose karta hai (often last element), aur array ko is tarah rearrange karta hai ki pivot se chhote elements left mein aur bade elements right mein chale jaayein — yeh process "partitioning" kehlata hai. Phir dono partitions ko recursively quick-sort kiya jaata hai. In-place hone ki wajah se yeh memory-efficient hai, lekin worst case mein slow ho sakta hai (already sorted array par bad pivot choice se).</p>
 </div>
-
-
-
-
 <h3 class="sub">Pivot Selection Strategies</h3>
 <div class="card">
 <ul>

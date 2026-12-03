@@ -179,12 +179,19 @@ where: F[i][k] = flow between facility i and facility k
 <div class="tag">📖 Definition</div>
 <p style="margin-top:8px;">The <strong>Min-Cut problem</strong> asks for the minimum number of edges whose removal disconnects a connected, undirected graph into two parts. <strong>Karger's randomized algorithm</strong> is a Monte Carlo algorithm that finds a min-cut by repeatedly choosing a <strong>random edge</strong> and <strong>contracting</strong> it (merging its two endpoint vertices) until only 2 "super-vertices" remain — the edges between them form a candidate cut.</p>
 </div>
+<h3>📝 Step-by-Step Worked Example (Karger's Contraction)</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Find Min-Cut of a 4-vertex graph <code>{A, B, C, D}</code> with edges <code>(A,B), (A,C), (B,C), (C,D), (B,D)</code> (plus a second parallel edge <code>(A,B)</code>).</p>
+<ol>
+<li><strong>Step 1:</strong> Pick a random edge, say <code>(A, B)</code>. Contract <code>A</code> and <code>B</code> into super-vertex <code>AB</code>. Remove self-loops; parallel edges remain: <code>(AB, C)</code> (2 edges), <code>(AB, D)</code> (1 edge), <code>(C, D)</code> (1 edge).</li>
+<li><strong>Step 2:</strong> Pick a random edge, say <code>(C, D)</code>. Contract <code>C</code> and <code>D</code> into <code>CD</code>.</li>
+<li><strong>Result:</strong> Only 2 super-vertices remain (<code>AB</code> and <code>CD</code>) connected by <strong>3 edges</strong> (<code>2</code> from <code>(AB,C)</code> + <code>1</code> from <code>(AB,D)</code>). Thus, cut size = <code>3</code> (if we had contracted <code>(AB,C)</code> instead, we might find the true min-cut of size <code>2</code> between <code>{A,B,C}</code> and <code>{D}</code>).</li>
+</ol>
+</div>
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">Min-Cut problem mein humein graph ke saare vertices ko 2 groups mein todhna hota hai aise ki dono groups ke beech minimum edges cross hों. Karger's algorithm bahut simple idea use karta hai: ek random edge choose karo, uske dono endpoints ko merge (contract) kar do ek single vertex mein (multi-edges allowed, self-loops remove kar dete hain), aur yeh repeat karte raho jab tak sirf 2 vertices na bach jaayein — bachi hui edges hi candidate min-cut hain. Kyunki random hai, yeh hamesha sahi min-cut nahi deta, isliye algorithm ko multiple baar run karke best (smallest) result lete hain.</p>
 </div>
-
-
 <h3 class="sub">Success Probability &amp; Complexity</h3>
 <div class="card">
 <div class="formula">Probability a single run finds the true min-cut: ≥ 2 / (n(n-1))
@@ -201,12 +208,21 @@ Single run time: O(n²);  with repetitions: O(n⁴ log n)</div>
 <div class="tag">📖 Definition</div>
 <p style="margin-top:8px;">The <strong>2-SAT (2-Satisfiability) problem</strong> asks whether a Boolean formula in conjunctive normal form, where every clause has exactly <strong>2 literals</strong>, can be satisfied by some assignment of TRUE/FALSE to its variables. A <strong>randomized algorithm</strong> for 2-SAT repeatedly picks an unsatisfied clause and <strong>randomly flips</strong> the value of one of its two variables, converging to a satisfying assignment (if one exists) with high probability in polynomial expected time.</p>
 </div>
+<h3>📝 Step-by-Step Worked Example (2-SAT)</h3>
+<div class="card steps">
+<p><strong>Problem:</strong> Satisfy <code>(x₁ ∨ x₂) ∧ (¬x₁ ∨ x₂) ∧ (x₁ ∨ ¬x₂)</code>.</p>
+<ol>
+<li><strong>Step 1 (Random Start):</strong> Assign <code>x₁ = False, x₂ = False</code>.</li>
+<li><strong>Step 2 (Check Clauses):</strong> Clause 1 <code>(x₁ ∨ x₂)</code> is <strong>False</strong>. Pick one variable in it at random, say <code>x₂</code>, and flip it → <code>x₂ = True</code>.</li>
+<li><strong>Step 3 (Re-check):</strong> Now <code>(x₁=F, x₂=T)</code>. Clause 1 <code>(F ∨ T) = T</code>, Clause 2 <code>(T ∨ T) = T</code>, Clause 3 <code>(F ∨ F) = F</code>. Flip <code>x₁</code> → <code>x₁ = True</code>.</li>
+<li><strong>Step 4 (Done):</strong> Now <code>(x₁=T, x₂=T)</code> satisfies all 3 clauses!</li>
+</ol>
+</div>
+
 <div class="hin">
 <div class="tag">🗣️ Hinglish</div>
 <p style="margin-top:6px;">2-SAT mein har clause mein exactly 2 literals hote hain (jaise (x1 OR ¬x2)), aur humein dhoondhna hai ki kya saari clauses ko ek saath TRUE banaya ja sakta hai. Randomized approach: kisi bhi random variable assignment se start karo; jab tak koi clause unsatisfied hai, randomly ek unsatisfied clause choose karo, uske 2 variables mein se koi ek randomly flip kar do. Yeh process surprisingly fast (expected O(n²) steps) mein converge ho jaata hai ek satisfying assignment tak, agar koi exist karta hai — yeh ek random-walk based technique hai.</p>
 </div>
-
-
 <div class="card example">
 <div class="tag">💡 Example</div>
 <p style="margin-top:8px;">For formula (x1∨x2)∧(¬x1∨x2)∧(x1∨¬x2), starting from a random assignment that fails one clause, the algorithm picks that unsatisfied clause and randomly flips one of its two variables; this random-walk process is repeated until all three clauses are simultaneously satisfied (e.g., x1=TRUE, x2=TRUE works here), or the formula is declared unsatisfiable if no assignment exists.</p>
