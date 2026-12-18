@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartLearning+ — Semester 06</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="topbar">
+    <a href="#" class="brand">
+      <span class="brand-mark">SL+</span>
+      <span class="brand-text">SmartLearning<span class="accent">+</span></span>
+    </a>
+
+    <nav class="nav-pills" aria-label="Primary">
+      <a href="#subjects" class="nav-pill active">Subjects</a>
+      <a href="#workspace" class="nav-pill">Workspace</a>
+      <a href="#resources" class="nav-pill">Resources</a>
+    </nav>
+
+    <div class="topbar-meta">
+      <span class="semester-badge">
+        <span class="pulse-dot"></span>
+        SEMESTER 06
+      </span>
+      <span class="live-clock" id="liveClock">--:--</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ACADEMIC ATELIER · 2026–2027</p>
+        <h1 class="hero-title">
+          Learn with <em>clarity</em>,<br />
+          build with intent.
+        </h1>
+        <p class="hero-subtitle">
+          Your unified 6th-semester command center—curated notes, interactive study sprints,
+          and a distraction-free scratchpad in one tactile space.
+        </p>
+        <div class="hero-actions">
+          <a href="#subjects" class="btn btn-primary">Explore Subjects</a>
+          <button type="button" class="btn btn-ghost" id="quickFocusBtn">
+            Start 25m Focus
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Bento Widget: Focus Timer + Semester Pulse -->
+      <aside class="hero-bento" aria-label="Study Controls">
+        <div class="bento-card timer-card">
+          <div class="card-header">
+            <span class="card-label">FOCUS SPRINT</span>
+            <span class="timer-mode" id="timerMode">POMODORO</span>
+          </div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button type="button" class="btn-sm btn-accent" id="timerToggle">Start</button>
+            <button type="button" class="btn-sm" id="timerReset">Reset</button>
+          </div>
+        </div>
+
+        <div class="bento-card stats-card">
+          <div class="card-header">
+            <span class="card-label">SEMESTER PULSE</span>
+            <span class="mono-tag">WK 01</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="subjectCount">6</span>
+              <span class="stat-name">Subjects</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="sessionsDone">0</span>
+              <span class="stat-name">Sprints</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Subjects Bento Grid -->
+    <section id="subjects" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">CURRICULUM</p>
+          <h2 class="section-title">6th Semester Subjects</h2>
+        </div>
+        <div class="filter-group" role="tablist" aria-label="Filter subjects">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="core">Core</button>
+          <button type="button" class="filter-btn" data-filter="lab">Labs</button>
+          <button type="button" class="filter-btn" data-filter="elective">Electives</button>
+        </div>
+      </div>
+
+      <div class="subjects-grid" id="subjectsGrid">
+        <!-- Populated by script.js -->
+      </div>
+    </section>
+
+    <!-- Workspace: Scratchpad + Quick Links -->
+    <section id="workspace" class="section workspace-grid">
+      <div class="bento-card scratchpad-card">
+        <div class="card-header">
+          <div>
+            <span class="card-label">QUICK SCRATCHPAD</span>
+            <h3 class="card-title">Session Notes</h3>
+          </div>
+          <span class="save-status" id="saveStatus">Saved locally</span>
+        </div>
+        <textarea
+          id="scratchpad"
+          class="scratchpad-input"
+          placeholder="Jot down formulas, assignment deadlines, or lecture takeaways..."
+          spellcheck="true"
+        ></textarea>
+      </div>
+
+      <div id="resources" class="bento-card resources-card">
+        <div class="card-header">
+          <div>
+            <span class="card-label">TOOLKIT</span>
+            <h3 class="card-title">Quick Launch</h3>
+          </div>
+        </div>
+        <ul class="resource-list">
+          <li>
+            <button type="button" class="resource-item" data-note="Added: Review Syllabus & Exam Dates">
+              <span class="res-icon">01</span>
+              <span class="res-info">
+                <strong>Syllabus Tracker</strong>
+                <small>Pin key exam dates to scratchpad</small>
+              </span>
+              <span class="res-arrow">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="resource-item" data-note="Added: Lab Submission Checklist">
+              <span class="res-icon">02</span>
+              <span class="res-info">
+                <strong>Lab Checklist</strong>
+                <small>Insert lab prep template</small>
+              </span>
+              <span class="res-arrow">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="resource-item" id="clearNotesBtn">
+              <span class="res-icon">03</span>
+              <span class="res-info">
+                <strong>Clear Scratchpad</strong>
+                <small>Reset local session notes</small>
+              </span>
+              <span class="res-arrow">↺</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SmartLearning+ · Semester 06</span>
+    <span>Built fresh for 2026</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
